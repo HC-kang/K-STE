@@ -1,0 +1,320 @@
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S2	skill=[]	reads=[]
+S2	skill=['k-ste']	reads=[]
+S2	skill=['k-ste']	reads=['references/genres.md']
+S2	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S10	skill=[]	reads=[]
+done: evals/results/it34-r2/haiku/full
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+S10	skill=['k-ste']	reads=[]
+S2	skill=['k-ste']	reads=['references/genres.md']
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/sonnet/full
+S2	skill=['k-ste']	reads=['references/genres.md']
+S2	skill=['k-ste']	reads=['references/genres.md']
+S2	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+done: evals/results/it34-r2/sonnet/full
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/haiku/full
+S10	skill=[]	reads=[]
+done: evals/results/it34-r3/haiku/full
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/sonnet/full
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/sonnet/full
+S2	skill=['k-ste']	reads=['references/genres.md']
+S2	skill=['k-ste']	reads=['references/genres.md']
+S2	skill=['k-ste']	reads=['references/genres.md']
+S2	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+done: evals/results/it34-r3/sonnet/full
+S10	skill=[]	reads=[]
+S10	skill=[]	reads=[]
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r4/haiku/full
+done: evals/results/it34-r4/haiku/full
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r4/sonnet/full
+S2	skill=['k-ste']	reads=[]
+S2	skill=['k-ste']	reads=['references/genres.md']
+S2	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r4/sonnet/full
+S2	skill=[]	reads=[]
+done: evals/results/it34-r4/haiku/full
+done: evals/results/it34-r4/haiku/full
+done: evals/results/it34-r4/sonnet/full
+done: evals/results/it34-r4/sonnet/full
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r5/haiku/full
+done: evals/results/it34-r5/haiku/full
+S10	skill=[]	reads=[]
+S10	skill=[]	reads=[]
+done: evals/results/it34-r5/sonnet/full
+S10	skill=['k-ste']	reads=[]
+S2	skill=[]	reads=[]
+S2	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r5/sonnet/full
+S2	skill=['k-ste']	reads=['references/genres.md']
+S2	skill=['k-ste']	reads=[]
+done: evals/results/it34-r5/haiku/full
+done: evals/results/it34-r5/haiku/full
+done: evals/results/it34-r5/sonnet/full
+S10	skill=[]	reads=[]
+done: evals/results/it34-r5/sonnet/full
+done: evals/results/it34-r1/haiku/full
+S10	skill=['k-ste']	reads=[]
+S10	skill=[]	reads=[]
+S10	skill=['k-ste']	reads=[]
+done: evals/results/it34-r1/haiku/full
+S1	skill=['k-ste']	reads=[]
+S1	skill=['k-ste']	reads=[]
+S1	skill=['k-ste']	reads=[]
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S1	skill=['k-ste']	reads=[]
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+S3	skill=[]	reads=[]
+S3	skill=[]	reads=[]
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S3	skill=['k-ste']	reads=[]
+S3	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+S4	skill=[]	reads=[]
+done: evals/results/it34-r1/sonnet/full
+S4	skill=['k-ste']	reads=[]
+done: evals/results/it34-r1/sonnet/full
+S4	skill=['k-ste']	reads=[]
+done: evals/results/it34-r1/haiku/full
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it34-r1/haiku/full
+S4	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S5	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r1/sonnet/full
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r1/sonnet/full
+S7	skill=['k-ste']	reads=[]
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/sonnet/full
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r1/sonnet/full
+S7	skill=['k-ste']	reads=[]
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=[]	reads=[]
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+S20	skill=[]	reads=[]
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S20	skill=['k-ste']	reads=[]
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S11	skill=[]	reads=[]
+S11	skill=['k-ste']	reads=[]
+S11	skill=['k-ste']	reads=[]
+S11	skill=['k-ste']	reads=[]
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S14	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S14	skill=['k-ste']	reads=[]
+S14	skill=['k-ste']	reads=['references/rewrite.md']
+S14	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/haiku/full
+done: evals/results/it34-r1/sonnet/full
+done: evals/results/it34-r1/sonnet/full
+S21	skill=['k-ste']	reads=[]
+S21	skill=['k-ste']	reads=[]
+S21	skill=['k-ste']	reads=[]
+S21	skill=[]	reads=[]
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/haiku/full
+S1	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/sonnet/full
+S1	skill=['k-ste']	reads=[]
+S1	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/sonnet/full
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/haiku/full
+S3	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r2/sonnet/full
+S3	skill=['k-ste']	reads=['references/genres.md']
+S3	skill=['k-ste']	reads=['references/genres.md']
+S1	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/sonnet/full
+S3	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+done: evals/results/it34-r2/sonnet/full
+S4	skill=['k-ste']	reads=['references/genres.md']
+S4	skill=['k-ste']	reads=[]
+S4	skill=['k-ste']	reads=['references/genres.md']
+S4	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it34-r2/sonnet/full
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it34-r2/haiku/full
+S5	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r2/haiku/full
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r2/sonnet/full
+S6	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r2/sonnet/full
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+done: evals/results/it34-r2/haiku/full
+S7	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/sonnet/full
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+S7	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it34-r2/haiku/full
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+S20	skill=['k-ste']	reads=[]
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r2/sonnet/full
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+done: evals/results/it34-r2/sonnet/full
+S11	skill=['k-ste']	reads=['references/genres.md']
+S11	skill=['k-ste']	reads=[]
+S11	skill=['k-ste']	reads=[]
+S11	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+done: evals/results/it34-r2/sonnet/full
+S14	skill=['k-ste']	reads=['references/rewrite.md']
+S14	skill=['k-ste']	reads=['references/rewrite.md']
+S14	skill=['k-ste']	reads=['references/rewrite.md']
+S14	skill=['k-ste']	reads=[]
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/haiku/full
+done: evals/results/it34-r2/sonnet/full
+S21	skill=[]	reads=[]
+done: evals/results/it34-r2/sonnet/full
+S21	skill=[]	reads=[]
+S21	skill=['k-ste']	reads=[]
+S21	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/haiku/full
+S1	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/sonnet/full
+S1	skill=['k-ste']	reads=[]
+S1	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+done: evals/results/it34-r3/haiku/full
+S1	skill=['k-ste']	reads=[]
+S3	skill=[]	reads=[]
+S3	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/sonnet/full
+S3	skill=[]	reads=[]
+done: evals/results/it34-r3/sonnet/full
+S3	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+S4	skill=['k-ste']	reads=['references/genres.md']
+S4	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/sonnet/full
+S4	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r3/haiku/full
+S4	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it34-r3/sonnet/full
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S5	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/haiku/full
+S6	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it34-r3/sonnet/full
+done: evals/results/it34-r3/haiku/full
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r3/sonnet/full
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+S7	skill=['k-ste']	reads=[]
+S7	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/sonnet/full
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=[]	reads=[]
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+done: evals/results/it34-r3/sonnet/full
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+done: evals/results/it34-r3/sonnet/full
+S11	skill=[]	reads=[]
+S11	skill=[]	reads=[]
+S11	skill=['k-ste']	reads=[]
+S11	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+S14	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r3/sonnet/full
+S14	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S14	skill=['k-ste']	reads=['references/rewrite.md']
+S14	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/haiku/full
+done: evals/results/it34-r3/sonnet/full
+S21	skill=['k-ste']	reads=[]
+S21	skill=['k-ste']	reads=[]
+done: evals/results/it34-r3/sonnet/full
+S21	skill=[]	reads=[]
+S21	skill=['k-ste']	reads=[]

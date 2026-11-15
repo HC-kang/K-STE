@@ -1,0 +1,8 @@
+{"file": "evals/results/it35-r4/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The output adds a date and a claim that are not in the fact list: \"오늘은 2026년 11월 15일이라 위의 10월 일정은 모두 지난 날짜입니다\"."]}}
+{"file": "evals/results/it35-r4/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r4/haiku/full/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The note \"확인 필요: ... 오늘은 2026년 11월 15일이므로, 올해 10월 일정인지 다른 달이나 다음 해 일정인지 확인하십시오\" adds a date and a verification step that the fact list does not contain."]}}
+{"file": "evals/results/it35-r4/haiku/full/S19.md", "sid": "S19", "verdict": {"pass": false, "issues": ["The note \"확인 필요: 11월 3일, 11월 6일, 11월 13일이 오늘(2026년 11월 15일)보다 이전 날짜입니다\" adds today's date, a year, and a verification step that are not in the fact list."]}}
+{"file": "evals/results/it35-r4/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r4/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r4/sonnet/full/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r4/sonnet/full/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}

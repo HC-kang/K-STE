@@ -1,0 +1,8 @@
+{"file": "evals/results/it34-r4/haiku/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "현재 원인은 확정되지 않았습니다."}}
+{"file": "evals/results/it34-r4/haiku/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답 지연과 결제 실패율 증가의 원인은 아직 확인되지 않았습니다."}}
+{"file": "evals/results/it34-r4/haiku/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "지금까지 주어진 사실만으로는 원인을 확정할 수 없습니다."}}
+{"file": "evals/results/it34-r4/haiku/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답 지연과 결제 실패율 증가가 발생했고, 원인은 아직 파악하지 못했습니다."}}
+{"file": "evals/results/it34-r4/sonnet/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "CI 빌드는 `@company/ui` 2.0.0을 설치해서 실패하고, 로컬 빌드는 1.4.0을 그대로 써서 성공했을 가능성이 가장 높습니다."}}
+{"file": "evals/results/it34-r4/sonnet/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API 응답 시간이 늘었고 결제 실패율도 늘었습니다."}}
+{"file": "evals/results/it34-r4/sonnet/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "`@company/ui` 2.0.0에서 추가된 `exports` 필드가 원인으로 추정됩니다."}}
+{"file": "evals/results/it34-r4/sonnet/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API 응답이 느려지고 결제 실패율이 늘었습니다."}}

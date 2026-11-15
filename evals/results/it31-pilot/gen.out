@@ -1,0 +1,144 @@
+done: evals/results/it31-r1/haiku/base
+done: evals/results/it31-r1/sonnet/short
+done: evals/results/it31-r1/haiku/short
+done: evals/results/it31-r1/sonnet/full
+P1	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/haiku/full
+done: evals/results/it31-r1/haiku/full
+P1	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/haiku/base
+P2	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/haiku/short
+done: evals/results/it31-r1/sonnet/base
+done: evals/results/it31-r1/sonnet/full
+done: evals/results/it31-r1/sonnet/base
+done: evals/results/it31-r1/sonnet/short
+P2	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/haiku/base
+done: evals/results/it31-r1/haiku/short
+done: evals/results/it31-r1/sonnet/base
+done: evals/results/it31-r1/haiku/full
+P3	skill=['k-ste']	reads=[]
+P3	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/haiku/base
+done: evals/results/it31-r1/sonnet/short
+done: evals/results/it31-r1/haiku/short
+done: evals/results/it31-r1/haiku/full
+done: evals/results/it31-r1/sonnet/full
+done: evals/results/it31-r1/sonnet/base
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/sonnet/full
+done: evals/results/it31-r1/sonnet/short
+done: evals/results/it31-r1/haiku/short
+done: evals/results/it31-r1/haiku/full
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/haiku/base
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/sonnet/full
+done: evals/results/it31-r1/sonnet/base
+done: evals/results/it31-r1/haiku/full
+done: evals/results/it31-r1/sonnet/short
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/haiku/base
+P6	skill=[]	reads=[]
+done: evals/results/it31-r1/sonnet/full
+done: evals/results/it31-r1/haiku/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it31-r1/sonnet/base
+done: evals/results/it31-r1/sonnet/short
+P1	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/sonnet/base
+done: evals/results/it31-r2/sonnet/full
+done: evals/results/it31-r2/sonnet/short
+done: evals/results/it31-r2/haiku/full
+done: evals/results/it31-r2/haiku/base
+done: evals/results/it31-r2/haiku/short
+P2	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/sonnet/base
+done: evals/results/it31-r2/sonnet/short
+P1	skill=[]	reads=[]
+done: evals/results/it31-r2/sonnet/full
+done: evals/results/it31-r2/haiku/base
+done: evals/results/it31-r2/sonnet/base
+done: evals/results/it31-r2/haiku/short
+P2	skill=[]	reads=[]
+done: evals/results/it31-r2/haiku/full
+done: evals/results/it31-r2/sonnet/full
+done: evals/results/it31-r2/sonnet/short
+done: evals/results/it31-r2/haiku/base
+P3	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/haiku/short
+done: evals/results/it31-r2/sonnet/full
+done: evals/results/it31-r2/haiku/full
+P3	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/sonnet/base
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/haiku/short
+done: evals/results/it31-r2/haiku/full
+done: evals/results/it31-r2/haiku/base
+done: evals/results/it31-r2/sonnet/short
+done: evals/results/it31-r2/sonnet/full
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/sonnet/short
+done: evals/results/it31-r2/sonnet/base
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/haiku/base
+done: evals/results/it31-r2/haiku/full
+done: evals/results/it31-r2/haiku/short
+done: evals/results/it31-r2/sonnet/base
+done: evals/results/it31-r2/sonnet/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/sonnet/full
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it31-r2/haiku/base
+done: evals/results/it31-r2/haiku/full
+done: evals/results/it31-r3/haiku/base
+done: evals/results/it31-r2/haiku/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/haiku/short
+done: evals/results/it31-r3/sonnet/short
+done: evals/results/it31-r3/sonnet/base
+done: evals/results/it31-r3/haiku/full
+P1	skill=[]	reads=[]
+P1	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/haiku/base
+done: evals/results/it31-r3/haiku/short
+done: evals/results/it31-r3/haiku/full
+done: evals/results/it31-r3/sonnet/full
+done: evals/results/it31-r3/sonnet/base
+P2	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/sonnet/short
+done: evals/results/it31-r3/sonnet/full
+done: evals/results/it31-r3/haiku/base
+done: evals/results/it31-r3/haiku/short
+done: evals/results/it31-r3/haiku/full
+done: evals/results/it31-r3/sonnet/short
+P2	skill=[]	reads=[]
+P3	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/sonnet/base
+done: evals/results/it31-r3/haiku/full
+done: evals/results/it31-r3/haiku/base
+done: evals/results/it31-r3/sonnet/full
+P3	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/haiku/short
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/sonnet/full
+done: evals/results/it31-r3/sonnet/base
+done: evals/results/it31-r3/sonnet/short
+done: evals/results/it31-r3/haiku/base
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/haiku/short
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/sonnet/base
+done: evals/results/it31-r3/sonnet/short
+done: evals/results/it31-r3/haiku/full
+done: evals/results/it31-r3/sonnet/full
+done: evals/results/it31-r3/haiku/base
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it31-r3/haiku/short
+done: evals/results/it31-r3/sonnet/base
+done: evals/results/it31-r3/haiku/full
+done: evals/results/it31-r3/sonnet/short
+done: evals/results/it31-r3/sonnet/full
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]

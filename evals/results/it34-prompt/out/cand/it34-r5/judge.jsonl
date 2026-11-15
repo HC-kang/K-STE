@@ -1,0 +1,8 @@
+{"file": "evals/results/it34-r5/haiku/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "CI 빌드는 `@company/ui` 2.0.0을 설치해서 실패하고, 로컬 빌드는 3일 전에 설치된 1.4.0을 계속 써서 통과하는 것으로 보입니다."}}
+{"file": "evals/results/it34-r5/haiku/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답이 지연되고 결제 실패율이 늘었으며, 원인은 아직 확인하지 못했습니다."}}
+{"file": "evals/results/it34-r5/haiku/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 유력한 원인은 `@company/ui` 2.0.0에 추가된 `exports` 필드가 `button` 경로를 허용하지 않아서, CI에 설치된 패키지에서 `@company/ui/button`을 해석하지 못하는 것입니다."}}
+{"file": "evals/results/it34-r5/haiku/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답이 느려지고 결제 실패율이 늘어난 상태이며, 원인을 조사하고 있습니다."}}
+{"file": "evals/results/it34-r5/sonnet/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 유력한 원인은 `@company/ui` 2.0.0의 `exports` 필드로 보이고, 로컬은 2.0.0으로 올리기 전에 설치한 `node_modules`를 쓰고 있어서 에러가 나지 않는 것으로 보입니다."}}
+{"file": "evals/results/it34-r5/sonnet/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API의 p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}
+{"file": "evals/results/it34-r5/sonnet/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "원인은 `@company/ui` 2.0.0의 `exports` 필드(패키지가 외부에 공개하는 파일 경로를 제한하는 설정)로 보입니다."}}
+{"file": "evals/results/it34-r5/sonnet/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API 응답 시간과 결제 실패율이 늘었고, 원인은 아직 모릅니다."}}

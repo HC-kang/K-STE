@@ -23,6 +23,8 @@ SENT_SPLIT = re.compile(r"(?<=[.?!])\s+")
 TRAIL = re.compile(r"[\s.?!:\"'”’)\]]+$")
 QUOTED = re.compile(r"\"[^\"]*\"|“[^”]*”|'[^']*'|‘[^’]*’")
 WARNING_BOLD = re.compile(r"\*\*\s*(경고|주의|위험|WARNING|CAUTION)[^*\n]*\*\*")
+# K10 (34차): 라벨 볼드 줄("**원인**", "**담당자**: 김민수", "- **원인**: ...")은 결함이 아니다. 라벨은 20자 이하다.
+LABEL_BOLD = re.compile(r"^\s*(?:[-*+]\s+)?\*\*[^*\n]{1,20}?:?\*\*\s*(?::.*)?$|^\s*(?:[-*+]\s+)?\*\*[^*\n]{1,20}:\*\*.*$", re.M)
 
 PATTERNS = {
     "bold": re.compile(r"\*\*[^*\n]+\*\*"),  # counted after legal warning bold is removed (K10)
@@ -77,11 +79,11 @@ def register_of(sentence):
 
 def score(text):
     text = INLINE.sub("CODE", FENCE.sub(strip_code, text))
-    r = {k: len(p.findall(WARNING_BOLD.sub("", text) if k == "bold" else text)) for k, p in PATTERNS.items()}
+    r = {k: len(p.findall(LABEL_BOLD.sub("", WARNING_BOLD.sub("", text)) if k == "bold" else text)) for k, p in PATTERNS.items()}
     r.update(title=0, header=0, hr=0, closer=0, narration=0, nominal=0, fragment=0, preamble=0, max_eojeol=0)
     reg = {"formal": 0, "haeyo": 0, "plain": 0}
     first = True
-    section = None  # sentence count under the current header; None before the first header
+    labels = total = 0  # K10 (34차): 세 문장 미만인 답에 헤더나 라벨을 붙이면 결함이다(genres.md).
     lines = text.splitlines()
     while lines and not lines[0].strip():
         lines.pop(0)
@@ -90,19 +92,21 @@ def score(text):
         lines.pop(0)
     for line in lines:
         if HEADER.match(line):
-            # K10: a header over a section of fewer than three sentences is a defect (replies only).
-            r["header"] += section is not None and section < 3
-            section = 0
+            labels += 1
             continue
         if HR.match(line):
             r["hr"] += 1
             continue
         if TABLE.match(line):
-            if section is not None and not TABLE_RULE.match(line):
-                section += 1
+            total += not TABLE_RULE.match(line)
             continue
         if not line.strip():
             continue
+        if LABEL_BOLD.match(QUOTE.sub("", line)):  # 라벨만 있는 줄은 문장으로 세지 않고, "라벨: 값"은 값만 센다.
+            labels += 1
+            line = re.sub(r"^\s*(?:[-*+]\s+)?\*\*[^*\n]{1,20}?:?\*\*\s*:?\s*", "", QUOTE.sub("", line))
+            if not line.strip():
+                continue
         is_list = bool(LIST.match(line))
         line = QUOTE.sub("", LIST.sub("", line))
         if first:
@@ -112,8 +116,7 @@ def score(text):
         if (is_list and len(line.split()) >= 3 and not LABEL.match(line)
                 and not line.rstrip().endswith("?") and register_of(line) is None):
             r["fragment"] += 1
-        if section is not None:
-            section += len(sentences(line))
+        total += len(sentences(line))
         for s in sentences(line):
             end = TRAIL.sub("", s)
             r["closer"] += bool(CLOSER.search(s)) and not end.endswith("시오")
@@ -124,7 +127,7 @@ def score(text):
             kind = register_of(s)
             if kind:
                 reg[kind] += 1
-    r["header"] += section is not None and section < 3
+    r["header"] = int(labels > 0 and total < 3)
     r.update(reg)
     r["style_mixed"] = sum(reg.values()) - max(reg.values())
     return r
@@ -201,7 +204,12 @@ def self_test():
         ("문제는 A ― B입니다.", "emdash", 1),
         ("범위는 2020–2024입니다.", "emdash", 0),
         ("본문입니다.\n## 원인\n본문입니다.", "header", 1),
-        ("## 원인\n하나입니다. 둘입니다. 셋입니다.\n## 조치\n하나입니다.", "header", 1),
+        ("## 원인\n하나입니다. 둘입니다. 셋입니다.\n## 조치\n하나입니다.", "header", 0),  # 34차부터 섹션 길이는 보지 않는다
+        ("상태입니다.\n**원인**\n- 모릅니다.", "header", 1),
+        ("상태입니다.\n\n**원인**\n- 모릅니다.\n- 확인하고 있습니다.\n\n**담당자**: 김민수", "header", 0),
+        ("상태입니다.\n\n**원인**\n- 모릅니다.\n\n**담당자**: 김민수", "bold", 0),
+        ("- **원인**: 아직 모릅니다.", "bold", 0),
+        ("**[장애 공유] 결제 API 응답 지연 및 결제 실패율 증가**", "bold", 1),
         ("## 원인\n- 하나입니다.\n- 둘입니다.\n- 셋입니다.", "header", 0),
         ("# 제목\n본문입니다.", "title", 1),
         ("# 제목\n본문입니다.", "header", 0),

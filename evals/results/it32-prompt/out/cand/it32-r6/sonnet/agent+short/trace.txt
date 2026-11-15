@@ -1,0 +1,2 @@
+P6	skill=['k-ste']	reads=[]
+P7	skill=[]	reads=[]

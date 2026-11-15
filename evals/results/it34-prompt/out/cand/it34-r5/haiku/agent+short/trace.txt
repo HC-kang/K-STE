@@ -1,0 +1,2 @@
+S2	skill=[]	reads=[]
+S10	skill=[]	reads=[]

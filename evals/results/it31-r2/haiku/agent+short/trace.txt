@@ -1,0 +1,6 @@
+P1	skill=[]	reads=[]
+P2	skill=[]	reads=[]
+P3	skill=['k-ste']	reads=[]
+P4	skill=['k-ste']	reads=[]
+P5	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]

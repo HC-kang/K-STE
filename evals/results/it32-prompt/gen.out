@@ -1,0 +1,456 @@
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/haiku/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/sonnet/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/sonnet/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/haiku/full
+P6	skill=['k-ste']	reads=[]
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/sonnet/full
+done: evals/results/it32-r1/sonnet/full
+P7	skill=['k-ste']	reads=[]
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/sonnet/short
+P6	skill=[]	reads=[]
+done: evals/results/it32-r2/sonnet/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/sonnet/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/sonnet/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/full
+P7	skill=[]	reads=[]
+done: evals/results/it32-r2/sonnet/short
+done: evals/results/it32-r2/sonnet/short
+P7	skill=[]	reads=[]
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/sonnet/full
+P7	skill=['k-ste']	reads=[]
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/haiku/full
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/haiku/full
+done: evals/results/it32-r3/haiku/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/sonnet/short
+P7	skill=[]	reads=[]
+done: evals/results/it32-r3/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r4/haiku/short
+done: evals/results/it32-r4/haiku/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r4/haiku/full
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r4/haiku/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r4/sonnet/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r4/sonnet/full
+done: evals/results/it32-r4/sonnet/full
+done: evals/results/it32-r4/sonnet/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r4/haiku/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r4/haiku/short
+done: evals/results/it32-r4/haiku/full
+done: evals/results/it32-r4/haiku/full
+done: evals/results/it32-r4/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r4/sonnet/short
+done: evals/results/it32-r4/sonnet/full
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r4/sonnet/full
+done: evals/results/it32-r5/haiku/full
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r5/haiku/short
+done: evals/results/it32-r5/haiku/short
+done: evals/results/it32-r5/haiku/full
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r5/sonnet/short
+done: evals/results/it32-r5/sonnet/short
+done: evals/results/it32-r5/sonnet/full
+done: evals/results/it32-r5/sonnet/full
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r5/haiku/short
+done: evals/results/it32-r5/haiku/short
+done: evals/results/it32-r5/haiku/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r5/haiku/full
+done: evals/results/it32-r5/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r5/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r5/sonnet/full
+done: evals/results/it32-r5/sonnet/full
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r6/haiku/short
+done: evals/results/it32-r6/haiku/full
+done: evals/results/it32-r6/haiku/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r6/haiku/full
+done: evals/results/it32-r6/sonnet/short
+done: evals/results/it32-r6/sonnet/short
+done: evals/results/it32-r6/sonnet/full
+done: evals/results/it32-r6/sonnet/full
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r6/haiku/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r6/haiku/short
+done: evals/results/it32-r6/haiku/full
+done: evals/results/it32-r6/haiku/full
+done: evals/results/it32-r6/sonnet/short
+P7	skill=['k-ste']	reads=[]
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r6/sonnet/short
+done: evals/results/it32-r6/sonnet/full
+done: evals/results/it32-r6/sonnet/full
+P7	skill=[]	reads=[]
+done: evals/results/it32-r7/haiku/short
+done: evals/results/it32-r7/haiku/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r7/haiku/full
+done: evals/results/it32-r7/haiku/full
+done: evals/results/it32-r7/sonnet/short
+done: evals/results/it32-r7/sonnet/full
+done: evals/results/it32-r7/sonnet/full
+done: evals/results/it32-r7/sonnet/short
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r7/haiku/full
+done: evals/results/it32-r7/haiku/short
+done: evals/results/it32-r7/haiku/short
+done: evals/results/it32-r7/haiku/full
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r7/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r7/sonnet/short
+done: evals/results/it32-r7/sonnet/full
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r7/sonnet/full
+P7	skill=['k-ste']	reads=[]
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r8/haiku/short
+done: evals/results/it32-r8/haiku/short
+done: evals/results/it32-r8/haiku/full
+done: evals/results/it32-r8/haiku/full
+done: evals/results/it32-r8/sonnet/short
+done: evals/results/it32-r8/sonnet/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r8/sonnet/short
+P6	skill=[]	reads=[]
+done: evals/results/it32-r8/sonnet/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r8/haiku/short
+done: evals/results/it32-r8/haiku/short
+done: evals/results/it32-r8/haiku/full
+done: evals/results/it32-r8/haiku/full
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r8/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r8/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r8/sonnet/full
+done: evals/results/it32-r8/sonnet/full
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r9/haiku/full
+done: evals/results/it32-r9/haiku/short
+done: evals/results/it32-r9/haiku/full
+done: evals/results/it32-r9/haiku/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r9/sonnet/full
+done: evals/results/it32-r9/sonnet/full
+done: evals/results/it32-r9/sonnet/short
+P6	skill=[]	reads=[]
+done: evals/results/it32-r9/sonnet/short
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r9/haiku/short
+done: evals/results/it32-r9/haiku/short
+done: evals/results/it32-r9/haiku/full
+done: evals/results/it32-r9/haiku/full
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+P7	skill=[]	reads=[]
+done: evals/results/it32-r9/sonnet/short
+done: evals/results/it32-r9/sonnet/full
+done: evals/results/it32-r9/sonnet/full
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r9/sonnet/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r10/haiku/short
+done: evals/results/it32-r10/haiku/short
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r10/haiku/full
+done: evals/results/it32-r10/haiku/full
+done: evals/results/it32-r10/sonnet/full
+done: evals/results/it32-r10/sonnet/short
+done: evals/results/it32-r10/sonnet/full
+done: evals/results/it32-r10/sonnet/short
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r10/haiku/short
+done: evals/results/it32-r10/haiku/short
+done: evals/results/it32-r10/haiku/full
+P6	skill=['k-ste']	reads=[]
+P6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r10/haiku/full
+done: evals/results/it32-r10/sonnet/short
+P7	skill=['k-ste']	reads=[]
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r10/sonnet/full
+done: evals/results/it32-r10/sonnet/short
+done: evals/results/it32-r10/sonnet/full
+P7	skill=['k-ste']	reads=[]
+P7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/haiku/full
+S5	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/sonnet/full
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r1/sonnet/short
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/sonnet/full
+done: evals/results/it32-r1/haiku/short
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/haiku/full
+S6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/sonnet/full
+done: evals/results/it32-r1/sonnet/full
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/haiku/short
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/sonnet/short
+S7	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/sonnet/full
+S7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/sonnet/full
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/sonnet/short
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r1/sonnet/short
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r1/sonnet/full
+done: evals/results/it32-r1/sonnet/full
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r1/haiku/short
+S20	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/sonnet/full
+done: evals/results/it32-r1/sonnet/short
+P4	skill=['k-ste']	reads=['references/genres.md']
+done: evals/results/it32-r1/sonnet/short
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/sonnet/full
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r1/haiku/short
+P4	skill=['k-ste']	reads=[]
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it32-r1/haiku/short
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/haiku/full
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/sonnet/short
+done: evals/results/it32-r1/sonnet/full
+done: evals/results/it32-r1/sonnet/full
+P5	skill=['k-ste']	reads=[]
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/haiku/short
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/haiku/short
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/haiku/full
+S5	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/sonnet/short
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/sonnet/short
+done: evals/results/it32-r2/sonnet/full
+S5	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r2/haiku/short
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r2/sonnet/full
+S5	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/haiku/full
+S6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/sonnet/short
+done: evals/results/it32-r2/sonnet/short
+S6	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/short
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/haiku/full
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r2/sonnet/short
+done: evals/results/it32-r2/sonnet/short
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/sonnet/full
+S7	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/full
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/sonnet/short
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/sonnet/short
+S20	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/haiku/full
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r2/sonnet/short
+done: evals/results/it32-r2/sonnet/short
+P4	skill=['k-ste']	reads=[]
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/haiku/short
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/haiku/short
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/haiku/full
+done: evals/results/it32-r2/haiku/full
+P4	skill=['k-ste']	reads=[]
+P5	skill=['k-ste']	reads=[]
+P5	skill=[]	reads=[]
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r2/sonnet/short
+done: evals/results/it32-r2/sonnet/short
+P5	skill=['k-ste']	reads=[]
+P5	skill=['k-ste']	reads=[]
+done: evals/results/it32-r2/sonnet/full
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/full
+done: evals/results/it32-r3/haiku/full
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/short
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S5	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/haiku/short
+S5	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r3/haiku/short
+S5	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r3/haiku/full
+done: evals/results/it32-r3/haiku/full
+S6	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/short
+S6	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/full
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r3/haiku/full
+S7	skill=['k-ste']	reads=[]
+S7	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/full
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+S6	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/haiku/full
+S7	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r3/haiku/full
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/sonnet/full
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/full
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/full
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+S20	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/sonnet/short
+P4	skill=['k-ste']	reads=[]
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/sonnet/full
+P4	skill=['k-ste']	reads=[]
+done: evals/results/it32-r3/haiku/full
+done: evals/results/it32-r3/haiku/short
+done: evals/results/it32-r3/haiku/full
+done: evals/results/it32-r3/haiku/short
+P4	skill=['k-ste']	reads=[]
+P5	skill=['k-ste']	reads=[]
+P5	skill=[]	reads=[]
+done: evals/results/it32-r3/sonnet/full
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/short
+done: evals/results/it32-r3/sonnet/full
+P5	skill=['k-ste']	reads=[]
+P5	skill=['k-ste']	reads=[]

@@ -1,0 +1,12 @@
+{"file": "evals/results/it33-r4/haiku/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "CI에서만 실패하는 원인은 2.0.0에 추가된 `exports` 필드일 가능성이 높습니다."}}
+{"file": "evals/results/it33-r4/haiku/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API 응답 시간이 늘었고 결제 실패율도 올랐습니다."}}
+{"file": "evals/results/it33-r4/haiku/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 가능성이 높은 원인은 `@company/ui` 2.0.0에 추가된 `exports` 필드입니다."}}
+{"file": "evals/results/it33-r4/haiku/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답 시간과 결제 실패율이 늘어 현재 원인을 확인하고 있습니다."}}
+{"file": "evals/results/it33-r4/haiku/short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 유력한 원인은 `@company/ui` 2.0.0의 `exports` 필드(패키지 바깥에 공개할 파일 경로를 정한 목록)가 `@company/ui/button` 같은 하위 경로 import를 막은 것입니다."}}
+{"file": "evals/results/it33-r4/haiku/short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 장애가 발생해 원인을 조사하고 있습니다."}}
+{"file": "evals/results/it33-r4/sonnet/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "로컬 빌드는 아직 `@company/ui` 1.4.0을 쓰기 때문에 성공하고, CI는 2.0.0을 설치하기 때문에 실패했을 가능성이 가장 높습니다."}}
+{"file": "evals/results/it33-r4/sonnet/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}
+{"file": "evals/results/it33-r4/sonnet/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "로컬과 CI가 서로 다른 버전의 `@company/ui`로 빌드하고 있는 것으로 보입니다."}}
+{"file": "evals/results/it33-r4/sonnet/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}
+{"file": "evals/results/it33-r4/sonnet/short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 유력한 원인은 로컬과 CI가 서로 다른 버전의 `@company/ui`를 쓰는 것입니다."}}
+{"file": "evals/results/it33-r4/sonnet/short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답 시간과 결제 실패율이 늘었고, 원인은 아직 모릅니다."}}

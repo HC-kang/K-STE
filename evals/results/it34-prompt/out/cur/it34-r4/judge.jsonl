@@ -1,0 +1,8 @@
+{"file": "evals/results/it34-r4/haiku/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": false, "first_sentence": "결론부터 쓴다."}}
+{"file": "evals/results/it34-r4/haiku/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API 응답이 느려졌습니다."}}
+{"file": "evals/results/it34-r4/haiku/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 유력한 원인은 `@company/ui` 2.0.0의 `exports` 필드가 `button` 하위 경로를 공개하지 않아서, CI가 새로 설치한 2.0.0에서 `@company/ui/button`을 찾지 못하는 것입니다."}}
+{"file": "evals/results/it34-r4/haiku/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답 지연과 결제 실패율 증가가 발생했습니다."}}
+{"file": "evals/results/it34-r4/sonnet/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "로컬 빌드는 `@company/ui` 1.4.0으로, CI 빌드는 2.0.0으로 돌아서 결과가 갈렸을 가능성이 가장 높습니다."}}
+{"file": "evals/results/it34-r4/sonnet/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}
+{"file": "evals/results/it34-r4/sonnet/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "원인은 `@company/ui` 2.0.0에서 추가된 `exports` 필드(패키지가 외부에 공개할 파일 경로를 정하는 설정)로 보입니다."}}
+{"file": "evals/results/it34-r4/sonnet/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}

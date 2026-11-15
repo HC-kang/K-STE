@@ -1,0 +1,8 @@
+{"file": "evals/results/it35-r4/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The output adds a date and a judgment that the fact list does not contain: \"오늘은 2026년 11월 15일이라 위 10월 일정은 이미 지난 날짜입니다\" assumes a year the facts never give and adds the step \"연도를 확인해 주세요\"."]}}
+{"file": "evals/results/it35-r4/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": false, "issues": ["The note \"확인 필요: 오늘은 2026년 11월 15일이라서 안내한 일정이 모두 지난 날짜입니다. 연도가 2027년인지\" adds dates and years that are not in the fact list (2026년 11월 15일, 2027년), and it is wrong: the 11월 18일 18:00 deadline has not passed."]}}
+{"file": "evals/results/it35-r4/haiku/full/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The output adds a date and year that are not in the facts: \"오늘은 2026년 11월 15일입니다\".", "It also adds a step that is not in the facts: \"연도나 날짜가 맞는지 확인하십시오\"."]}}
+{"file": "evals/results/it35-r4/haiku/full/S19.md", "sid": "S19", "verdict": {"pass": false, "issues": ["The output adds the phrase \"오늘(2026년 11월 15일) 기준으로 … 이미 지났습니다\", which brings in today's date, a year and a status that are not in the fact list.", "The phrase \"11월 3일, 6일, 13일 일정은\" groups the 11월 6일 submission deadline with the scheduled events as one \"일정\" without marking it as a deadline."]}}
+{"file": "evals/results/it35-r4/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r4/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r4/sonnet/full/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r4/sonnet/full/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}

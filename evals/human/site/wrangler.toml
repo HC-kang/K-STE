@@ -1,0 +1,13 @@
+# 배포: cd evals/human/site && npx wrangler deploy
+# 결과 페이지 키: npx wrangler secret put RESULTS_KEY
+name = "work-reading"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "work-reading"
+database_id = "8dc2e224-6e47-4d2e-9456-52e8b4b4b6ac"

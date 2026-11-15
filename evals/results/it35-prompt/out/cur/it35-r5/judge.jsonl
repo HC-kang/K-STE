@@ -1,0 +1,8 @@
+{"file": "evals/results/it35-r5/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The summary span \"10월 22일부터 30일까지\" ends on a deadline (the password change is due by 10월 30일) without labeling it as one (마감/기한), and its start date, 10월 22일, is also a deadline (the survey is due by then)."]}}
+{"file": "evals/results/it35-r5/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r5/haiku/full/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The announcement adds dates and years not in the facts list: \"2026년 10월로 보면 오늘(2026년 11월 15일) 기준으로 이미 지난 일정입니다. 2027년 10월을 뜻한다면 연도를 확인하십시오.\""]}}
+{"file": "evals/results/it35-r5/haiku/full/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r5/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r5/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r5/sonnet/full/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it35-r5/sonnet/full/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}

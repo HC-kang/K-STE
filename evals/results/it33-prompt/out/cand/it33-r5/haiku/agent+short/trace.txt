@@ -1,0 +1,2 @@
+S2	skill=['k-ste']	reads=['references/genres.md']
+S10	skill=[]	reads=[]

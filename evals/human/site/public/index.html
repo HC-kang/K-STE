@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>업무 메시지 읽기</title>
+<style>
+:root {
+  --bg: #f4f2ee; --surface: #ffffff; --ink: #1f2328; --muted: #646a73; --line: #e2ded6;
+  --accent: #1f6f5c; --accent-ink: #ffffff; --accent-soft: #e3f1ec; --msg: #fbfaf7; --err: #b3261e;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141617; --surface: #1d2022; --ink: #e8e6e1; --muted: #9da3a9; --line: #2f3336;
+    --accent: #6cc4a8; --accent-ink: #10221c; --accent-soft: #1f3530; --msg: #191c1e; --err: #f2b8b5; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-text-size-adjust: 100%;
+  padding: 20px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)); }
+main { max-width: 40rem; margin: 0 auto; display: grid; gap: 22px; }
+h1 { font-size: 1.55rem; line-height: 1.35; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.facts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.88rem; color: var(--muted); }
+.top { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
+.msg { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.ch { padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); background: var(--msg); }
+.ch::before { content: "# "; font-family: var(--mono); color: var(--accent); }
+.post { padding: 14px 16px 16px; overflow-wrap: anywhere; min-width: 0; }
+.post > :first-child { margin-top: 0; } .post > :last-child { margin-bottom: 0; }
+.post h1, .post h2, .post h3 { font-size: 1rem; margin: 1em 0 .35em; }
+.post p, .post ul, .post ol { margin: .45em 0; } .post ul, .post ol { padding-left: 1.3em; }
+.post.raw { white-space: pre-wrap; }
+.tablewrap { overflow-x: auto; margin: .6em 0; }
+.post table { border-collapse: collapse; font-size: .92rem; } .post th, .post td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; white-space: nowrap; }
+.ask { font-size: .9rem; color: var(--muted); margin-bottom: -10px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; }
+legend { font-weight: 650; padding: 0; margin-bottom: 10px; line-height: 1.5; }
+.opt { display: flex; gap: 10px; align-items: center; padding: 13px 15px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .15s, background .15s; }
+.opt:hover { border-color: var(--accent); }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); }
+.opt.check::before { border-radius: 5px; }
+.opt:has(input:checked)::before { border: 5px solid var(--accent); }
+.opt.check:has(input:checked)::before { border: 0; background: var(--accent); }
+.num { display: flex; align-items: center; gap: 8px; }
+input[type=number], textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 13px; }
+input[type=number] { width: 8rem; } input:disabled { opacity: .45; }
+textarea { width: 100%; min-height: 4.6em; resize: vertical; }
+textarea:focus, input[type=number]:focus { outline: none; border-color: var(--accent); }
+details summary { cursor: pointer; color: var(--muted); font-size: .92rem; }
+details[open] summary { margin-bottom: 8px; }
+.quote { margin: 0; font-size: 1.22rem; font-weight: 650; line-height: 1.5; padding: 20px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+button { font: inherit; font-weight: 650; border: 0; border-radius: 12px; padding: 14px 20px; background: var(--accent); color: var(--accent-ink); cursor: pointer; width: 100%; }
+button.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+button:disabled { opacity: .35; cursor: not-allowed; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.err { color: var(--err); font-size: .92rem; }
+.code { font-family: var(--mono); font-size: 2.2rem; letter-spacing: .18em; text-align: center; padding: 18px; background: var(--surface); border: 1.5px dashed var(--accent); border-radius: 16px; user-select: all; }
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"><p class="muted">불러오는 중이에요.</p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script>
+const STORE = "work-reading-v1";
+const app = document.getElementById("app");
+let st = load() || {};
+let shownAt = performance.now();
+
+function load() { try { return JSON.parse(localStorage.getItem(STORE)); } catch (e) { return null; } }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const $ = s => app.querySelector(s);
+const total = () => st.items.length + st.bench.length;
+
+async function post(url, data) {
+  const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+function renderPost(text) {
+  if (!window.marked) return `<div class="post raw">${esc(text)}</div>`;
+  const div = document.createElement("div");
+  div.className = "post";
+  div.innerHTML = marked.parse(text, { gfm: true, breaks: true });
+  div.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "tablewrap"; t.replaceWith(w); w.appendChild(t); });
+  return div.outerHTML;
+}
+
+const chips = (name, opts) => opts.map((o, k) =>
+  `<label class="opt"><input type="radio" name="${name}" value="${k}"><span>${esc(o)}</span></label>`).join("");
+
+function question(q) {
+  if (q.type === "choice") return `<fieldset><legend>${esc(q.q)}</legend>${chips("q-" + q.n, q.opts)}</fieldset>`;
+  if (q.type === "text") return `<fieldset><legend>${esc(q.q)}</legend><textarea id="t-${q.n}" maxlength="500" aria-label="답"></textarea></fieldset>`;
+  return `<fieldset><legend>${esc(q.q)}</legend>
+    <div class="num"><input type="number" id="num-${q.n}" min="0" max="100" step="any" inputmode="decimal" aria-label="100번 가운데 몇 번"><span>번쯤</span></div>
+    <label class="opt check"><input type="checkbox" id="na-${q.n}"><span>${esc(st.na)}</span></label></fieldset>`;
+}
+
+function read(q) {
+  if (q.type === "choice") { const c = $(`input[name="q-${q.n}"]:checked`); return c ? Number(c.value) : null; }
+  if (q.type === "text") return $(`#t-${q.n}`).value.trim() || null;
+  if ($(`#na-${q.n}`).checked) return "na";
+  const v = $(`#num-${q.n}`).value, x = Number(v);
+  return v !== "" && Number.isFinite(x) && x >= 0 && x <= 100 ? x : null;
+}
+
+function progress() {
+  return `<div class="top"><span>${st.step} / ${total()}</span><div class="bar"><i style="width:${(st.step - 1) / total() * 100}%"></i></div></div>`;
+}
+
+function intro() {
+  app.innerHTML = `
+    <h1>이 업무 메시지, 어떻게 읽히나요?</h1>
+    <p>동료가 보낸 업무 메시지 8개를 읽고, 어떻게 이해했는지 골라 주세요. 맞히는 문제가 아니에요. 평소 메신저를 읽듯이 읽으면 됩니다.</p>
+    <ul class="facts"><li>10분쯤 걸려요</li><li>이름과 연락처는 묻지 않아요</li><li>끝나면 참여 코드가 나와요</li></ul>
+    <fieldset><legend>어떤 일을 하세요?</legend>${chips("role", ["개발", "개발 외 직무"])}</fieldset>
+    <button id="go" disabled>시작하기</button>
+    <p class="err" id="err" hidden></p>`;
+  app.onchange = () => { $("#go").disabled = !$('input[name="role"]:checked'); };
+  $("#go").onclick = async () => {
+    const role = ["dev", "other"][Number($('input[name="role"]:checked').value)];
+    $("#go").disabled = true;
+    try {
+      const d = await post("/api/start", { role });
+      st = { ...d, role, step: 1, ans: {}, memo: {}, sec: {} };
+      save(); render();
+    } catch (e) {
+      $("#err").hidden = false; $("#err").textContent = "연결하지 못했어요. 잠시 뒤 다시 눌러 주세요."; $("#go").disabled = false;
+    }
+  };
+}
+
+function screen(html, qs, last) {
+  app.innerHTML = `${progress()}${html}<button id="next" disabled>${last ? "제출하기" : "다음"}</button><p class="err" id="err" hidden></p>`;
+  const next = $("#next");
+  app.oninput = app.onchange = e => {
+    if (e.target.id?.startsWith("na-")) $(`#num-${e.target.id.slice(3)}`).disabled = e.target.checked;
+    next.disabled = qs.some(q => read(q) === null);
+  };
+  next.onclick = async () => {
+    qs.forEach(q => { st.ans[q.n] = read(q); });
+    const memo = $("#memo")?.value.trim();
+    if (memo) st.memo[st.step] = memo;
+    st.sec[st.step] = Math.round((st.sec[st.step] || 0) + (performance.now() - shownAt) / 1000);
+    shownAt = performance.now();
+    save();
+    if (!last) { st.step++; save(); render(); scrollTo(0, 0); return; }
+    next.disabled = true; next.textContent = "보내는 중이에요";
+    try {
+      const r = await post("/api/submit", { id: st.id, ans: st.ans, memo: st.memo, sec: st.sec });
+      st.code = r.code; save(); render(); scrollTo(0, 0);
+    } catch (e) {
+      $("#err").hidden = false; $("#err").textContent = "보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.";
+      next.disabled = false; next.textContent = "다시 보내기";
+    }
+  };
+}
+
+function item(it) {
+  screen(`
+    <article class="msg"><div class="ch">${esc(it.scene)}</div>${renderPost(it.text)}</article>
+    <p class="ask">이 메시지를 이렇게 이해했어요</p>
+    ${it.qs.map(question).join("")}
+    <details><summary>헷갈리거나 두 가지로 읽힌 곳이 있었나요? (적지 않아도 돼요)</summary><textarea id="memo" maxlength="1000" aria-label="헷갈린 곳"></textarea></details>`,
+    it.qs, false);
+}
+
+function bench(b, k) {
+  screen(`
+    <p class="muted">${k === 0 ? "마지막으로, 앞의 메시지와 상관없는 문장 3개예요. " : ""}이 문장만 보고 답해 주세요.</p>
+    <blockquote class="quote">${esc(b.s)}</blockquote>
+    ${question({ ...b, type: "choice" })}`,
+    [{ ...b, type: "choice" }], k === st.bench.length - 1);
+}
+
+function done() {
+  app.innerHTML = `
+    <h1>참여해 주셔서 고마워요</h1>
+    <p class="muted">참여 코드</p>
+    <div class="code" id="code">${esc(st.code)}</div>
+    <button class="ghost" id="copy">코드 복사</button>
+    <p>커피 쿠폰을 받을 때 이 코드가 필요해요. 안내받은 곳으로 코드를 보내 주세요.</p>`;
+  $("#copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(st.code); $("#copy").textContent = "복사했어요"; }
+    catch (e) { getSelection().selectAllChildren($("#code")); $("#copy").textContent = "코드를 길게 눌러 복사해 주세요"; }
+  };
+}
+
+function render() {
+  shownAt = performance.now();
+  app.oninput = app.onchange = null;
+  if (st.code) return done();
+  if (!st.id) return intro();
+  const i = st.step - 1;
+  return i < st.items.length ? item(st.items[i]) : bench(st.bench[i - st.items.length], i - st.items.length);
+}
+render();
+</script>
+</body>
+</html>

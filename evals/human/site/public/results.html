@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>읽기 조사 결과</title>
+<style>
+:root { --bg: #f4f2ee; --surface: #fff; --ink: #1f2328; --muted: #646a73; --line: #e2ded6; --accent: #1f6f5c; --soft: #e3f1ec; --bad: #b3261e; --badsoft: #fbe9e7;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif; --mono: ui-monospace, Menlo, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141617; --surface: #1d2022; --ink: #e8e6e1; --muted: #9da3a9; --line: #2f3336; --accent: #6cc4a8; --soft: #1f3530; --bad: #f2b8b5; --badsoft: #3a1f1d; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); padding: 20px 16px 60px; }
+main { max-width: 60rem; margin: 0 auto; display: grid; gap: 18px; }
+h1 { font-size: 1.4rem; margin: 0; } h2 { font-size: 1.08rem; margin: 0; } h3 { font-size: .98rem; margin: 0; font-weight: 600; }
+section, .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.muted { color: var(--muted); } .small { font-size: .86rem; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.stat b { font-size: 1.3rem; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.wrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; min-width: 100%; }
+th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+th { font-weight: 600; background: var(--bg); }
+th.key, td.key { background: var(--soft); }
+td.bad { color: var(--bad); font-weight: 600; }
+tr.flag td { opacity: .5; }
+.tag { font-size: .78rem; color: var(--muted); }
+pre { white-space: pre-wrap; margin: 0; font: .86rem/1.55 var(--sans); background: var(--bg); padding: 10px; border-radius: 8px; }
+.two { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+ul.list { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+select, input, button { font: inherit; } button { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+input[type=password] { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">불러오는 중입니다.</p></main>
+<script>
+const app = document.getElementById("app");
+const V = { base: "기본", kste: "K-STE" };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "-";
+const median = xs => { if (!xs.length) return "-"; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+let D, view = { role: "all", drop: false };
+
+function ask(msg) {
+  app.innerHTML = `<h1>읽기 조사 결과</h1><form class="card" id="f"><p>${msg}</p><div class="row"><input type="password" id="k" placeholder="결과 키" autocomplete="off"><button>열기</button></div></form>`;
+  document.getElementById("f").onsubmit = e => { e.preventDefault(); location.hash = document.getElementById("k").value.trim(); load(); };
+}
+
+async function load() {
+  const key = decodeURIComponent(location.hash.slice(1));
+  if (!key) return ask("결과 키를 넣어 주세요. 키는 링크의 # 뒤에 붙여도 됩니다.");
+  const r = await fetch("/api/export", { headers: { authorization: "Bearer " + key } });
+  if (r.status === 401) return ask("키가 맞지 않습니다.");
+  if (!r.ok) return ask("불러오지 못했습니다. 상태 " + r.status);
+  D = await r.json();
+  render();
+}
+
+function grade(q, a) {
+  if (q.type === "choice") return q.key.includes(a) ? "ok" : q.opts[a] === D.survey.na ? "na" : "bad";
+  if (q.type === "number") return a === "na" ? "ok" : "bad";
+  return "text";
+}
+const ver = (row, i) => row.mask[i] === "1" ? "kste" : "base";
+const totalSec = row => Object.values(row.sec).reduce((a, b) => a + b, 0);
+const controlMiss = row => D.survey.items.flatMap(it => it.qs).filter(q => q.control && grade(q, row.ans[q.n]) === "bad").length;
+const flagged = row => totalSec(row) < 180 || controlMiss(row) >= 2;  // 3분 미만이거나 대조 질문을 2개 이상 틀린 응답
+
+function choiceTable(q, groups) {
+  const head = q.opts.map((o, k) => `<th class="${q.key.includes(k) ? "key" : ""}">${esc(o)}${q.key.includes(k) ? " <span class=tag>정답</span>" : ""}</th>`).join("");
+  const body = groups.map(([label, rows]) => {
+    const as = rows.map(r => r.a), n = as.length, bad = as.filter(a => grade(q, a) === "bad").length;
+    const cells = q.opts.map((_, k) => { const c = as.filter(a => a === k).length; return `<td class="${q.key.includes(k) ? "key" : ""}">${c} <span class=tag>${pct(c, n)}</span></td>`; }).join("");
+    return `<tr><th>${label}</th><td>${n}</td>${cells}${q.key.length ? `<td class="${bad ? "bad" : ""}">${bad} <span class=tag>${pct(bad, n)}</span></td>` : ""}</tr>`;
+  }).join("");
+  return `<div class="wrap"><table><tr><th>판</th><th>n</th>${head}${q.key.length ? "<th>오독</th>" : ""}</tr>${body}</table></div>`;
+}
+
+function otherTable(q, groups) {
+  return `<div class="two">${groups.map(([label, rows]) => {
+    if (q.type === "number") {
+      const nums = rows.map(r => r.a).filter(a => a !== "na");
+      return `<div><h3>${label} (n=${rows.length})</h3><p class="small">모르겠다 ${rows.length - nums.length}명, 숫자 ${nums.length}명, 중앙값 ${median(nums)}</p><p class="small muted">${nums.sort((a, b) => a - b).join(", ") || "-"}</p></div>`;
+    }
+    return `<div><h3>${label} (n=${rows.length})</h3><ul class="list small">${rows.map(r => `<li>${esc(r.a)} <span class=tag>${esc(r.code)}</span></li>`).join("") || "<li class=muted>없음</li>"}</ul></div>`;
+  }).join("")}</div>`;
+}
+
+function render() {
+  const S = D.survey, all = D.rows, done = all.filter(r => r.done_at);
+  const rows = done.filter(r => (view.role === "all" || r.role === view.role) && !(view.drop && flagged(r)));
+  const p6 = S.items.findIndex(it => it.sid === "P6");
+  let h = `<h1>읽기 조사 결과</h1>
+  <section><div class="row">
+    <span class="stat"><b>${all.length}</b>시작</span><span class="stat"><b>${done.length}</b>완료</span>
+    <span class="stat"><b>${done.filter(r => r.role === "dev").length}</b>개발</span><span class="stat"><b>${done.filter(r => r.role === "other").length}</b>개발 외</span>
+    <span class="stat"><b>${done.length ? Math.round(median(done.map(totalSec)) / 6) / 10 : "-"}</b>분 (중앙값)</span>
+    <span class="stat"><b>${done.filter(flagged).length}</b>표시된 응답</span></div>
+  <div class="row small">
+    <label>역할 <select id="role"><option value="all">전체</option><option value="dev">개발</option><option value="other">개발 외</option></select></label>
+    <label><input type="checkbox" id="drop"> 표시된 응답 빼기 (3분 미만 또는 대조 질문 2개 이상 오답)</label>
+    <button id="dl">원자료 JSON 내려받기</button><span class="muted">지금 보는 응답 ${rows.length}건</span></div></section>`;
+
+  S.items.forEach((it, i) => {
+    h += `<section><h2>글 ${i + 1} · ${esc(it.sid)} <span class="tag">${esc(it.risk)}</span></h2>
+      <details><summary class="small muted">두 판 글 보기</summary><div class="two"><div><h3>기본</h3><pre>${esc(it.text.base)}</pre></div><div><h3>K-STE</h3><pre>${esc(it.text.kste)}</pre></div></div></details>`;
+    it.qs.forEach(q => {
+      const groups = ["base", "kste"].map(v => [V[v], rows.filter(r => ver(r, i) === v).map(r => ({ a: r.ans[q.n], code: r.code }))]);
+      h += `<div><h3>${esc(q.n)}. ${esc(q.q)}${q.control ? " <span class=tag>대조</span>" : ""}</h3><p class="small muted">${esc(q.note)}</p></div>`;
+      h += q.type === "choice" ? choiceTable(q, groups) : otherTable(q, groups);
+    });
+    const memos = rows.filter(r => r.memo[i + 1]).map(r => `<li><span class=tag>${V[ver(r, i)]}</span> ${esc(r.memo[i + 1])}</li>`);
+    if (memos.length) h += `<div><h3>헷갈린 곳</h3><ul class="list small">${memos.join("")}</ul></div>`;
+    h += `</section>`;
+  });
+
+  h += `<section><h2>기준 문장</h2>`;
+  S.bench.forEach((b, k) => {
+    const q = { ...b, type: "choice", key: [] };
+    const groups = k === 1 && p6 >= 0
+      ? ["base", "kste"].map(v => [`글 ${p6 + 1}을 ${V[v]}판으로 읽음`, rows.filter(r => ver(r, p6) === v).map(r => ({ a: r.ans[b.n] }))])
+      : [["전체", rows.map(r => ({ a: r.ans[b.n] }))]];
+    h += `<h3>${esc(b.n)}. "${esc(b.s)}" ${esc(b.q)}</h3>${choiceTable(q, groups)}`;
+  });
+  h += `</section>`;
+
+  h += `<section><h2>완료한 응답</h2><p class="small muted">쿠폰을 줄 때 참여 코드를 이 목록과 맞춰 봅니다. 흐린 줄은 표시된 응답입니다.</p><div class="wrap"><table>
+    <tr><th>코드</th><th>역할</th><th>완료 시각</th><th>걸린 시간</th><th>대조 질문 오답</th></tr>
+    ${[...done].reverse().map(r => `<tr class="${flagged(r) ? "flag" : ""}"><td><code>${esc(r.code)}</code></td><td>${r.role === "dev" ? "개발" : "개발 외"}</td>
+      <td>${new Date(r.done_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })}</td><td>${Math.round(totalSec(r) / 6) / 10}분</td><td>${controlMiss(r)}</td></tr>`).join("")}
+    </table></div></section>`;
+
+  app.innerHTML = h;
+  const role = document.getElementById("role"), drop = document.getElementById("drop");
+  role.value = view.role; drop.checked = view.drop;
+  role.onchange = () => { view.role = role.value; render(); };
+  drop.onchange = () => { view.drop = drop.checked; render(); };
+  document.getElementById("dl").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: "application/json" }));
+    a.download = `work-reading-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  };
+}
+load();
+</script>
+</body>
+</html>

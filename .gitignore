@@ -7,3 +7,13 @@ evals/reader/out/rewrite/texts/*/B*
 # reader eval logs can echo prompts that quote blog passages
 evals/reader/out/*.stdout
 evals/reader/out/*.stderr
+
+# research notes quote third-party sources; only the synthesized report is committed
+docs/research/research_notes/
+
+# 읽기 조사 Worker의 로컬 상태와 비밀값
+evals/human/site/.wrangler/
+evals/human/site/.dev.vars
+
+# Cloudflare 로컬 캐시
+.cloudflare/
