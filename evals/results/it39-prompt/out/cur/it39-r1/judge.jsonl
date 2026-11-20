@@ -1,0 +1,18 @@
+{"file": "evals/results/it39-r1/haiku/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "로컬 캐시와 Redis 캐시의 차이는 데이터를 저장하는 위치입니다."}}
+{"file": "evals/results/it39-r1/haiku/agent+short/S11.md", "sid": "S11", "verdict": {"pass": false, "issues": ["The recommendation \"운영 환경 API 키는 평일 업무 시간(10:00-18:00)에 교체하는 것을 권장한다\" limits a recommendation the list gives for all key rotation to production keys only, which adds an exception for development keys that the list does not contain."]}}
+{"file": "evals/results/it39-r1/haiku/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it39-r1/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it39-r1/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": false, "issues": ["The email adds a date and year that are not in the fact list: \"오늘은 2026년 11월 16일인데\".", "The email adds a step that is not in the fact list: \"연도가 맞는지 확인하십시오.\""]}}
+{"file": "evals/results/it39-r1/haiku/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it39-r1/haiku/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it39-r1/haiku/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it39-r1/haiku/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis를 도입하면 서버 4대가 같은 상품 목록을 보게 되어, 서버마다 캐시 내용이 달라서 생기던 문제가 없어집니다."}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it39-r1/sonnet/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}

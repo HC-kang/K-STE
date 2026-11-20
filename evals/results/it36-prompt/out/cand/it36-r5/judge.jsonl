@@ -1,0 +1,4 @@
+{"file": "evals/results/it36-r5/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The note \"확인 필요: ... 오늘인 2026년 11월 15일보다 이전입니다. 공지할 연도를 알려 주십시오.\" adds a date (2026년 11월 15일) and a step that the fact list does not contain.", "\"전 직원은 사전 설문을 10월 22일 18:00까지 제출해야 합니다\" names 전 직원 as the survey's actor, but the facts do not say who submits it."]}}
+{"file": "evals/results/it36-r5/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r5/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r5/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}

@@ -1,2 +1,0 @@
-S27	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
-S28	skill=['k-ste']	reads=[]

@@ -1,0 +1,22 @@
+{"file": "evals/results/it36-r1/haiku/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis를 도입하면 서버마다 가격이 다르게 보이는 문제는 없어집니다."}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "CI에서만 빌드가 실패하는 가장 유력한 원인은 `@company/ui` 2.0.0에 추가된 `exports` 필드이다."}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The output adds a year and today's date that the facts do not contain: \"위 날짜는 모두 2026년 10월로 보이는데, 오늘(2026-11-15)보다 앞선 날짜입니다\"."]}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": false, "issues": ["The appended note \"오늘은 2026년 11월 15일입니다\" adds a date and year that are not in the fact list, and it is not clearly separated from the email body.", "The note's \"킥오프 회의, 디자인 시안 제출, 내부 시연 날짜가 이미 지났습니다\" lists the 11월 6일 deadline as a \"제출 날짜\" alongside scheduled events, so a reader could take it as the day submission happens."]}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r1/haiku/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": true, "issues": ["The subject '백업이' is dropped from '실패한 경우', so it is unclear whether the backup itself or the verification failed."]}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis를 도입하면 API 서버 4대가 상품 목록을 같은 곳에서 읽습니다."}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "원인은 `@company/ui` 2.0.0의 `exports` 필드(패키지가 외부에 공개하는 파일 경로의 목록)로 보입니다."}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "14:02 KST부터 결제 API p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r1/sonnet/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}

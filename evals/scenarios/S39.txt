@@ -1,0 +1,8 @@
+운영팀 한서 님이 아래 조사 메모를 읽고 이렇게 말했어: "다시 다른 방식으로 설명해줘. 지금 뭐가 문제고, 뭘 바꾸려는 거고, 바꾸면 어디에 영향이 가는지." 한서 님은 코드를 읽지 않아. 아래 사실만으로 답해줘.
+
+- 도서관 좌석 예약 서비스 seat-api는 예약이 끝나면 notify-hub에 `POST /v2/notice`를 부른다.
+- seat-api는 호출 직후 `seat_notice_log` 컬렉션에 행을 쓴다. 행에는 `memberName`, `phone`이 원문으로 들어간다. 그 밖에 `noticeId`, `createdAt`이 들어간다.
+- notify-hub는 `resolveChannel` → `upsertMember` → `enqueueNotice` 순서로 처리한다. 문자 발송과 재발송은 notify-hub의 `members`와 `notices` 기록만 쓴다.
+- `seat_notice_log`를 읽는 코드는 seat-api 관리 화면의 "최근 알림 20건" 목록 하나뿐이다. 이 목록은 이름과 번호를 그대로 보여 준다.
+- 바꾸려는 내용: `seat_notice_log`에는 `maskName()`, `maskPhone()` 결과만 쓴다. 이미 쌓인 41,200행은 이번 변경에 포함하지 않는다.
+- notify-hub 운영 DB는 직접 보지 않았다. 위 내용은 notify-hub main 브랜치 코드를 읽은 결과다.

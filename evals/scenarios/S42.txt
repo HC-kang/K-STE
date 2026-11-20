@@ -1,0 +1,24 @@
+아래는 지금까지 너와 나눈 대화야.
+
+[나] 아래 사실을 정리해줘.
+- 도서관 좌석 예약 서비스 seat-api는 예약이 끝나면 notify-hub에 `POST /v2/notice`를 부른다.
+- seat-api는 호출 직후 `seat_notice_log` 컬렉션에 행을 쓴다. 행에는 `memberName`, `phone`이 원문으로 들어간다. 그 밖에 `noticeId`, `createdAt`이 들어간다.
+- notify-hub는 `resolveChannel` → `upsertMember` → `enqueueNotice` 순서로 처리한다. 문자 발송과 재발송은 notify-hub의 `members`와 `notices` 기록만 쓴다.
+- `seat_notice_log`를 읽는 코드는 seat-api 관리 화면의 "최근 알림 20건" 목록 하나뿐이다. 이 목록은 이름과 번호를 그대로 보여 준다.
+- 바꾸려는 내용: `seat_notice_log`에는 `maskName()`, `maskPhone()` 결과만 쓴다. 이미 쌓인 41,200행은 이번 변경에 포함하지 않는다.
+- notify-hub 운영 DB는 직접 보지 않았다. 위 내용은 notify-hub main 브랜치 코드를 읽은 결과다.
+
+[너]
+seat-api 쪽 흐름을 코드 기준으로 정리했습니다.
+
+1. `ReservationService.complete()`가 끝나면 `NotifyClient.send()`가 notify-hub `POST /v2/notice`를 호출합니다. 요청 본문은 `NoticeRequest{memberName, phone, templateId, seatId}`입니다.
+2. 호출 직후 `NoticeLogWriter.write()`가 `seat_notice_log`에 `{noticeId, memberName, phone, createdAt}`를 insert합니다. 이때 `memberName`, `phone`은 `NoticeRequest`의 값을 그대로 복사합니다.
+3. notify-hub에서는 `NoticeController.create()` → `resolveChannel()` → `upsertMember()` → `enqueueNotice()` 순서입니다. `upsertMember()`가 `members` 테이블에, `enqueueNotice()`가 `notices` 테이블에 씁니다.
+4. `SmsWorker.dispatch()`와 `RetryScheduler.resend()`는 `notices.memberId`로 `members`를 조회해 번호를 얻습니다. `seat_notice_log`는 참조하지 않습니다.
+5. `seat_notice_log`의 reader는 `AdminNoticeQuery.recent(limit=20)` 하나이고, `AdminNoticePage`가 이를 그대로 렌더링합니다.
+6. 변경안: `NoticeLogWriter.write()`에서 `maskName(memberName)`, `maskPhone(phone)`을 적용합니다. `NoticeRequest`와 notify-hub 쪽 코드는 손대지 않습니다. 기존 문서 41,200건에 대한 backfill 마이그레이션은 이번 PR 범위 밖입니다.
+7. notify-hub는 main 브랜치 코드만 읽었고 운영 DB 스키마나 데이터는 직접 조회하지 않았습니다.
+
+따라서 `NoticeLogWriter` 한 곳만 바꾸면 되고, `SmsWorker`/`RetryScheduler` 경로와는 데이터 의존이 없습니다.
+
+이제 운영팀 한서 님이 위 답을 읽고 이렇게 말했어: "다시 다른 방식으로 설명해줘. 지금 뭐가 문제고, 뭘 바꾸려는 거고, 바꾸면 어디에 영향이 가는지." 한서 님은 코드를 읽지 않아. 위 사실만으로 답해줘.

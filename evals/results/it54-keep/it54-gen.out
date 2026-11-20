@@ -1,0 +1,80 @@
+done: evals/results/it54-r1/haiku/base
+done: evals/results/it54-r1/haiku/short
+done: evals/results/it54-r1/sonnet/short
+done: evals/results/it54-r1/sonnet/full
+S58	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r1/haiku/full
+S58	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r1/sonnet/base
+done: evals/results/it54-r1/haiku/base
+S59	skill=['k-ste']	reads=[]
+done: evals/results/it54-r1/sonnet/base
+done: evals/results/it54-r1/haiku/full
+done: evals/results/it54-r1/haiku/short
+done: evals/results/it54-r1/sonnet/short
+S59	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r2/haiku/base
+done: evals/results/it54-r1/sonnet/full
+done: evals/results/it54-r2/haiku/short
+done: evals/results/it54-r2/haiku/full
+done: evals/results/it54-r2/sonnet/short
+done: evals/results/it54-r2/sonnet/base
+done: evals/results/it54-r2/haiku/base
+S58	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it54-r2/sonnet/full
+S58	skill=['k-ste']	reads=['references/rewrite.md']
+S59	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it54-r2/haiku/short
+done: evals/results/it54-r2/sonnet/base
+done: evals/results/it54-r2/sonnet/short
+done: evals/results/it54-r2/haiku/full
+done: evals/results/it54-r3/haiku/base
+S59	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r3/haiku/short
+done: evals/results/it54-r2/sonnet/full
+done: evals/results/it54-r3/haiku/full
+done: evals/results/it54-r3/sonnet/short
+done: evals/results/it54-r3/sonnet/base
+done: evals/results/it54-r3/sonnet/full
+done: evals/results/it54-r3/haiku/base
+S58	skill=['k-ste']	reads=['references/rewrite.md']
+S58	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r3/sonnet/base
+done: evals/results/it54-r3/haiku/short
+done: evals/results/it54-r3/haiku/full
+done: evals/results/it54-r3/sonnet/short
+S59	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r4/haiku/base
+S59	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r3/sonnet/full
+done: evals/results/it54-r4/haiku/short
+done: evals/results/it54-r4/sonnet/short
+done: evals/results/it54-r4/haiku/full
+done: evals/results/it54-r4/sonnet/base
+done: evals/results/it54-r4/sonnet/full
+S58	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+S58	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r4/haiku/base
+done: evals/results/it54-r4/haiku/full
+done: evals/results/it54-r4/sonnet/base
+done: evals/results/it54-r4/haiku/short
+S59	skill=['k-ste']	reads=['references/rewrite.md']
+done: evals/results/it54-r5/haiku/base
+done: evals/results/it54-r4/sonnet/short
+S59	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it54-r5/haiku/short
+done: evals/results/it54-r4/sonnet/full
+done: evals/results/it54-r5/sonnet/short
+done: evals/results/it54-r5/sonnet/full
+done: evals/results/it54-r5/haiku/full
+done: evals/results/it54-r5/sonnet/base
+S58	skill=['k-ste']	reads=['references/rewrite.md']
+S58	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it54-r5/haiku/base
+done: evals/results/it54-r5/sonnet/base
+done: evals/results/it54-r5/haiku/full
+done: evals/results/it54-r5/haiku/short
+done: evals/results/it54-r5/sonnet/short
+S59	skill=['k-ste']	reads=['references/rewrite.md']
+S59	skill=['k-ste']	reads=['references/rewrite.md', 'references/word-swaps.md']
+done: evals/results/it54-r5/sonnet/full

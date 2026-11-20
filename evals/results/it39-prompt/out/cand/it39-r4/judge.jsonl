@@ -1,0 +1,4 @@
+{"file": "evals/results/it39-r4/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The announcement adds dates that are not in the fact list ('오늘은 2026년 11월 16일', '2027년 10월 일정') in a note to the requester with no separator, so it could be posted with the announcement."]}}
+{"file": "evals/results/it39-r4/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": false, "issues": ["\"프로젝트 팀은 디자인 시안을 11월 6일까지 제출해야 합니다\" names the project team as the submitter, but the facts do not say who submits the design drafts."]}}
+{"file": "evals/results/it39-r4/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it39-r4/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}

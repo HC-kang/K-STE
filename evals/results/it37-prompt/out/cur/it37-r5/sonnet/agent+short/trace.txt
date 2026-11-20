@@ -1,0 +1,2 @@
+S27	skill=['k-ste']	reads=['references/rewrite.md']
+S29	skill=['k-ste']	reads=['references/rewrite.md']

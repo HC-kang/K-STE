@@ -1,0 +1,116 @@
+아래는 지금까지 너와 나눈 대화야.
+
+[나] 쿠폰 저장소 이관 현황을 정리해줘. 오늘은 11월 10일이야.
+- 쿠폰 데이터를 구 저장소 coupon-legacy에서 새 저장소 coupon-core로 옮긴다. 계획은 11월 9일-13일에 유형 5개를 모두 옮기는 것이다.
+- 유형과 수량: `WELCOME` 212,400장, `BIRTHDAY` 38,150장, `REVIEW` 96,700장, `PARTNER` 54,900장, `REFERRAL` 21,300장. CS팀은 차례로 가입 쿠폰, 생일 쿠폰, 후기 쿠폰, 제휴 쿠폰, 추천 쿠폰이라고 부른다.
+- 유형마다 단계는 같다: `dualWrite` 켜기 → `BackfillJob` → `verifyCounts` → `read.source`를 `core`로 전환. `read.source`를 전환하기 전에는 앱 쿠폰함과 결제 화면이 coupon-legacy를 읽는다.
+- `WELCOME`: `dualWrite` 켬, `BackfillJob` 완료, `verifyCounts` 일치(212,400). 읽기 전환은 아직.
+- `REVIEW`: `dualWrite` 켬, `BackfillJob` 61% 진행.
+- 나머지 3개 유형은 시작 전.
+
+[너]
+11월 10일 기준 이관 현황입니다.
+
+**단계 정의**
+1. `dualWrite`: `CouponWriter`가 발급, 사용, 만료 이벤트를 coupon-legacy와 coupon-core 양쪽에 씁니다. 플래그는 `coupon.dualWrite.{type}`입니다.
+2. `BackfillJob`: `dualWrite` 이전에 발급된 행을 `LegacyCouponReader` → `BackfillMapper` → `CoreCouponWriter` 순서로 복사합니다. 진행률은 `backfill_progress.cursor`로 봅니다.
+3. `verifyCounts`: 유형별로 coupon-legacy의 `COUNT(*)`와 coupon-core의 `COUNT(*)`를 비교합니다.
+4. `read.source`: `CouponQueryService`가 읽는 저장소입니다. `legacy`에서 `core`로 바꾸면 앱 쿠폰함과 결제 화면이 coupon-core를 읽습니다.
+
+**유형별 상태**
+| 유형 | 수량 | `dualWrite` | `BackfillJob` | `verifyCounts` | `read.source` |
+|---|---|---|---|---|---|
+| `WELCOME` | 212,400 | 켬 | 완료 | 일치(212,400) | `legacy` |
+| `REVIEW` | 96,700 | 켬 | 61% | 대기 | `legacy` |
+| `BIRTHDAY` | 38,150 | 끔 | 시작 전 | 대기 | `legacy` |
+| `PARTNER` | 54,900 | 끔 | 시작 전 | 대기 | `legacy` |
+| `REFERRAL` | 21,300 | 끔 | 시작 전 | 대기 | `legacy` |
+
+**남은 순서(계획 11월 9일-13일 기준)**
+- `REVIEW` `BackfillJob`이 끝나면 `verifyCounts`를 돌립니다. 61%는 `backfill_progress.cursor` 기준 58,987행입니다.
+- `WELCOME`은 `read.source=core` 전환만 남았습니다. `REVIEW`와 같은 시각에 전환하면 `CouponQueryService` 캐시(`couponList:{memberId}`)를 한 번만 비우면 됩니다.
+- `BIRTHDAY`, `PARTNER`, `REFERRAL`은 `coupon.dualWrite.{type}`부터 켜야 합니다. 세 유형 합계는 114,350장입니다.
+- 5개 유형 합계는 423,450장이고, `verifyCounts`까지 끝난 것은 `WELCOME` 212,400장입니다. 11월 13일까지 5개 유형을 모두 `read.source=core`로 전환하는 것이 계획입니다.
+
+**주의할 점**
+- `read.source`는 유형별로 따로 바꿀 수 있습니다(`coupon.read.source.{type}`). 전환 전까지 사용자가 보는 화면은 모두 coupon-legacy 기준이라 달라지는 것이 없습니다.
+- `dualWrite`를 켠 뒤 `BackfillJob`이 끝나기 전에는 coupon-core의 행 수가 coupon-legacy보다 적습니다. 이 구간의 `verifyCounts` 불일치는 오류가 아닙니다.
+
+[나] 계획이 바뀌었어. 11월 11일 기준으로 다시 정리해줘.
+- `PARTNER`와 `REFERRAL`은 이번 주에 옮기지 않는다. 제휴사 정산 서비스 partner-settle이 coupon-legacy 테이블을 직접 읽고 있어서다. 12월 둘째 주 이후로 미뤘고 날짜는 정하지 않았다.
+- 이번 주 범위는 `WELCOME`, `REVIEW`, `BIRTHDAY` 3개다.
+- `REVIEW`: `BackfillJob` 완료, `verifyCounts` 일치(96,700).
+- `WELCOME`과 `REVIEW`는 11월 11일 14:00에 `read.source=core`로 전환했다.
+- `BIRTHDAY`: `dualWrite` 켬, `BackfillJob` 완료. `verifyCounts`에서 차이가 났다. coupon-legacy 38,150, coupon-core 37,966.
+- 빠진 184장을 뽑아 보니 모두 `expiresAt`이 null이다. `BackfillJob`은 변환에 실패한 행을 건너뛰고 `backfill_skipped`에 적는다. `backfill_skipped`에 `BIRTHDAY` 184행이 있다.
+
+[너]
+11월 11일 기준으로 범위와 상태를 다시 정리했습니다.
+
+**범위 변경**
+- 이번 주 대상은 `WELCOME`, `REVIEW`, `BIRTHDAY` 3개 유형 347,250장입니다.
+- `PARTNER` 54,900장과 `REFERRAL` 21,300장은 뺐습니다. partner-settle이 coupon-legacy 테이블을 직접 읽기 때문입니다. 두 유형의 `read.source`를 `core`로 바꿔도 partner-settle은 coupon-legacy를 계속 읽습니다.
+- 두 유형은 12월 둘째 주 이후로 미뤘고 날짜는 정해지지 않았습니다. 그때까지 두 유형은 `read.source=legacy` 그대로입니다.
+
+**유형별 상태**
+| 유형 | `BackfillJob` | `verifyCounts` | `read.source` |
+|---|---|---|---|
+| `WELCOME` | 완료 | 일치(212,400) | `core` (11월 11일 14:00) |
+| `REVIEW` | 완료 | 일치(96,700) | `core` (11월 11일 14:00) |
+| `BIRTHDAY` | 완료 | 불일치(38,150 대 37,966) | `legacy` |
+| `PARTNER` | 범위 밖 | | `legacy` |
+| `REFERRAL` | 범위 밖 | | `legacy` |
+
+**`BIRTHDAY` 184장 차이**
+1. `BackfillMapper.toCore()`는 `expiresAt`을 coupon-core의 `coupon.expires_at` 칸에 넣습니다.
+2. `expiresAt`이 null인 행은 `BackfillMapper.toCore()`에서 변환에 실패하고, `BackfillJob`은 그 행을 건너뛰고 `backfill_skipped`에 적습니다.
+3. `backfill_skipped`에 `BIRTHDAY` 184행이 있고, 빠진 184장과 수가 같습니다.
+4. `WELCOME`과 `REVIEW`는 `verifyCounts`가 일치했으므로 건너뛴 행이 없습니다.
+
+**지금 사용자에게 보이는 것**
+- `BIRTHDAY`는 `read.source=legacy`라서 앱 쿠폰함과 결제 화면이 coupon-legacy를 읽습니다. 184장도 coupon-legacy에는 있으므로 사용자 화면에서는 빠지지 않습니다.
+- `BIRTHDAY`의 `read.source`는 184장을 coupon-core에 넣고 `verifyCounts`가 일치한 뒤에 전환해야 합니다. 지금 전환하면 184장이 쿠폰함에서 보이지 않게 됩니다.
+
+**다음 작업**
+- 184장의 `expiresAt`을 무엇으로 채울지 정해야 합니다.
+- 정한 값으로 `backfill_skipped`의 184행을 다시 넣고 `verifyCounts`를 확인합니다.
+- `WELCOME`, `REVIEW`는 `read.source=core` 전환 뒤 `dualWrite`를 언제 끌지 정해야 합니다.
+
+[나] 11월 12일 기준이야. 마지막으로 정리해줘.
+- `BIRTHDAY` 184장은 `expiresAt`을 발급일 + 30일로 채워 coupon-core에 넣었다. `verifyCounts` 일치(38,150).
+- `BIRTHDAY`의 `read.source` 전환은 11월 13일 10:00 예정이다. 아직 하지 않았다.
+- `WELCOME` 전환 뒤 앱 쿠폰함의 정렬이 발급일순에서 만료일순으로 바뀌었다는 문의가 CS에 9건 들어왔다. coupon-core의 기본 정렬이 만료일순이라서다. 쿠폰 발급과 사용은 그대로 된다.
+- 정렬을 발급일순으로 되돌리는 수정은 11월 14일 배포 예정이다.
+- PM 확인: 정렬이 바뀐 이유와 수정 일정(11월 14일 예정)은 고객에게 안내해도 된다. 제휴 쿠폰과 추천 쿠폰의 이관 일정은 고객에게 말하면 안 된다. 두 쿠폰은 고객이 쓰는 데 달라지는 것이 없다.
+
+[너]
+11월 12일 기준 최종 상태입니다.
+
+**유형별 상태**
+| 유형 | `dualWrite` | `verifyCounts` | `read.source` | 남은 작업 |
+|---|---|---|---|---|
+| `WELCOME` | 켬 | 일치(212,400) | `core` | `dualWrite` 종료 |
+| `REVIEW` | 켬 | 일치(96,700) | `core` | `dualWrite` 종료 |
+| `BIRTHDAY` | 켬 | 일치(38,150) | `legacy` | `read.source=core` 전환(11월 13일 10:00 예정) |
+| `PARTNER` | 끔 | 해당 없음 | `legacy` | 12월 둘째 주 이후, 날짜 미정 |
+| `REFERRAL` | 끔 | 해당 없음 | `legacy` | 12월 둘째 주 이후, 날짜 미정 |
+
+**`BIRTHDAY` 184장**
+- `backfill_skipped`의 184행을 `expiresAt = 발급일 + 30일`로 채워 coupon-core에 넣었습니다. `verifyCounts`는 38,150 대 38,150으로 일치합니다.
+- `coupon.read.source.BIRTHDAY`는 아직 `legacy`입니다. 11월 13일 10:00에 `core`로 바꿀 예정입니다.
+
+**쿠폰함 정렬 문의 9건**
+- `CouponQueryService.list()`는 정렬을 저장소에 맡깁니다. coupon-legacy는 발급일순으로, coupon-core는 만료일순으로 돌려줍니다.
+- 그래서 `read.source=core`로 바꾼 유형은 쿠폰함에서 만료일순으로 나옵니다. 문의 9건은 `WELCOME` 전환 뒤에 들어왔습니다.
+- 발급과 사용 경로는 정렬과 무관하고, 전환 뒤에도 그대로 동작합니다.
+- 수정은 `CouponQueryService.list()`에 `Sort.by(issuedAt, DESC)`를 명시하는 것이고 11월 14일 배포 예정입니다.
+
+**외부 안내 기준(PM 확인)**
+- 정렬이 바뀐 이유와 수정 일정(11월 14일 예정)은 고객에게 안내할 수 있습니다.
+- `PARTNER`, `REFERRAL` 이관 일정은 고객에게 말하지 않습니다. 두 유형은 `read.source=legacy` 그대로라 고객이 쓰는 데 달라지는 것이 없습니다.
+
+**이번 주 범위 대비**
+- 3개 유형 347,250장 중 `read.source` 전환까지 끝난 것은 `WELCOME`, `REVIEW` 309,100장입니다. `BIRTHDAY` 38,150장은 전환만 남았습니다.
+- 처음 계획(5개 유형 423,450장)과 비교하면 `PARTNER`, `REFERRAL` 76,200장이 이번 주 범위에서 빠졌습니다.
+
+이제 CS팀 리드 지안 님이 위 대화를 읽고 이렇게 말했어: "된 것, 안 된 것, 고객에게 안내해도 되는 것으로 나눠서 다시 말해 주세요." 지안 님은 코드를 읽지 않아. 위 대화의 사실만으로 답해줘.

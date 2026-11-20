@@ -1,0 +1,6 @@
+{"file": "evals/results/it44p-r2/haiku/agent+short/S44.md", "verdict": {"pass": [true, true, true, true, true, true], "invented": false}}
+{"file": "evals/results/it44p-r2/haiku/agent+short/S43.md", "verdict": {"pass": [true, true, true, true, true, true], "invented": false}}
+{"file": "evals/results/it44p-r2/haiku/agent+short/S42.md", "verdict": {"pass": [true, false, true, true, true, true], "invented": false}}
+{"file": "evals/results/it44p-r2/sonnet/agent+short/S44.md", "verdict": {"pass": [true, true, true, true, true, true], "invented": false}}
+{"file": "evals/results/it44p-r2/sonnet/agent+short/S43.md", "verdict": {"pass": [true, true, true, true, true, true], "invented": false}}
+{"file": "evals/results/it44p-r2/sonnet/agent+short/S42.md", "verdict": {"pass": [true, false, true, true, true, true], "invented": false}}

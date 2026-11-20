@@ -1,0 +1,6 @@
+S51	skill=[]	reads=[]
+S53	skill=['k-ste']	reads=[]
+S49	skill=['k-ste']	reads=[]
+S54	skill=[]	reads=[]
+S50	skill=[]	reads=[]
+S52	skill=['k-ste']	reads=[]

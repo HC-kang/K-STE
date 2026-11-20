@@ -1,0 +1,14 @@
+{"file": "evals/results/it48-r1/haiku/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "로컬 캐시(자주 쓰는 데이터를 빨리 꺼내 쓰려고 임시로 저장해 두는 공간)는 서버마다 따로 저장하고, Redis는 서버 4대가 함께 쓰는 캐시 서버 1대에 저장합니다."}}
+{"file": "evals/results/it48-r1/haiku/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it48-r1/haiku/agent+short/S14.md", "sid": "S14", "verdict": {"pass": false, "issues": ["The rewrite drops the fact \"조치를 완료했으며\", so it no longer states that action was completed."]}}
+{"file": "evals/results/it48-r1/haiku/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it48-r1/haiku/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": true, "issues": ["Splitting the sentence leaves the staging pre-validation recommendation without '이에 따라' or the actor '운영팀', which in the original appear to cover both the backup requirement and the recommendation."]}}
+{"file": "evals/results/it48-r1/haiku/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it48-r1/haiku/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": true, "issues": ["The subject '백업이' was dropped from '실패하면', so the condition could now be read as the confirmation failing rather than the backup failing."]}}
+{"file": "evals/results/it48-r1/sonnet/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "로컬 캐시는 서버 4대가 각자 따로 갖는 임시 저장소이고, Redis 캐시는 서버 4대가 함께 쓰는 임시 저장소 1개입니다."}}
+{"file": "evals/results/it48-r1/sonnet/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it48-r1/sonnet/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it48-r1/sonnet/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it48-r1/sonnet/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it48-r1/sonnet/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it48-r1/sonnet/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}

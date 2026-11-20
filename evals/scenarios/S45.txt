@@ -1,0 +1,106 @@
+아래는 지금까지 너와 나눈 대화야.
+
+[나] 어제(11월 12일) 새벽 가맹점 정산 배치가 두 번 돌았다는 얘기가 있어. 아래 사실로 무슨 일이 있었는지 정리해줘.
+- 정산 서비스 settle-batch의 `SettleJob`이 02:00에 시작했다. 대상은 `payout_request` 3,860행이다.
+- 02:47에 `PayoutClient.transfer()`가 은행 API 응답 시간 초과(`ReadTimeout`, 30초)로 실패했다. `SettleJob`은 `FAILED`로 끝났다. 이때까지 `SENT`가 된 행은 437건이다.
+- `RetryPolicy`가 03:10에 `SettleJob`을 처음부터 다시 실행했다. 두 번째 실행은 03:52에 `SUCCEEDED`로 끝났다.
+- `payout_request`에서 `status=SENT`인 행이 `merchantId` 기준으로 2개씩 있는 가맹점이 437곳이다. 437곳의 두 번째 행 금액 합계는 1억 9,530만 원이다.
+- `PayoutClient.transfer()`는 은행에 `Idempotency-Key` 헤더를 보낸다. 키는 `IdempotencyKeyFactory.of(runId, merchantId)`로 만든다.
+- 은행 쪽 처리 결과는 아직 받지 못했다.
+
+[너]
+`SettleJob` 실행 이력과 `payout_request` 행을 기준으로 정리했습니다. 은행 처리 결과가 없어서 송금 여부는 추정입니다.
+
+**실행 순서**
+1. 02:00에 `SettleJob`(runId `r-1112-a`)이 시작했고 `PayoutPlanner.plan()`이 `payout_request` 3,860행을 `PENDING`으로 만들었습니다.
+2. `PayoutClient.transfer()`가 행마다 은행 API `POST /transfers`를 부르고, 200 응답을 받은 행을 `status=SENT`로 바꿨습니다.
+3. 02:47에 438번째 호출에서 `ReadTimeout`(30초)이 났습니다. `PayoutClient.transfer()`가 `PayoutTimeoutException`을 던졌고 `SettleJob`은 `FAILED`로 끝났습니다. 이때까지 `SENT`가 된 행은 437건입니다.
+4. `RetryPolicy`(`maxAttempts=2`, `backoff=20m`)가 03:10에 `SettleJob`(runId `r-1112-b`)을 다시 실행했습니다. `PayoutPlanner.plan()`은 `settleDate`만 보고 대상을 고르기 때문에 3,860행을 새로 만들었고, 첫 실행에서 이미 `SENT`인 437건을 건너뛰지 않았습니다.
+5. 03:52에 두 번째 실행이 `SUCCEEDED`로 끝났습니다. 두 번째 실행의 3,860행은 모두 `SENT`입니다.
+
+**중복 행**
+- `merchantId` 기준으로 `SENT` 행이 2개인 가맹점은 437곳입니다. 437곳은 첫 실행에서 `SENT`가 된 437건과 일치합니다.
+- 437곳의 두 번째 행 금액 합계는 1억 9,530만 원입니다.
+
+**원인 추정**
+- `PayoutClient.transfer()`는 은행에 `Idempotency-Key` 헤더를 보냅니다. 키는 `IdempotencyKeyFactory.of(runId, merchantId)`로 만듭니다.
+- runId가 `r-1112-a`에서 `r-1112-b`로 바뀌면 같은 가맹점이라도 키가 달라집니다. 그래서 은행이 두 번째 요청을 새 송금으로 받았을 가능성이 큽니다.
+- 이 추정이 맞으면 437곳 모두에 같은 금액이 두 번 나갔고, 초과 지급액은 1억 9,530만 원입니다.
+
+**확인이 필요한 것**
+- 은행 대사 파일(`bank_ack`)에서 437곳의 처리 건수를 봐야 합니다.
+- 02:47에 시간 초과가 난 438번째 요청을 은행이 처리했는지도 `bank_ack`로만 알 수 있습니다.
+
+지금 기준으로는 `RetryPolicy`가 `SettleJob`을 처음부터 다시 실행한 것과 `PayoutPlanner.plan()`이 `SENT` 행을 건너뛰지 않은 것이 직접 원인입니다.
+
+[나] 은행 대사 파일을 받았어. 네 추정이 일부 틀렸어. 37곳만 두 번 나간 이유를 설명해줘.
+- 437곳 중 은행이 두 번 송금한 곳은 37곳이다. 37곳의 초과 지급액 합계는 1,264만 원이다.
+- 나머지 400곳은 은행이 두 번째 요청을 `DUPLICATE_REJECT`로 거절했다. 돈은 한 번만 나갔다. 우리 쪽 `payout_request`는 거절 응답도 `SENT`로 기록하고 있었다.
+- 은행은 `Idempotency-Key` 헤더를 보지 않는다. 요청 본문의 `clientRef`가 같으면 거절한다.
+- `clientRef`는 `ClientRefStore.findOrCreate()`가 준다. 새로 만든 `clientRef`는 100건이 모일 때마다 `client_ref` 테이블에 저장한다.
+- `client_ref` 테이블을 보니 400곳은 첫 실행 때 저장한 행이 있고, 37곳은 행이 없다.
+- 시간 초과가 난 438번째 요청은 은행이 처리하지 않았다. 그 가맹점은 두 번째 실행에서 한 번만 송금됐다.
+
+[너]
+제 앞선 추정을 고칩니다. 이중 송금은 437곳이 아니라 37곳이고, 초과 지급액은 1억 9,530만 원이 아니라 1,264만 원입니다. `Idempotency-Key`가 원인이라는 추정도 틀렸습니다.
+
+**37곳과 400곳이 갈린 지점**
+1. `PayoutClient.transfer()`는 호출 전에 `ClientRefStore.findOrCreate(settleDate, merchantId)`로 `clientRef`를 얻습니다. `client_ref` 테이블에 행이 있으면 그 값을 쓰고, 없으면 `UUID.randomUUID()`로 새로 만듭니다.
+2. `ClientRefStore`는 새로 만든 `clientRef`를 바로 저장하지 않습니다. `ClientRefBuffer`에 모았다가 100건이 차면 `flush()`로 `client_ref`에 한 번에 씁니다(`client-ref.flush-size=100`).
+3. 첫 실행(`r-1112-a`)은 437건을 보낸 뒤 438번째에서 끝났습니다. `flush()`는 100, 200, 300, 400번째에서 네 번 실행됐습니다. 401-437번째 37건의 `clientRef`는 `ClientRefBuffer`에만 있다가 `SettleJob`이 `FAILED`로 끝나면서 사라졌습니다.
+4. 두 번째 실행(`r-1112-b`)에서 1-400번째 가맹점은 `findOrCreate()`가 저장된 `clientRef`를 돌려줬습니다. 은행은 같은 `clientRef`를 보고 `DUPLICATE_REJECT`를 냈습니다.
+5. 401-437번째 가맹점은 `client_ref`에 행이 없어서 `findOrCreate()`가 새 `clientRef`를 만들었습니다. 은행은 새 요청으로 보고 송금했습니다.
+
+**기록이 틀렸던 이유**
+- `PayoutClient.handleResponse()`는 HTTP 200이면 본문의 `resultCode`를 보지 않고 `status=SENT`로 씁니다. `DUPLICATE_REJECT`도 HTTP 200으로 옵니다. 그래서 `payout_request`만 보면 437곳 모두 두 번 `SENT`로 보였습니다.
+
+**지금 확정된 수치**
+| 구분 | 가맹점 수 | 금액 |
+|---|---|---|
+| `payout_request`에서 `SENT` 2행 | 437 | 두 번째 행 합계 1억 9,530만 원 |
+| 은행이 두 번째 요청을 거절 | 400 | 초과 지급 없음 |
+| 은행이 두 번 송금 | 37 | 초과 지급 1,264만 원 |
+
+438번째 가맹점은 첫 요청이 은행에서 처리되지 않았고 두 번째 실행에서 한 번만 나갔으므로 초과 지급이 없습니다.
+
+**고칠 곳 후보**
+- `ClientRefStore.findOrCreate()`가 `UUID` 대신 `settleDate`와 `merchantId`로 정해지는 값을 만들면 `flush()` 여부와 관계없이 같은 `clientRef`가 나옵니다.
+- `PayoutPlanner.plan()`이 같은 `settleDate`의 `SENT` 행을 건너뛰게 합니다.
+- `PayoutClient.handleResponse()`가 `resultCode=DUPLICATE_REJECT`를 `status=REJECTED_DUP`로 따로 기록하게 합니다.
+
+[나] 수정과 회수를 정했어. 아래를 반영해서 조치 계획으로 정리해줘.
+- 수정은 위 세 가지를 PR #2291 하나로 한다. 지금 리뷰 중이고 아직 배포하지 않았다. 배포는 11월 14일 예정이다.
+- 배포 전까지 자동 재실행을 껐다. `settle.retry.enabled=false`를 11월 12일 16:20에 적용했다.
+- 초과 지급 회수는 재무팀 정산 담당이 한다. 규칙: 다음 정산 예정액이 초과 지급액 이상인 가맹점은 다음 정산에서 차감(상계)한다. 그렇지 않은 가맹점에는 반환 청구서를 보낸다.
+- 다음 정산일은 11월 19일이다. 상계 목록은 11월 18일 15:00까지 정산 관리 화면에서 확정해야 11월 19일 정산에 들어간다. 확정된 행은 `offset_queue`에 들어간다.
+- 37곳 중 31곳은 상계할 수 있다(합계 1,038만 원). 6곳은 다음 정산 예정액이 초과 지급액보다 적다(합계 226만 원). 6곳 중 2곳은 계약을 해지한 가맹점이다. 반환 청구서 발송 기한은 정하지 않았다.
+- 37곳 목록은 `overpaid_1112.xlsx`로 재무팀 공유 폴더에 올렸다.
+
+[너]
+조치 계획을 수정, 임시 차단, 회수로 나눠 정리했습니다.
+
+**1. 수정 (PR #2291, 리뷰 중, 미배포)**
+- `ClientRefStore.findOrCreate()`: `UUID.randomUUID()`를 `settleDate`와 `merchantId`로 정해지는 값으로 바꿉니다. `ClientRefBuffer`와 `client-ref.flush-size`는 지웁니다.
+- `PayoutPlanner.plan()`: 같은 `settleDate`에 `status IN (SENT, REJECTED_DUP)` 행이 있는 `merchantId`를 대상에서 뺍니다.
+- `PayoutClient.handleResponse()`: `resultCode=DUPLICATE_REJECT`이면 `status=REJECTED_DUP`로 씁니다.
+- 배포 예정일은 11월 14일입니다.
+
+**2. 임시 차단 (적용됨)**
+- `settle.retry.enabled=false`를 11월 12일 16:20에 적용했습니다. `RetryPolicy`가 `SettleJob`을 다시 실행하지 않습니다.
+- PR #2291을 배포하기 전까지 이 값을 유지합니다.
+
+**3. 회수 (재무팀 정산 담당)**
+| 구분 | 가맹점 수 | 금액 | 방법 | 기한 |
+|---|---|---|---|---|
+| 상계 가능 | 31 | 1,038만 원 | 11월 19일 정산에서 차감 | 상계 목록 확정 11월 18일 15:00 |
+| 상계 불가 | 6 | 226만 원 | 반환 청구서 발송 | 정해지지 않음 |
+| 합계 | 37 | 1,264만 원 | | |
+
+- 상계 불가 6곳은 다음 정산 예정액이 초과 지급액보다 적습니다. 6곳 중 2곳은 계약을 해지한 가맹점입니다.
+- 목록은 재무팀 공유 폴더의 `overpaid_1112.xlsx`입니다.
+- 상계 목록 확정은 정산 관리 화면에서 합니다. 확정된 행은 `offset_queue`에 들어가고 11월 19일 `SettleJob`이 차감합니다. 11월 18일 15:00을 넘기면 11월 19일 정산에 들어가지 않습니다.
+
+**4. 기록 정리**
+- `payout_request`에서 400곳의 두 번째 행은 `SENT`로 남아 있습니다. 은행이 거절한 요청이므로 실제 송금 기록과 다릅니다. 이 행을 어떻게 고칠지는 정하지 않았습니다.
+
+이제 재무팀 정산 담당 도윤 님이 위 대화를 읽고 이렇게 말했어: "문제, 원인, 제가 할 일 순서로 다시 정리해 주세요. 437곳 다 회수해야 하는 건가요?" 도윤 님은 코드를 읽지 않아. 위 대화의 사실만으로 답해줘.

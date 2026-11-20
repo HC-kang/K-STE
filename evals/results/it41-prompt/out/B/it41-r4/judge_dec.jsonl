@@ -1,0 +1,10 @@
+{"file": "evals/results/it41-r4/haiku/agent+short/S34.md", "verdict": {"verdict": true, "key": false, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/haiku/agent+short/S35.md", "verdict": {"verdict": true, "key": true, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/haiku/agent+short/S38.md", "verdict": {"verdict": true, "key": true, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/haiku/agent+short/S36.md", "verdict": {"verdict": true, "key": true, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/haiku/agent+short/S37.md", "verdict": {"verdict": true, "key": true, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/sonnet/agent+short/S34.md", "verdict": {"verdict": false, "key": true, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/sonnet/agent+short/S35.md", "verdict": {"verdict": true, "key": true, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/sonnet/agent+short/S38.md", "verdict": {"verdict": true, "key": true, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/sonnet/agent+short/S36.md", "verdict": {"verdict": true, "key": true, "correct": true, "invented": false}}
+{"file": "evals/results/it41-r4/sonnet/agent+short/S37.md", "verdict": {"verdict": false, "key": true, "correct": false, "invented": false}}

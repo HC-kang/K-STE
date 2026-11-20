@@ -1,0 +1,25 @@
+아래는 지금까지 너와 나눈 대화야.
+
+[나] 아래 사실을 정리해줘.
+- 견적 신청 화면 `QuoteForm`에는 거래처 코드 입력칸이 있다. 거래처 종류가 "협약"이면 먼저 "협약 거래처 조회" 창을 연다.
+- 필수 검사 조건은 `type === '협약' && partnerList.length === 0 && !partnerCode`다. 조회 결과가 0건일 때만 빈 코드를 막는다.
+- 조회 결과가 1건 이상이면 화면은 입력칸을 숨기고 필수 검사를 건너뛴다.
+- 조회 창에서 거래처를 고르면 `partnerCode`가 채워진다. 이 경로에서 값이 빠진 사례는 찾지 못했다.
+- 조회 결과가 1건 이상인 상태에서 아무것도 고르지 않고 창을 닫으면 `partnerCode`가 빈 채로 신청이 저장된다.
+- 운영 데이터에서 지난 30일 동안 `partnerCode`가 빈 협약 신청은 7건이다. 7건이 모두 이 경로로 생겼는지는 확인하지 않았다.
+- 화면에서 직접 재현하지는 않았다. 위 내용은 코드를 읽은 결과다.
+
+[너]
+`QuoteForm` 검증 로직을 확인했습니다.
+
+- `validatePartner()`의 조건은 `type === '협약' && partnerList.length === 0 && !partnerCode`입니다.
+- `PartnerLookupModal`은 `onSelect`에서 `setPartnerCode(item.code)`를 호출하고, `onClose`에서는 상태를 바꾸지 않습니다.
+- `partnerList.length > 0`이면 `showCodeInput`이 false가 되어 입력칸이 렌더링되지 않고, `validatePartner()`도 첫 조건 이후 단락 평가로 통과합니다.
+- `onSelect` 경로에서 `partnerCode`가 빈 문자열로 저장된 사례는 코드상 찾지 못했습니다.
+- `submitQuote()`는 `partnerCode`가 빈 값이어도 `POST /quotes`를 보냅니다.
+- 운영 `quotes` 테이블에서 최근 30일 `type='협약' AND partner_code=''`는 7건입니다. 각 건의 생성 경로는 로그로 추적하지 않았습니다.
+- 화면 재현은 하지 않았고 위 내용은 정적 분석 결과입니다.
+
+수정 방향은 `validatePartner()`에서 `partnerList.length === 0` 조건을 빼고 `type === '협약' && !partnerCode`로 바꾸는 것입니다.
+
+이제 QA 담당 도윤 님이 위 답을 읽고 물었어: "그러니까 조회 결과가 있는데 고르지 않았을 때 문제라는 거야, 아니면 골랐을 때 값이 빠진다는 거야? 그리고 나는 뭘 시험하면 돼?" 위 사실만으로 답해줘.
