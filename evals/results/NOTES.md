@@ -3021,3 +3021,29 @@ S=<cur/와 cand/를 둔 폴더> ARMS="cur cand" CONDS="agent+short" ROUNDS=10 TA
 python3 evals/results/it36-keep/score.py            # 1단계
 python3 evals/results/it36-keep/score.py --tag it36b  # 2단계
 ```
+
+## 2026-12-06 36차 회귀 (it36c): 가운뎃점을 K10 금지 부호에 넣음
+
+사용자가 같은 조사의 후보 4를 골랐다. 사용자는 2026-12-01에 전역 `~/.claude/CLAUDE.md` 15번으로 같은 규칙을 정했다. SKILL.md K10과 전체판 K10에 가운뎃점(·), 「나열은 쉼표와 빈칸으로 쓴다」, 「인용, 코드, 식별자, 재작성 원문에 든 가운뎃점은 그대로 둔다」, 「글머리 기호(•)는 가운뎃점이 아니다」를 넣었다. 규칙 문서 본문의 가운뎃점 9곳(system-prompt.md 7, SKILL.md 1, rewrite.md 1)은 쉼표로 바꿨다.
+
+- 짧은판: 지시한 문구를 모두 넣으면 1,586자로 상한(1,500자)을 넘었다. 0호(작업 조율자)가 고른 안대로 8번을 「이모지, 엠대시, 구분선, 새 글의 가운뎃점을 쓰지 않는다.」로 바꿨다. 상한을 맞추려고 10번 두 문장을 합치고, 10번의 「조사,」(4번과 겹침)를 지우고, 1번 「둔 뒤」를 「두고」로 바꿨다(1,498 → 1,500자).
+- SKILL.md: 같은 뜻을 지키며 세 곳을 줄였다. 점검 3번, 4번의 예시를 지웠고(전체판 점검과 같은 문구), 범위 절의 「코드, 로그, 직접 인용은 고치지 않는다」를 지우고 K0 목록에 「로그」를 더했다(6,468 → 6,476자).
+- 전체판은 5,830자에서 5,918자다.
+
+짧은판을 줄였으므로 회귀를 쟀다. 사전 등록은 `evals/results/it36-keep/PREREG-short.md`, 집계는 `analyze_short.py`다. cur(HEAD 7c70435 사본)와 cand2(작업 트리의 `prompts/`, `skills/`, 36차 rewrite.md 항목 포함)를 short와 agent+short로 같은 실행에서 번갈아 쟀다(S5, S6, S7, S20, 3회차, haiku와 sonnet, 출력 96개, 누락 0개). 판정기는 opus, 판정 오류 0건이다.
+
+| 조건 | G1 뜻 변경 | G2 주어 탈락 | G3 서두+명사형+조각 |
+|---|---|---|---|
+| short | 7/24 → 3/24 | 3 → 3 | 0 → 0 |
+| agent+short | 2/24 → 2/24 | 3 → 4 | 0 → 0 |
+
+- 두 조건 모두 G1-G3(cand ≤ cur + 3)을 통과했다. 그래서 짧은판 후보를 넣었다.
+- 뜻 변경 14건은 S6의 「초기화됩니다」 주어를 서버로 정한 출력과 S7, S20의 주어 탈락이 대부분이다. S5 1건은 「이에 따라」 탈락이다. 두 가지에 모두 나왔다.
+- 처음 시작한 회귀는 cand2에 rewrite.md 항목이 빠져 있어서 26/96에서 멈추고 출력을 지웠다. 판정은 run.sh 뒤에 `$S`를 넘기지 않아서 처음에 실행되지 않았고, 따로 다시 실행했다.
+- 전역 `~/.claude/CLAUDE.md`와 설치본 `~/.claude/skills/k-ste`는 고치지 않았다.
+
+```sh
+S=<cur/와 cand2/를 둔 폴더> ARMS="cur cand2" CONDS="short agent+short" ROUNDS=3 TAG=it36c SIDS="S5 S6 S7 S20" caffeinate -i bash evals/results/it36-keep/run.sh
+for a in cur cand2; do for r in 1 2 3; do (cd $S/$a && python3 evals/judge.py evals/results/it36c-r$r); done; done
+python3 evals/results/it36-keep/analyze_short.py
+```
