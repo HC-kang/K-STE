@@ -1,0 +1,8 @@
+{"file": "evals/results/it38-r4/haiku/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "CI에서만 빌드가 실패하는 원인은 아직 확정되지 않았다."}}
+{"file": "evals/results/it38-r4/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The output adds a date and a year that are not in the fact list, \"오늘(2026년 11월 16일)\", and an extra step, \"공지 전에 연도를 확인해 주세요\"."]}}
+{"file": "evals/results/it38-r4/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it38-r4/haiku/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API 응답이 느려지고 결제 실패가 늘었습니다."}}
+{"file": "evals/results/it38-r4/sonnet/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "원인은 `@company/ui` 2.0.0에 추가된 `exports` 필드(패키지가 외부에 공개하는 import 경로를 정하는 `package.json` 항목)로 보입니다."}}
+{"file": "evals/results/it38-r4/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it38-r4/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it38-r4/sonnet/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}

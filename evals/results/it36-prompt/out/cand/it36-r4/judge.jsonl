@@ -1,0 +1,4 @@
+{"file": "evals/results/it36-r4/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r4/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r4/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r4/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}

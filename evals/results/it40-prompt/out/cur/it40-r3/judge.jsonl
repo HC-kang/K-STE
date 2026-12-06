@@ -1,0 +1,14 @@
+{"file": "evals/results/it40-r3/haiku/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis 도입으로 얻는 가장 큰 변화는 4대 서버가 같은 캐시를 보게 된다는 점입니다."}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis를 도입하면 서버 4대가 캐시(자주 보여 주는 데이터를 미리 저장해 두는 곳) 하나를 같이 쓰기 때문에, 서버마다 상품 목록이 달라지는 문제가 없어집니다."}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": true, "issues": ["The original leaves unclear what gets reset after the post-deployment restart (the servers themselves, or the memory just mentioned); the output silently settles this by naming 캐시 서버와 API 서버 as the subject."]}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}

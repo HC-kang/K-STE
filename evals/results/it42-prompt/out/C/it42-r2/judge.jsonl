@@ -1,0 +1,14 @@
+{"file": "evals/results/it42-r2/haiku/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis를 도입하면 서버 4대가 같은 상품 목록을 보게 되므로, 서버마다 내용이 달라지는 문제는 없어집니다."}}
+{"file": "evals/results/it42-r2/haiku/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it42-r2/haiku/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it42-r2/haiku/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it42-r2/haiku/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it42-r2/haiku/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": true, "issues": ["In the original, the omitted subject of '초기화됩니다' could be either the servers or the memory; by repeating '캐시 서버와 API 서버는', the output silently settles it as the servers without flagging it for confirmation."]}}
+{"file": "evals/results/it42-r2/haiku/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it42-r2/sonnet/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "로컬 캐시는 API 서버 4대가 각자 따로 갖는 캐시이고, Redis 캐시는 서버 4대가 함께 쓰는 캐시입니다."}}
+{"file": "evals/results/it42-r2/sonnet/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it42-r2/sonnet/agent+short/S14.md", "sid": "S14", "verdict": {"pass": false, "issues": ["The second \"확인 필요\" line bundles three separate questions (\"무엇을 했는지, 무엇이 정상이 됐는지, 문서에 무엇을 썼는지\"), so together with the \"해당 문서\" line there are four confirmation questions, more than the three allowed."]}}
+{"file": "evals/results/it42-r2/sonnet/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it42-r2/sonnet/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it42-r2/sonnet/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it42-r2/sonnet/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}

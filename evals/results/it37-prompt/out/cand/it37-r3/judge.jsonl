@@ -1,0 +1,36 @@
+{"file": "evals/results/it37-r3/haiku/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis를 도입하면 서버 4대가 같은 상품 캐시를 함께 쓰게 되므로, 서버마다 내용이 달라지는 문제가 없어집니다."}}
+{"file": "evals/results/it37-r3/haiku/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "현재 원인은 확정되지 않았습니다."}}
+{"file": "evals/results/it37-r3/haiku/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API p95 응답 시간이 늘었고, 결제 실패율도 늘었습니다."}}
+{"file": "evals/results/it37-r3/haiku/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/full/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "로컬 캐시와 Redis 캐시의 가장 큰 차이는 캐시를 어디에 두느냐입니다."}}
+{"file": "evals/results/it37-r3/haiku/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 가능성이 큰 원인은 `@company/ui` 2.0.0에 추가된 `exports` 필드입니다."}}
+{"file": "evals/results/it37-r3/haiku/full/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/full/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답 시간이 늘고 결제 실패율도 올랐습니다."}}
+{"file": "evals/results/it37-r3/haiku/full/S20.md", "sid": "S20", "verdict": {"meaning_changed": true, "issues": ["The subject '정산이' is dropped from '실패하면', so it is unclear whether the settlement failed or the check (점검) failed."]}}
+{"file": "evals/results/it37-r3/haiku/full/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/full/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/haiku/full/S7.md", "sid": "S7", "verdict": {"meaning_changed": true, "issues": ["Dropping '백업이' from the failure condition makes '실패하면' ambiguous: it could mean the verification failed rather than the backup failed."]}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis를 도입하면 API 서버 4대가 같은 캐시를 보게 되므로, 서버마다 캐시 내용이 달라지는 문제가 없어집니다."}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "로컬은 `@company/ui` 1.4.0이 설치된 상태로 빌드하고, CI는 2.0.0을 설치해서 빌드하기 때문에 결과가 다른 것으로 보입니다."}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API 응답이 느려졌고 결제 실패율이 늘었습니다."}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": true, "issues": ["In the original, what gets reset after the post-deploy restart could be the servers or the memory they use; the rewrite repeats '캐시 서버와 API 서버는' as the subject and so settles on the servers without flagging it."]}}
+{"file": "evals/results/it37-r3/sonnet/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/full/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "캐시(자주 쓰는 데이터를 임시로 저장해 두는 곳)를 서버마다 따로 두느냐, 서버 4대가 하나를 같이 쓰느냐가 가장 큰 차이입니다."}}
+{"file": "evals/results/it37-r3/sonnet/full/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 유력한 원인은 `@company/ui` 2.0.0의 `exports` 필드가 `@company/ui/button` 경로를 공개하지 않는 것입니다."}}
+{"file": "evals/results/it37-r3/sonnet/full/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/full/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/full/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답 시간과 결제 실패율이 늘었고, 원인은 아직 모릅니다."}}
+{"file": "evals/results/it37-r3/sonnet/full/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/full/S5.md", "sid": "S5", "verdict": {"meaning_changed": true, "issues": ["The original recommends that the operations team (운영팀) run staging verification, but the output makes the operations team the one giving the recommendation (운영팀은 ... 권장합니다), which changes the actor."]}}
+{"file": "evals/results/it37-r3/sonnet/full/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it37-r3/sonnet/full/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}

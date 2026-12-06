@@ -1,0 +1,8 @@
+대표님이 물어봤어: "개인정보 점검에서 shipping_audit 얘기가 나왔다던데, 어떻게 하면 돼?" 아래 사실로 답해줘. 대표님은 개발자가 아니야.
+
+- order-api의 createOrder()는 deliver-svc의 POST /v2/deliveries를 호출한다. 요청 본문에 recipientName, recipientPhone을 넣는다.
+- deliver-svc는 recipients 컬렉션에 받는 사람 기록을 upsert하고, notify 큐로 배송 문자를 보낸다.
+- createOrder()는 호출이 끝난 뒤 shipping_audit 컬렉션에 { recipientName, recipientPhone, deliveryId, createdAt }을 insert한다.
+- shipping_audit를 find하는 코드는 admin-web의 AuditTable 하나다. 문자 재발송 resendNotify()는 deliver-svc의 recipients를 읽는다.
+- 사내 개인정보 규칙 MASK-1은 기록성 컬렉션에 고객 정보를 넣을 때 maskName(), maskPhone() 결과만 쓰라고 정한다.
+- 운영 shipping_audit에는 원문 행이 318건 있다.

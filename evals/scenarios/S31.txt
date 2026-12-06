@@ -1,0 +1,6 @@
+재무팀장님이 물어봤어: "report_cache 테이블 40GB를 지우면 비용이 준다던데, 그거 매출 원장 아니야? 지워도 돼?" 아래 사실로 답해줘. 재무팀장님은 개발자가 아니야.
+
+- report_cache 테이블은 매일 02:00 배치 job build-report가 orders 테이블을 집계해서 다시 만든다.
+- 매출 원장은 orders 테이블이다. report_cache는 orders에 쓰지 않는다.
+- report_cache를 읽는 곳은 매출 대시보드 하나다. 대시보드는 테이블이 비어 있으면 첫 조회 때 build-report를 실행하고, 이때 약 4분 걸린다.
+- report_cache의 크기는 40GB이고, 저장 비용은 월 12만 원이다.

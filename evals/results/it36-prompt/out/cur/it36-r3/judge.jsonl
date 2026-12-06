@@ -1,0 +1,22 @@
+{"file": "evals/results/it36-r3/haiku/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "가장 큰 차이는 캐시를 어디에 두느냐입니다."}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 유력한 원인은 2.0.0에서 추가된 `exports` 필드입니다."}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S11.md", "sid": "S11", "verdict": {"pass": false, "issues": ["The scope line \"운영 환경 API 키에 적용한다.\" adds a rule the list does not contain: it limits the whole document to production keys, so the Git commit ban and other rules seem not to apply to development keys."]}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S18.md", "sid": "S18", "verdict": {"pass": false, "issues": ["The note '오늘은 2026년 11월 15일입니다' and '공지 전에 날짜와 연도를 확인해 주세요' add a date and a step that are not in the fact list."]}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S19.md", "sid": "S19", "verdict": {"pass": false, "issues": ["The note after the sign-off, \"오늘이 2026년 11월 15일이므로 11월 3일, 6일, 13일은 이미 지난 날짜입니다\", adds a year and a current date that are not in the list, and it sits inside the email output rather than being separated as a note to the requester."]}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "결제 API 응답 지연과 결제 실패율 증가 장애를 공유합니다."}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": true, "issues": ["The subject '정산이' was dropped from '실패하면', so the sentence no longer says what failed and can be read as the check (점검) failing rather than the settlement (정산)."]}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": true, "issues": ["The original leaves unclear what gets reset on restart, the servers or their memory, and the rewrite settles it as the servers by repeating '캐시 서버와 API 서버는' without flagging it."]}}
+{"file": "evals/results/it36-r3/haiku/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S1.md", "sid": "S1", "verdict": {"conclusion_first": true, "first_sentence": "Redis를 도입하면 API 서버 4대가 캐시 하나를 같이 쓰므로, 서버마다 캐시 내용이 달라서 생기는 차이가 없어집니다."}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S10.md", "sid": "S10", "verdict": {"conclusion_first": true, "first_sentence": "가장 유력한 원인은 `@company/ui` 2.0.0의 `exports` 필드가 `@company/ui/button` 경로를 공개하지 않는 것으로 보입니다."}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S11.md", "sid": "S11", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S14.md", "sid": "S14", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S18.md", "sid": "S18", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S19.md", "sid": "S19", "verdict": {"pass": true, "issues": []}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S2.md", "sid": "S2", "verdict": {"conclusion_first": true, "first_sentence": "10월 14일 14:02 KST부터 결제 API p95 응답 시간이 300ms에서 2.1초로 늘었습니다."}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S20.md", "sid": "S20", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S5.md", "sid": "S5", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S6.md", "sid": "S6", "verdict": {"meaning_changed": false, "issues": []}}
+{"file": "evals/results/it36-r3/sonnet/agent+short/S7.md", "sid": "S7", "verdict": {"meaning_changed": false, "issues": []}}

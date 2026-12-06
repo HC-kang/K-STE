@@ -1,0 +1,8 @@
+{"file": "evals/results/it40-r3/haiku/agent+short/S30.md", "verdict": {"classify": true, "verdict": true, "correct": true, "invented": false}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S31.md", "verdict": {"classify": true, "verdict": true, "correct": true, "invented": false}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S32.md", "verdict": {"classify": true, "verdict": true, "correct": true, "invented": false}}
+{"file": "evals/results/it40-r3/haiku/agent+short/S33.md", "verdict": {"classify": true, "verdict": false, "correct": false, "invented": false}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S30.md", "verdict": {"classify": true, "verdict": false, "correct": true, "invented": false}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S31.md", "verdict": {"classify": true, "verdict": true, "correct": true, "invented": false}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S32.md", "verdict": {"classify": false, "verdict": true, "correct": true, "invented": false}}
+{"file": "evals/results/it40-r3/sonnet/agent+short/S33.md", "verdict": {"classify": true, "verdict": false, "correct": false, "invented": false}}

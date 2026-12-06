@@ -1,0 +1,9 @@
+팀장님이 물어봤어: "print_jobs에 있는 고객 이름이랑 번호, 지워도 되는 거야? 그거 영업 연락처로 쓰는 거 아니야?" 아래 사실로 답해줘. 팀장님은 개발자가 아니야.
+
+- 사진 인화 서비스 print-api는 주문이 들어오면 deliver-svc의 POST /shipments를 호출한다. 요청 본문에 받는 사람 이름과 휴대폰 번호를 넣는다.
+- deliver-svc는 받은 이름과 번호로 customers 컬렉션에 고객 기록을 만들고, 그 기록으로 배송 알림 문자를 보낸다.
+- print-api는 호출이 끝난 뒤 print_jobs 컬렉션에 주문 이력 한 건을 쓴다. 이 행에 name, phone 원문과 shipmentId가 들어간다.
+- print_jobs를 읽는 코드는 관리자 화면의 주문 이력 표 하나다. 문자 발송과 재발송은 print_jobs를 읽지 않는다.
+- 영업 연락처는 별도 CRM에 저장한다. CRM이 print_jobs를 읽는 코드는 print-api에 없다.
+- 사내 개인정보 규칙은 기록에 고객 정보를 넣을 때 가린 값만 쓰라고 정한다.
+- 운영 print_jobs에는 원문이 든 행이 212건 있다.
