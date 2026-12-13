@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>업무 설명 읽기</title>
+<style>
+:root{color:#142e49;font:18px/1.7 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:auto;max-width:740px;padding:4% 5%}
+[hidden]{display:none!important}
+h1{font-size:1.48rem;line-height:1.5;letter-spacing:-.03em;margin:20px 0 12px}
+button,textarea{font:inherit}
+button{cursor:pointer;padding:10px 19px;background:#1548ad;color:white;font-weight:bold;border:0;border-radius:5px}
+aside,#pos{color:#3a5974;font-size:.9rem}
+#pos{display:flex;justify-content:space-between;align-items:center}
+#pause{font-size:.92rem;color:#1548ad;border:1px solid #9fb1ca;background:white;padding:6px 12px}
+button:hover{background:#113884}
+article{padding:22px;margin:14px 0;background:#eaf3ff;white-space:pre-line}
+label{display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #b0bfd0;border-radius:5px;margin:10px 0;padding:11px 14px}
+label:has(:checked){border-color:#1446b0;background:#f4f8ff;box-shadow:inset 0 0 0 1px #1446b0}
+input{margin:0;flex:none;width:19px;height:19px;accent-color:#1548ad}
+button:focus-visible,label:focus-within,textarea:focus-visible{outline:3px solid #bc6915;outline-offset:3px}
+textarea{box-sizing:border-box;width:100%;font-size:16px;margin-bottom:10px}
+form button{margin-top:10px}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend{font-weight:bold;padding:4px 0}
+#feedback label:last-of-type{margin-bottom:18px}
+@media(max-width:550px){:root{font-size:16px}body{padding-top:20px}article{padding:14px}}
+</style>
+<main>
+<div id="pos"><span id="progress">업무 설명 읽기</span><button id="pause" hidden>잠시 멈추기</button></div>
+<section id="intro">
+  <h1>글을 보면서 업무 상황을 판단해 주세요.</h1>
+  <p id="instructions"></p>
+  <p>한 글마다 답과 답을 정할 때까지 걸린 시간을 기록합니다. 다음 화면에서 글을 다시 읽은 횟수와 중간에 방해를 받았는지 묻습니다. 창을 벗어나거나 잠시 멈추면 그 글에 중단 표시를 남깁니다.</p>
+  <p>이름과 연락처는 받지 않습니다. 응답은 이 창에만 남습니다. 제출하려면 마지막 화면의 코드를 조사 담당자에게 직접 전달해야 합니다. 참여하지 않으려면 창을 닫으세요.</p>
+  <button id="go" type="button">동의하고 시작</button>
+</section>
+<section id="task" hidden>
+  <h1 tabindex="-1" id="situation"></h1>
+  <article id="text" aria-label="판단 근거"></article>
+  <form id="decision">
+    <fieldset><legend>글에 따라 선택해 주세요.</legend><div id="choices"></div></fieldset>
+    <button>답 정하기</button>
+  </form>
+</section>
+<section id="stopped" hidden>
+  <h1 tabindex="-1">잠시 멈췄습니다.</h1>
+  <p>중단한 글의 시간은 비교에서 제외합니다. 이미 고른 답은 남아 있습니다.</p>
+  <button id="resume">이어서 읽기</button>
+</section>
+<section id="feedback" hidden>
+  <h1 tabindex="-1">방금 설명에서 근거를 다시 읽었나요?</h1>
+  <aside>처음 읽은 뒤 이미 읽은 부분을 다시 본 횟수입니다. 정확한 횟수를 몰라도 됩니다.</aside>
+  <form id="check">
+    <fieldset><legend>다시 읽은 횟수</legend>
+      <label><input type="radio" name="read" value="0" required>다시 읽지 않았습니다.</label>
+      <label><input type="radio" name="read" value="1">한 번 더 읽었습니다.</label>
+      <label><input type="radio" name="read" value="2">두 번 이상 더 읽었습니다.</label>
+      <label><input type="radio" name="read" value="x">잘 모르겠습니다.</label>
+    </fieldset>
+    <label><input type="checkbox" id="distraction">다른 일을 하느라 잠시 읽기를 멈췄습니다.</label>
+    <aside id="notice" hidden>화면 전환이나 일시 정지로 이미 중단 표시를 남겼습니다.</aside>
+    <button id="next">다음 글 읽기</button>
+  </form>
+</section>
+<section id="finish" hidden>
+  <h1 tabindex="-1">모든 글을 읽었습니다.</h1>
+  <p>제출에 동의하면 아래 코드를 복사해 조사 담당자에게 전달해 주세요. 아직 보낸 응답은 없습니다.</p>
+  <textarea aria-label="응답 코드" id="code" readonly rows="4"></textarea>
+  <button id="select">코드 전체 선택</button>
+</section>
+<noscript>자바스크립트를 켜야 합니다.</noscript>
+</main>
+<script type="application/json" id="packet">null</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const packet = JSON.parse($("packet").textContent);
+const results = [];
+let index=0, start, interrupted=false, elapsed, answer;
+function display(id){
+  for(const section of document.querySelectorAll("section")) section.hidden=section.id!==id;
+  $("pause").hidden=id!=="task";
+  $(id).querySelector("h1").focus({preventScroll:true}); window.scrollTo(0,0);
+}
+function begin(){
+  const item=packet.items[index];
+  $("progress").textContent="글 "+(index+1)+" / "+packet.items.length;
+  $("text").textContent=item.text;
+  $("situation").textContent=item.task;
+  $("choices").replaceChildren();
+  [...item.choices,"글만으로 결정할 수 없다"].forEach((value,i)=>{
+    const label=document.createElement("label"), option=document.createElement("input");
+    option.type="radio";option.name="choice";option.value="ABC"[i];option.required=true;
+    label.append(option,document.createTextNode(value));$("choices").append(label);
+  });
+  interrupted=document.hidden;
+  $("check").reset();
+  display("task");
+  start=performance.now();
+}
+function stop(){
+  if ($("task").hidden) return;
+  interrupted=true;display("stopped");
+}
+$("pause").onclick=stop;
+window.addEventListener("blur",stop);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+$("resume").onclick=()=>display("task");
+$("decision").onsubmit=event=>{
+  event.preventDefault();
+  if ($("task").hidden) return;
+  elapsed=Math.max(1,Math.round(performance.now()-start));
+  answer=$("decision").elements.choice.value;
+  $("next").textContent=index+1===packet.items.length?"응답 코드 보기":"다음 글 읽기";
+  $("notice").hidden=!interrupted;
+  display("feedback");
+};
+$("check").onsubmit=event=>{
+  event.preventDefault();
+  if ($("feedback").hidden) return;
+  const flag=Number(interrupted||$("distraction").checked);
+  results.push(answer+$("check").elements.read.value+flag+"-"+elapsed);
+  index++;
+  if(index<packet.items.length) begin();
+  else {
+    $("progress").textContent="응답 완료";
+    $("code").value=[packet.run,packet.form,...results].join(".");
+    display("finish");
+  }
+};
+$("select").onclick=()=>{$("code").focus();$("code").select()};
+if(packet) {
+  $("instructions").textContent="글 "+packet.items.length+"편을 읽습니다. 시간 제한은 없습니다. 업무에서 문서를 읽듯이 필요한 만큼 읽으세요.";
+  $("go").onclick=begin;
+} else {
+  $("intro").textContent="질문지 서식입니다. 조사 담당자가 만든 A, B, C, D 중 한 파일을 열어 주세요.";
+}
+</script>
+</html>

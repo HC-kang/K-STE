@@ -1,0 +1,125 @@
+id	question	version	actor	task
+F07	4	full-old	오태경@2	일괄 재등록
+F07	4	full-new	오태경@2	일괄 재등록
+F07	4	bluf	오태경@2	일괄 재등록
+F07	4	base	오태경@2	일괄 재등록
+F08	4	full-old	정다빈@1	발송합니다
+F08	4	full-new	정다빈@1	발송합니다
+F08	4	bluf	정다빈@1	발송합니다
+F08	4	base	정다빈@1	발송합니다
+F11	1	full-old	윤세람@1	자재대@1
+F11	1	full-new	윤세람@1	자재대
+F11	1	bluf	윤세람@1	자재대@1
+F11	1	bluf	윤세람@2	자재대@2
+F11	1	base	윤세람@1	자재대@1
+F11	1	base	윤세람@5	자재대@2
+F12	3	full-old	진도겸@1	표 잘림@1
+F12	3	full-old	진도겸@2	표 잘림@2
+F12	3	full-new	진도겸	표 잘림
+F12	3	bluf	진도겸@2	표 잘림
+F12	3	base	진도겸@1	표 잘림
+F13	4	full-old	고시온	사전 승인
+F13	4	full-new	고시온	사전에 승인
+F13	4	bluf	고시온	사전 승인
+F13	4	base	고시온@1	사전 승인@1
+F13	4	base	고시온@2	사전 승인@2
+F14	1	full-old	문태겸@1	복사
+F14	1	full-new	문태겸@1	복사
+F14	1	bluf	문태겸@2	복사
+F14	1	base	문태겸@1	복사@1
+F14	1	base	문태겸@5	복사@2
+F15	1	full-old	조해린@1	퇴실 상태
+F15	1	full-new	조해린@1	퇴실 상태
+F15	1	bluf	조해린@1	퇴실 상태
+F15	1	base	조해린@1	퇴실 상태
+F16	1	full-old	민서준@1	재전송하는
+F16	1	full-old	민서준@2	재전송 실행
+F16	1	full-new	민서준@1	재전송 실행
+F16	1	bluf	민서준@1	재전송한다@1
+F16	1	bluf	민서준@2	재전송 실행
+F16	1	base	민서준@1	재전송 실행
+F16	1	base	민서준@4	재전송 시작
+F17	4	full-old	정다빈@1	사용 가능 여부
+F17	4	full-new	정다빈@1	사용 가능 여부
+F17	4	bluf	정다빈@1	사용 가능 여부
+F17	4	base	정다빈@1	사용 가능 여부
+F18	3	full-old	서가온@1	기록@2
+F18	3	full-old	서가온@2	기록@3
+F18	3	full-new	서가온@2	기록@2
+F18	3	bluf	서가온@2	기록@3
+F18	3	base	서가온@1	기록@2
+F18	3	base	서가온@2	기록@3
+F19	3	full-old	고도윤@1	이관@3
+F19	3	full-new	고도윤@1	이관@3
+F19	3	bluf	고도윤@1	이관@1
+F19	3	bluf	고도윤@2	이관@4
+F19	3	base	고도윤@1	이관@1
+F19	3	base	고도윤@2	이관@3
+F19	3	base	고도윤@4	이관@8
+F20	5	full-old	차수빈@1	문서 이동@1
+F20	5	full-old	차수빈@2	문서 이동@2
+F20	5	full-new	차수빈@1	문서 이동@1
+F20	5	full-new	차수빈@2	문서 이동@2
+F20	5	bluf	차수빈@1	문서 이동@1
+F20	5	bluf	차수빈@2	문서 이동@2
+F20	5	bluf	차수빈@3	문서 이동@4
+F20	5	base	차수빈@1	문서 이동@1
+F20	5	base	차수빈@2	문서 이동@2
+F20	5	base	차수빈@3	문서 이동@3
+F20	5	base	차수빈@5	문서 이동@5
+F21	1	full-old	고유찬@1	승인해야 병합
+F21	1	full-old	고유찬@2	필수 승인자
+F21	1	full-new	고유찬@2	필수 승인자
+F21	1	bluf	고유찬@1	필수 승인자@1
+F21	1	bluf	고유찬@4	필수 승인자@2
+F21	1	base	고유찬@1	필수 승인자
+F22	1	full-old	윤해솔@1	결과 등록
+F22	1	full-new	윤해솔@2	결과 등록
+F22	1	bluf	윤해솔@1	등록해야@1
+F22	1	bluf	윤해솔@2	등록해야@2
+F22	1	base	윤해솔@1	결과 등록@1
+F22	1	base	윤해솔@2	결과 등록@2
+F23	1	full-old	정이든@1	접근성 필수 승인
+F23	1	full-new	정이든@1	접근성 승인
+F23	1	bluf	정이든@1	접근성 승인
+F23	1	bluf	정이든@4	접근성 필수 승인
+F23	1	base	정이든@2	접근성 필수 승인
+F24	1	full-old	문라온@1	배포 실행@1
+F24	1	full-old	문라온@2	배포 실행@2
+F24	1	full-old	문라온@3	배포를 시작@1
+F24	1	full-new	문라온@1	배포를 시작@1
+F24	1	full-new	문라온@2	배포 실행
+F24	1	full-new	문라온@3	배포 시작
+F24	1	bluf	문라온@1	배포를 시작@1
+F24	1	bluf	문라온@2	배포 실행
+F24	1	base	문라온@1	배포 실행@1
+F24	1	base	문라온@2	배포 시작
+F24	1	base	문라온@3	배포 실행@2
+F28	4	full-old	주차를 이용하려는 분만	차량 번호
+F28	4	full-new	주차를 이용하려는 분만	차량 번호
+F28	4	bluf	주차를 이용할 분만	차량 번호
+F28	4	base	주차를 이용하실 분만	차량 번호
+F32	3	full-old	입고 연구원@1	입고 등록
+F32	3	full-new	입고 연구원@1	입고 등록
+F32	3	bluf	입고 연구원@1	입고 등록
+F32	3	base	입고 연구원@1	입고 등록
+F33	4	full-old	도여울@1	책임자 본인
+F33	4	full-new	도여울@2	책임자 본인
+F33	4	bluf	도여울@1	책임자 본인
+F33	4	base	도여울@1	책임자 본인
+F35	4	full-old	매니저@4	파일을 교체합니다
+F35	4	full-new	매니저@4	파일을 교체합니다
+F35	4	bluf	매니저@5	파일을 교체합니다
+F35	4	base	매니저@4	파일을 교체합니다
+F36	3	full-old	조리 담당자	대리 참석자@2
+F36	3	full-new	조리 담당자	대리 참석자@2
+F36	3	bluf	조리 담당자	대리 참석자@2
+F36	3	base	조리 담당자	대리 참석자@2
+F37	1	full-old	연동 코드 수정 담당자@1	참석해야
+F37	1	full-new	연동 코드 수정 담당자	참석해야
+F37	1	bluf	연동 코드 수정 담당자@1	참석해야
+F37	1	base	연동 코드 수정 담당자	필수@2
+F39	3	full-old	음향 장비를 쓰는 출연자	참석해야
+F39	3	full-new	음향 장비를 쓰는 출연자	참석해야
+F39	3	bluf	음향 장비를 쓰는 출연자	참석해야
+F39	3	base	음향 장비를 사용하는 출연자	참석해야

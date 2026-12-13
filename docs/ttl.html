@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>TTL은 60초, 조회는 61초 | K-STE 30초 읽기</title>
+<style>
+:root { --ink:#182a3a; --soft:#4d6274; --paper:#fafbf9; --line:#ccd6d8; --blue:#174ba6; --green:#006350; --mint:#d3f5df; }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.72 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:anywhere; letter-spacing:-.018em }
+header,main,footer { width:min(1192px,92%); margin:auto }
+h1,h2,h3,p,figure { margin:0 }
+a { color:var(--blue); text-underline-offset:4px }
+button,input,textarea { font:inherit; letter-spacing:inherit }
+button,a,summary,input { touch-action:manipulation }
+button,summary { cursor:pointer }
+button { display:inline-flex; justify-content:center; align-items:center; gap:7px; color:var(--ink); border:1px solid var(--line); background:white; border-radius:7px; font-size:15px; font-weight:650; min-height:42px; padding:6px 14px }
+button:hover { background:#eff5fc; border-color:#93a7ba }
+button[aria-pressed=true],.primary { background:var(--ink); border-color:var(--ink); color:white }
+button[aria-pressed=true]:hover,.primary:hover { background:#304b64 }
+:focus-visible { outline:3px solid #d66c0c; outline-offset:4px }
+svg { flex-shrink:0; vertical-align:middle }
+header,.tools,.row,article h2,footer { display:flex; align-items:center; justify-content:space-between; gap:14px }
+header { padding:21px 0; border-bottom:1px solid var(--line) }
+.logo { font:800 25px/1 Arial,sans-serif; letter-spacing:-.05em; color:var(--blue); display:flex; gap:9px; align-items:center }
+header span { color:var(--soft); font-size:15px; margin-right:auto }
+header a { font-size:16px; font-weight:700 }
+h1 { font-size:clamp(30px,3.4vw,47px); line-height:1.25; letter-spacing:-.046em; margin:36px 0 10px; text-wrap:balance }
+.lead { color:var(--soft); font-size:18px; line-height:1.55 }
+.tools { margin:26px 0 15px; flex-wrap:wrap }
+.group,.tools label { display:flex; gap:6px; flex-wrap:wrap; align-items:center }
+.tools .row { gap:18px; font-size:15px; color:var(--soft); font-weight:600 }
+.tools label { min-height:42px; cursor:pointer }
+#limitBox { display:flex; gap:15px; align-items:center; margin:0 0 12px; font-size:16px }
+#limitBox label { white-space:nowrap; font-weight:700 }
+#limitBox output { color:var(--blue); display:inline-block; min-width:53px }
+#limitBox input { min-width:0; accent-color:var(--blue) }
+input { accent-color:var(--blue) }
+input[type=checkbox] { width:17px; height:17px; margin:0 }
+#timer { color:var(--blue); border-color:#b6cada; min-width:128px; font-variant-numeric:tabular-nums }
+#timer:hover { background:#e9f2fe }
+#timer.running { color:white; background:var(--blue) }
+#timer.done { background:var(--mint); color:var(--green); border-color:var(--green) }
+#papers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
+#papers.single { grid-template-columns:1fr }
+.single article { margin:0 auto; width:min(100%,800px) }
+article { background:white; border:1px solid var(--line); border-top:4px solid #667784; padding:23px 28px 26px; border-radius:3px 3px 10px 10px }
+article h2 { font-size:18px; line-height:1.4; gap:11px; letter-spacing:-.04em; margin-bottom:17px }
+.tag { font:bold 14px/1.4 ui-monospace,Menlo,Consolas,monospace; color:var(--soft); letter-spacing:.02em }
+.count { font-weight:400; margin-left:auto; font-size:14px; color:var(--soft); white-space:nowrap; letter-spacing:0 }
+#after { background:#f3fcf7; border-color:#acccbe; border-top-color:var(--green) }
+#after h2,#after .tag { color:var(--green) }
+article p { font-size:18px; line-height:1.76; letter-spacing:-.019em }
+article p+p { margin-top:14px }
+code { font: .88em ui-monospace,Menlo,Consolas,monospace; background:#53697712; padding:1px 4px; border-radius:4px; letter-spacing:0 }
+#after .text p:first-child { font-weight:700; display:inline; background:linear-gradient(transparent 60%,var(--mint) 60%) }
+.note { font-size:15px; color:var(--soft); margin:13px 0 0 }
+#reveal { margin:20px 0 9px }
+#lab { background:#112e3b; color:#f8ffff; padding:30px 35px; margin:28px 0 25px; border-radius:10px; display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.2fr); gap:5%; align-items:center }
+#lab h2 { font-size:24px; line-height:1.38; letter-spacing:-.035em; margin-bottom:8px }
+#lab p { color:#d4e6ec; font-size:16px }
+#lab label { display:flex; justify-content:space-between; align-items:baseline; font-weight:700; margin:17px 0 0 }
+output { color:#9ef1cb; font-variant-numeric:tabular-nums }
+input[type=range] { width:100%; min-height:36px; margin:0; cursor:pointer; accent-color:#9ef1cb }
+#lab button { color:#e6f4fd; border-color:#668494; background:none; min-height:38px }
+#lab button:hover { border-color:white }
+#lab button[aria-pressed=true] { background:#abf7d7; color:#112e3b; border-color:#abf7d7 }
+figure { display:grid; gap:18px }
+.track { background:#385867; height:12px; position:relative; border-radius:3px; margin:8px 0 6px }
+.bar { display:block; background:#a0caff; width:50%; height:100%; border-radius:3px }
+#cosmosBar { margin-left:41.6667%; background:#9ef1cb }
+.track::after { content:""; position:absolute; width:2px; background:white; left:50.8333%; top:-4px; bottom:-4px }
+figure h3 { font-size:17px; line-height:1.4; letter-spacing:-.025em }
+.calc { font-size:16px; color:#a0caff; font-variant-numeric:tabular-nums; font-weight:700 }
+#cosmosCalc { color:#9ef1cb }
+figcaption { font-size:14px; color:#bfd3dc }
+details { border-bottom:1px solid var(--line); padding:14px 0 }
+summary { font-size:18px; font-weight:700; color:var(--blue); padding:2px 0 }
+details p { margin-top:10px; max-width:55em }
+textarea { width:100%; color:var(--ink); font-size:16px; line-height:1.6; border:1px solid #90a6b4; border-radius:6px; padding:12px; margin:15px 0 4px; resize:vertical }
+#override { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:16px }
+#criterion { color:var(--green); font-size:16px }
+#copied { color:var(--green); font-size:15px; margin-left:8px }
+footer { flex-wrap:wrap; color:var(--soft); font-size:14px; padding:18px 0 36px }
+@media(max-width:1040px) {
+  article { padding:19px 21px }
+  article p { font-size:17px }
+  #papers { gap:14px }
+  #lab { padding:25px; gap:4% }
+}
+@media(max-width:835px) {
+  header,main,footer { width:min(91%,690px) }
+  header { padding:16px 0 }
+  h1 { margin:26px 0 11px }
+  .lead { font-size:16px }
+  #papers,#lab { grid-template-columns:1fr }
+  #lab { gap:27px }
+  #lab h2 { font-size:22px }
+  .tools { margin:18px 0 12px; gap:9px }
+  .tools .row { gap:10px }
+  button { padding:6px 11px }
+}
+@media(max-width:625px) {
+  header span { display:none }
+  .logo { font-size:22px }
+  header a { font-size:15px }
+  h1 { font-size:29px }
+  #modes,.tools .row { width:100% }
+  #modes button { flex:1 1 0; padding:5px 4px }
+  article { padding:18px }
+  article h2 { font-size:17px; gap:8px }
+  article p { line-height:1.7 }
+  #lab { padding:20px 18px }
+  #lab .row { flex-wrap:wrap; gap:4px 10px }
+  #lab button { font-size:14px; padding:6px 9px }
+  .note,figcaption { font-size:14px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #cosmosBar { transition:margin-left .15s }
+}
+@media print {
+  header a,.tools,#lab label,#lab input,#lab .group,details,footer { display:none }
+  #papers { display:block }
+  #papers article[hidden],#papers article { display:block!important; margin:12px 0; background:white }
+  #lab { background:white; color:var(--ink); border:1px solid var(--line) }
+  #lab * { color:var(--ink)!important }
+  .track,figcaption { display:none }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 4H4v24h8m8-24h8v24h-8M9 16l5 5 9-10"/></svg>K-STE</div>
+  <span>한국어 기술 문서 작성 기준</span>
+  <a href="#own" id="jump">내 글에 써 보기</a>
+</header>
+<main>
+  <h1>61초에 보인 두 알림, 어느 쪽이 이미 만료됐을까?</h1>
+  <p class="lead">MongoDB와 Azure Cosmos DB의 TTL(유효 기간)은 모두 60초입니다. 두 글을 한 편에 30초씩 읽어 보세요.</p>
+  <div class="tools" hidden>
+    <div class="group" id="modes" role="group" aria-label="읽을 글">
+      <button data-mode="before" aria-pressed="false">AS-IS</button>
+      <button data-mode="after" aria-pressed="false">TO-BE</button>
+      <button data-mode="both" aria-pressed="true">두 글 비교</button>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="skim" aria-controls="limitBox">앞부분만 보기</label>
+      <button id="timer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="14" r="8.5"/><path d="M9 2h6M12 5V2M12 9v5l3 2M18 7l2-2"/></svg><span id="seconds">30초 재기</span></button>
+    </div>
+  </div>
+  <div id="limitBox" hidden>
+    <label for="limit">앞에서 <output for="limit" id="limitCount">80자</output></label>
+    <input id="limit" type="range" min="1" max="334" value="80">
+  </div>
+  <noscript>두 글은 그대로 읽을 수 있습니다. 시간을 재거나 조건을 바꾸려면 자바스크립트를 켜세요.</noscript>
+  <section id="papers" aria-label="같은 알림에 관한 두 설명">
+    <article id="before">
+      <h2><span class="tag">AS-IS</span> 개발팀 위키 예시 <span class="count"></span></h2>
+      <div class="text">
+        <p>두 저장소에 같은 알림을 0초에 저장하고 50초에 <code>updated</code> 값만 바꿨다. 두 곳 모두 TTL은 60초다. MongoDB는 TTL 인덱스를 설정한 <code>createdAt</code>에 기록된 시각을 기준으로 만료 시각을 정한다. 이 값은 처음 저장한 0초 그대로다. Azure Cosmos DB for NoSQL 문서는 TTL을 이렇게 설명한다. “이 값을 항목이 마지막으로 수정된 시간의 델타로 해석합니다.” 두 저장소 모두 만료된 데이터를 백그라운드에서 삭제한다. MongoDB에서는 삭제 전까지 만료된 문서도 조회될 수 있다. Cosmos DB에서는 삭제가 늦어져도 만료 즉시 항목이 쿼리 결과에서 빠진다.</p>
+      </div>
+    </article>
+    <article id="after">
+      <h2><span class="tag">TO-BE</span> K-STE로 쓴 설명 <span class="count"></span></h2>
+      <div class="text">
+        <p>61초에 MongoDB의 알림은 이미 만료됐다. Cosmos DB의 알림은 아직 유효하다.</p>
+        <p>MongoDB는 TTL 인덱스를 설정한 <code>createdAt</code>의 값에 60초를 더한다. 50초에 바꾼 값은 <code>updated</code>뿐이다. <code>createdAt</code>은 처음 저장한 0초 그대로여서 알림은 60초에 만료됐다. 만료된 알림도 MongoDB가 백그라운드에서 삭제하기 전까지는 조회될 수 있다.</p>
+        <p>Azure Cosmos DB for NoSQL은 알림을 마지막으로 수정한 50초부터 60초를 다시 센다. 그래서 알림은 110초에 만료된다. 그 순간 알림은 쿼리 결과에서 빠진다. 백그라운드에서 삭제를 마치기 전에도 마찬가지다.</p>
+      </div>
+    </article>
+  </section>
+  <p id="tip" class="note" role="status">두 글은 공백을 포함해 각각 334자입니다. 문단 사이는 한 칸으로 셉니다. 따옴표 안은 Microsoft Learn 한국어판에서 가져왔습니다.</p>
+  <button id="reveal" class="primary" aria-controls="lab" hidden>계산을 보고 수정 시각 바꾸기</button>
+  <section id="lab" aria-labelledby="change">
+    <div>
+      <h2 id="change" tabindex="-1">수정 시각만 바꿔 보면?</h2>
+      <p>0초에 저장한 알림의 <code>updated</code>만 바꿉니다. <code>createdAt</code>은 0초로 둡니다. 61초가 막 지났을 때 조회한다고 가정합니다.</p>
+      <div id="controls" hidden>
+        <label for="editAt">마지막 수정 <output id="stamp" for="editAt">50초</output></label>
+        <input id="editAt" type="range" min="0" max="59" value="50" step="1">
+        <div class="group" role="group" aria-label="수정 시각 선택">
+          <button data-at="0" aria-pressed="false">수정 안 함</button>
+          <button data-at="1" aria-pressed="false">1초에 수정</button>
+          <button data-at="50" aria-pressed="true">50초에 수정</button>
+        </div>
+      </div>
+    </div>
+    <figure aria-label="제품별 만료 시각과 61초의 상태" aria-live="polite">
+      <div>
+        <div class="row"><h3>MongoDB</h3><span class="calc">0 + 60 = 60초</span></div>
+        <div class="track" aria-hidden="true"><span class="bar"></span></div>
+        <p>60초에 만료됐습니다. 삭제 전이면 아직 보일 수 있습니다.</p>
+      </div>
+      <div>
+        <div class="row"><h3>Azure Cosmos DB for NoSQL</h3><span id="cosmosCalc" class="calc">50 + 60 = 110초</span></div>
+        <div class="track" aria-hidden="true"><span class="bar" id="cosmosBar"></span></div>
+        <p id="result">110초에 만료됩니다. 61초에는 아직 유효합니다.</p>
+      </div>
+      <figcaption>막대는 기준 시각부터 만료까지의 60초입니다. 흰 선은 조회 시각입니다.</figcaption>
+    </figure>
+  </section>
+  <details id="sources">
+    <summary>직접 조회한 결과와 공식 문서 보기</summary>
+    <p>MongoDB 8.0.34에서 두 문서의 <code>createdAt</code>에 같은 날짜 값을 넣고 TTL 인덱스에 <code>expireAfterSeconds: 60</code>을 설정했습니다. 약 50초에 한 문서의 <code>updated</code>만 바꿨습니다. 별도 조건 없이 조회하니 61.003초에 두 건, 119.062초에 0건이었습니다. 정확한 삭제 시각은 알 수 없습니다.</p>
+    <p>MongoDB가 <a href="https://www.mongodb.com/ko-kr/docs/manual/tutorial/expire-data/#specify-expiration-with-a-ttl-index">인덱스의 날짜 값</a>부터 세는 60초와 <a href="https://www.mongodb.com/ko-kr/docs/manual/core/index-ttl/#delete-operations">삭제 작업의 실행 간격</a>인 60초는 뜻이 다릅니다. 두 값을 더해도 삭제 기한을 알 수 없습니다.</p>
+    <p>Azure Cosmos DB for NoSQL의 동작은 공식 문서로 계산했습니다. <a href="https://learn.microsoft.com/ko-kr/azure/cosmos-db/how-to-time-to-live#set-ttl-on-an-item-by-using-the-azure-portal">컨테이너의 기본 TTL</a>을 60초로 두고 항목에는 따로 지정하지 않은 경우입니다. <a href="https://learn.microsoft.com/ko-kr/azure/cosmos-db/time-to-live">마지막 수정 후 60초가 지나면</a> 삭제가 늦어져도 알림이 쿼리 결과에서 빠집니다.</p>
+  </details>
+  <details id="own">
+    <summary>내 글에 써 보기</summary>
+    <p>요청문에서는 수정 시각을 50초로 고정합니다. 아래 요청문을 새 대화에 붙여 넣으세요. 항목의 설정을 바꾸면 마지막 한 줄만 바뀝니다. 다시 복사해 두 답을 비교해 보세요.</p>
+    <p>내 글로 시험하려면 붙여 넣은 지침 다섯 줄 아래의 독자와 질문, 자료를 바꾸세요.</p>
+    <div id="override" role="group" aria-label="요청문의 마지막 줄 선택" hidden>
+      <span>Cosmos DB 항목</span>
+      <button id="default" aria-pressed="true">기본값 사용</button>
+      <button id="never" aria-pressed="false">ttl = -1</button>
+    </div>
+    <p id="criterion" role="status"></p>
+    <textarea readonly rows="9" id="guide" aria-label="복사할 요청문">자료를 근거로 독자의 질문에 바로 답한다. 질문에 대한 답과 그 이유만 쓴다.
+먼저 자료에서 결론을 가르는 사실을 골라 서로 연결한다. 조건이 결과를 어떻게 바꾸는지 독자가 따라갈 수 있게 쓴다. 이때 필요한 용어와 수치, 예외는 남긴다.
+자료로 결론을 낼 수 없으면 그 결론을 가르는 빠진 조건만 밝힌다. 가정은 사실과 구분한다.
+문장을 하나씩 가려 본다. 그 문장이 없어도 답과 이유, 적용 범위가 같고 요청한 정보가 모두 남으면 뺀다. 뺀 내용과 점검 과정은 쓰지 않는다.
+답이 끝나면 멈춘다. 자료에 없는 절차나 별도의 조언, 확인 목록을 덧붙이지 않는다.
+
+독자와 질문 = 백엔드 개발자. 두 알림은 각각 언제 만료되나? 61초에 두 곳에서 모두 조회될 수 있나?
+자료 =
+- 0초에 두 곳에 같은 알림을 저장했다. 50초에 두 곳 모두 updated만 바꿨다.
+- MongoDB의 TTL 인덱스는 createdAt 값인 0초부터 60초를 센다.
+- MongoDB는 만료된 문서를 백그라운드에서 삭제한다. 삭제 전에는 조회될 수 있다.
+- Azure Cosmos DB for NoSQL은 마지막 수정 시각부터 센다. 만료된 항목은 즉시 쿼리 결과에서 빠진다.
+- 컨테이너의 기본 TTL은 60초다. 항목에 ttl이 없으면 기본값을 쓴다. ttl이 -1이면 만료되지 않는다.
+- 이 알림에는 ttl 필드가 없다.</textarea>
+    <button id="copy" class="primary" hidden>요청문 복사</button><span id="copied" role="status"></span>
+  </details>
+</main>
+<footer><span>글을 읽은 시간과 선택한 조건을 저장하거나 전송하지 않습니다.</span><a href="https://github.com/HC-kang/K-STE">K-STE 저장소</a></footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const versions = [byId("before"), byId("after")];
+const buttons = document.querySelectorAll("[data-mode]");
+const skim = byId("skim");
+const limit = byId("limit");
+const tip = byId("tip");
+const defaultTip = tip.textContent;
+const reveal = byId("reveal");
+const lab = byId("lab");
+const clock = byId("timer");
+const seconds = byId("seconds");
+let ticker;
+function showCalculation(show) {
+  lab.hidden = !show;
+  reveal.hidden = show;
+}
+reveal.onclick = () => {
+  showCalculation(true);
+  byId("change").focus();
+};
+function resetClock() {
+  clearInterval(ticker);
+  ticker = undefined;
+  seconds.textContent = "30초 재기";
+  clock.className = "";
+  tip.textContent = skim.checked
+    ? "띄어쓰기를 포함해 같은 글자 수를 남겼습니다. 수정 시각과 만료 여부가 각각 언제 보이는지 비교해 보세요."
+    : defaultTip;
+}
+clock.onclick = () => {
+  const wasRunning = ticker !== undefined;
+  resetClock();
+  if (wasRunning) return;
+  const deadline = performance.now() + 30000;
+  clock.className = "running";
+  const tick = () => {
+    const left = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+    if (left) {
+      seconds.textContent = left + "초 / 취소";
+    } else {
+      clearInterval(ticker);
+      ticker = undefined;
+      seconds.textContent = "다시 재기";
+      clock.className = "done";
+      tip.textContent = "30초가 지났습니다. 다른 글로 바꾸거나 아래에서 수정 시각을 바꿔 보세요.";
+    }
+  };
+  ticker = setInterval(tick, 200);
+  tick();
+};
+const previews = versions.map(article => {
+  const text = Array.from(article.querySelectorAll(".text p"), p => p.textContent).join(" ");
+  const preview = document.createElement("p");
+  article.append(preview);
+  return {article, preview, text};
+});
+function showLength() {
+  const count = limit.valueAsNumber;
+  byId("limitBox").hidden = !skim.checked;
+  byId("limitCount").textContent = count + "자";
+  for (const {article, preview, text} of previews) {
+    const partial = skim.checked && count < text.length;
+    article.querySelector(".text").hidden = partial;
+    article.querySelector(".count").textContent = (partial ? count + " / " : "") + text.length + "자";
+    preview.textContent = partial ? text.slice(0, count) + "…" : "";
+    preview.hidden = !partial;
+  }
+  showCalculation(!skim.checked && !byId("after").hidden);
+  resetClock();
+}
+function selectMode(mode) {
+  const both = mode === "both";
+  byId("papers").classList.toggle("single", !both);
+  for (const article of versions) article.hidden = !both && article.id !== mode;
+  for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+  showCalculation(!skim.checked && mode !== "before");
+  resetClock();
+}
+for (const button of buttons) button.onclick = () => selectMode(button.dataset.mode);
+skim.onchange = showLength;
+limit.oninput = showLength;
+showLength();
+selectMode(matchMedia("(max-width:835px)").matches ? "before" : "both");
+document.querySelector(".tools").hidden = false;
+const editAt = byId("editAt");
+const presets = document.querySelectorAll("[data-at]");
+function changeTime() {
+  const edit = editAt.valueAsNumber;
+  const expiry = edit + 60;
+  const label = edit === 0 ? "수정 안 함" : edit + "초";
+  byId("stamp").textContent = label;
+  editAt.setAttribute("aria-valuetext", label);
+  for (const button of presets) button.setAttribute("aria-pressed", String(Number(button.dataset.at) === edit));
+  byId("cosmosCalc").textContent = edit + " + 60 = " + expiry + "초";
+  byId("cosmosBar").style.marginLeft = (edit / 120 * 100) + "%";
+  byId("result").textContent = expiry > 61
+    ? expiry + "초에 만료됩니다. 61초에는 아직 유효합니다."
+    : expiry + "초에 만료됐습니다. 이미 쿼리 결과에서 빠졌습니다.";
+}
+editAt.oninput = changeTime;
+for (const button of presets) button.onclick = () => {editAt.value = button.dataset.at; changeTime()};
+changeTime();
+byId("controls").hidden = false;
+function followSection() {
+  if (["#own", "#sources"].includes(location.hash)) byId(location.hash.slice(1)).open = true;
+}
+window.addEventListener("hashchange", followSection);
+followSection();
+byId("jump").onclick = () => {byId("own").open = true};
+const guide = byId("guide");
+const original = guide.value;
+function selectTTL(never) {
+  byId("default").setAttribute("aria-pressed", String(!never));
+  byId("never").setAttribute("aria-pressed", String(never));
+  guide.value = never ? original.slice(0, original.lastIndexOf("\n") + 1) + "- 이 알림의 ttl은 -1이다." : original;
+  byId("criterion").textContent = never
+    ? "이번에는 -1이 핵심 조건입니다. Cosmos DB의 알림은 만료되지 않습니다."
+    : "Cosmos DB의 알림은 110초에 만료됩니다. 이때는 -1을 설명하지 않아도 됩니다.";
+  byId("copied").textContent = "";
+}
+byId("default").onclick = () => selectTTL(false);
+byId("never").onclick = () => selectTTL(true);
+byId("override").hidden = false;
+selectTTL(false);
+byId("copy").hidden = false;
+byId("copy").onclick = async () => {
+  const text = guide.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (text === guide.value) byId("copied").textContent = "복사했습니다.";
+  } catch {
+    if (text !== guide.value) return;
+    guide.select();
+    byId("copied").textContent = "선택한 요청문을 직접 복사하세요.";
+  }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>K-STE | 조건을 바꾸며 읽는 한국어 기술 설명</title>
+<style>
+:root{--text:#162d43;--sea:#006652;--mint:#d2f2e7;--sub:#476176;--sky:#eff5fc;--blue:#1548ad;--line:#c6d5e2;--white:#fff}
+*{box-sizing:border-box}
+body{background:#fff;color:var(--text);font:17px/1.7 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;margin:0;letter-spacing:-.015em}
+header,main,footer{width:min(1160px,90%);margin:auto}
+header{display:flex;gap:22px;align-items:center;margin-top:25px}
+#brand{font:800 26px/1.2 Arial,sans-serif;color:var(--blue);letter-spacing:-.055em;display:flex;align-items:center;gap:10px}
+header>span{color:var(--sub);font-size:16px}
+header a{margin-left:auto;text-decoration:none;font-weight:700;color:var(--blue);border-bottom:1px solid}
+nav{display:flex;margin-top:38px;gap:34px;border-bottom:1px solid var(--line)}
+button,input,textarea,select{font:inherit;letter-spacing:inherit}
+button{background:var(--blue);color:white;padding:9px 17px;border:1px solid transparent;border-radius:6px;cursor:pointer;font-weight:bold}
+nav button{background:transparent;border:0;border-radius:0;border-bottom:4px solid transparent;color:var(--sub);padding:6px 1px 10px}
+nav button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+nav button:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b65418;outline-offset:4px}
+h1,h2,h3,p,figure,ul{margin:0}
+h1{font-size:clamp(28px,3.3vw,42px);line-height:1.32;letter-spacing:-.05em;margin:32px 0 24px}
+h2{font-size:22px;line-height:1.4;letter-spacing:-.04em}
+h3{font-size:16px;line-height:1.5;margin:0 0 7px;color:var(--sub)}
+article{display:grid;grid-template-columns:1fr 1.07fr;gap:5%;align-items:start}
+figure{background:var(--sky);padding:29px 32px 25px;border-radius:8px;font-variant-numeric:tabular-nums}
+figcaption{font-size:16px;color:var(--sub);margin-top:6px}
+#summary{font-size:19px;line-height:1.73;align-self:center}
+#summary div:first-child{font-size:17px;color:var(--sub)}
+#summary h2{margin:24px 0 10px;color:var(--sea);font-size:17px}
+#summary p+p{margin-top:12px}
+mark{background:linear-gradient(transparent 55%,var(--mint) 55%);color:var(--text)}
+#summary .answer{font-size:24px;line-height:1.48;font-weight:700;letter-spacing:-.035em}
+#summary details{font-size:16px;margin-top:24px}
+summary{cursor:pointer;font-weight:bold;color:var(--blue)}
+details[open] summary{margin-bottom:8px}
+.chart{margin:20px 0 28px}
+.split{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.split strong{font-size:22px}
+.bar{display:flex;color:white;margin:4px 0 7px;background:#d7e5f9;overflow:hidden;border-radius:4px}
+.bar span{flex-shrink:0;background:var(--blue);line-height:45px;text-align:center;font-size:16px;font-weight:700;width:90%}
+.bar span+span{background:var(--sea);flex:1}
+.small{font-size:15px;color:var(--sub)}
+.control{padding-top:16px;border-top:1px solid var(--line)}
+output,figure b{color:var(--blue)}
+output{font-weight:700;font-size:19px}
+input[type=range]{accent-color:var(--sea);width:100%;cursor:pointer;margin:8px 0;min-height:29px}
+.light{background:transparent;border:1px solid #96aec7;color:var(--blue);padding:7px 13px;font-size:16px}
+.light:hover{background:white}
+.compare-actions{display:flex;flex-wrap:wrap;gap:8px}
+.unresolved{background:repeating-linear-gradient(-45deg,#d9e4f0 0px 5px,#e4ecf6 5px 10px);height:45px}
+.unresolved span{display:none}
+#possibilities caption{font-size:15px;text-align:left;color:var(--sub)}
+#possibilities td:last-child,#possibilities th:last-child{text-align:right}
+.options{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.options button{min-height:44px}
+.options [aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.servers{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center;margin:30px 0 18px;font-size:16px}
+.server strong{display:block;padding:14px 0;background:white;border-radius:5px;color:var(--sub);margin-top:8px}
+.server b{display:block;margin-top:4px;font-size:14px}
+.server .new{background:var(--mint);color:var(--sea)}
+.server .read{outline:2px solid var(--blue);outline-offset:-2px}
+.server span{font-weight:bold}
+.rule{background:white;padding:18px 20px;margin:20px 0;font-size:19px;border-left:4px solid var(--blue)}
+.rank-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:12px 0 18px;text-align:center;font-variant-numeric:tabular-nums}
+.rank-grid span{background:white;padding:5px 0;color:var(--text);border-radius:4px}
+.rank-grid span.out{background:#dce6ef;color:var(--sub);text-decoration:line-through}
+.rank-grid span.target{background:var(--blue);color:white;font-weight:bold;outline:2px solid var(--blue);outline-offset:1px}
+#finalRanks{grid-template-columns:repeat(5,minmax(0,1fr))}
+#rankNote{color:var(--sub);font-size:16px;margin:9px 0 20px}
+table{width:100%;border-collapse:collapse;text-align:left;margin:20px 0 8px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);font-size:16px}
+[hidden]{display:none!important}
+#own,#lookup{border-top:1px solid var(--line);padding:24px 0 0;margin-top:32px}
+#lookup p{margin-top:8px;max-width:54em}
+#lookup td,#lookup th{padding:10px 12px}
+#lookup td:nth-child(3){background:#e6f6f0;color:#004636;font-weight:700}
+#lookup table{font-variant-numeric:tabular-nums;max-width:840px;margin:14px 0 8px}
+#own>summary{font-size:21px;letter-spacing:-.03em}
+#own p{color:var(--sub);max-width:760px;margin-bottom:18px}
+#own label{display:block;font-weight:bold;margin-top:13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+textarea{width:100%;border:1px solid #92a7bf;border-radius:4px;padding:10px;margin-top:4px;resize:vertical;color:var(--text);line-height:1.6}
+textarea[readonly]{font-size:15px;background:var(--sky);margin-bottom:10px}
+#copied{font-size:16px;color:var(--sea);margin-left:12px}
+footer{font-size:14px;color:var(--sub);margin:26px auto 40px}
+#bounds label{font-weight:bold}
+#bounds input{width:100%;border:1px solid #8a9fb6;background:white;border-radius:4px;padding:8px 10px;color:var(--text);margin:4px 0 14px}
+#bounds input[aria-invalid=true]{border-color:#a62f17;box-shadow:0 0 0 1px #a62f17}
+#bounds figcaption{margin-bottom:15px}
+#bounds .light{margin:0 5px 8px 0}
+#bounds+section .answer{font-variant-numeric:tabular-nums}
+#summary details[open]{margin-bottom:12px}
+@media(max-width:850px){
+header{gap:12px;margin-top:20px}header>span{display:none}header a{font-size:15px}
+nav{margin-top:24px;column-gap:20px;row-gap:3px;flex-wrap:wrap}nav button{font-size:16px}
+h1{margin:24px 0 18px}article,.fields{display:block}
+figure{padding:22px;margin:0 0 26px}#summary{font-size:18px}.chart{margin:15px 0 18px}
+#summary .answer{font-size:22px}#summary h2{margin-top:17px}
+#own{margin-top:24px}.small{font-size:14px}
+}
+@media(max-width:450px){
+body{font-size:16px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}nav button{font-size:14px}
+figure{padding:18px 16px}.bar span{font-size:13px;line-height:37px}.split strong{font-size:19px}
+.chart .small{font-size:13px}.servers{font-size:14px}.options button{font-size:15px}.server b{font-size:13px}
+#lookup td,#lookup th{padding:9px 4px;font-size:14px}
+#lookup th:first-child{width:20%}
+#lookup thead th:last-child{width:25%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div id="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 4H4v24h8m8-24h8v24h-8M9 16l5 5 9-10"/></svg>K-STE</div>
+  <span>한국어 기술 설명</span>
+  <a href="#own" id="jump">내 자료로 써 보기</a>
+</header>
+<main>
+<nav aria-label="비교할 사례">
+  <button aria-pressed="true">전체 불량률</button>
+  <button aria-pressed="false">복제본 읽기</button>
+  <button aria-pressed="false">결제와 좌석</button>
+  <button aria-pressed="false">수치 조건 비교</button>
+  <button aria-pressed="false">검색 순위</button>
+</nav>
+<noscript>예시의 조건을 바꾸려면 자바스크립트를 켜야 합니다.</noscript>
+<h1 id="heading">두 라인의 불량률이 모두 낮아졌는데, 전체는 어떨까요?</h1>
+<article>
+  <figure id="rate">
+    <h2>두 라인에서 매주 총 1,000개를 검사합니다.</h2>
+    <figcaption>막대는 라인별 검사 수를 나타냅니다.</figcaption>
+    <div class="chart">
+      <div class="split"><span>지난주</span><strong>불량률 2.6%</strong></div>
+      <div class="bar" aria-hidden="true"><span>900</span><span>100</span></div>
+      <div class="split small"><span>1라인 900개 중 18개 (2%)</span><span>2라인 100개 중 8개 (8%)</span></div>
+    </div>
+    <div class="chart">
+      <div class="split"><span>이번 주</span><strong id="percent"></strong></div>
+      <div id="bar" class="bar" aria-hidden="true"><span id="bar1"></span><span id="bar2"></span></div>
+      <div class="split small"><span id="line1"></span><span id="line2"></span></div>
+    </div>
+    <div class="control">
+      <div id="known">
+        <div class="split"><label for="quantity">이번 주 2라인 검사 수</label><output id="amount" for="quantity"></output></div>
+        <input type="range" id="quantity" min="100" step="100" max="900" value="900">
+      </div>
+      <table id="possibilities" hidden>
+        <caption>이번 주 검사 수를 다르게 가정한 두 경우입니다.</caption>
+        <thead><tr><th>1라인</th><th>2라인</th><th>전체 불량률</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="compare-actions">
+        <button id="reverse" class="light">지난주와 같은 수로 바꾸기</button>
+        <button id="mask" class="light">검사 수 가리기</button>
+      </div>
+    </div>
+  </figure>
+  <figure id="replicas" hidden>
+    <h2>세 대에 새 값을 저장했습니다.</h2>
+    <figcaption>새 값을 한 번만 썼습니다. 나머지 두 대에는 아직 이전 값이 남아 있습니다. 저장한 세 대와 가장 적게 겹치도록 읽어 봅니다.</figcaption>
+    <div id="nodes" class="servers"></div>
+    <p id="overlap"></p>
+    <div class="control" style="margin-top:25px">
+      <div>몇 대에서 읽을지 바꿔 보세요.</div>
+      <div class="options" role="group" aria-label="읽을 복제본 수">
+        <button class="light" aria-pressed="false">한 대</button>
+        <button class="light" aria-pressed="true">두 대</button>
+        <button class="light" aria-pressed="false">세 대</button>
+        <button class="light" aria-pressed="false">네 대</button>
+        <button class="light" aria-pressed="false">다섯 대</button>
+      </div>
+    </div>
+  </figure>
+  <figure id="logic" hidden>
+    <h2>예매 규정에서 조건을 바꿔 보세요.</h2>
+    <div class="options" role="group" aria-label="예매 규정">
+      <button class="light" aria-pressed="true">끝나면</button>
+      <button class="light" aria-pressed="false">끝난 경우에만</button>
+    </div>
+    <p class="rule">결제가 <b id="term"></b> 좌석 번호가 뜹니다.</p>
+    <table><thead><tr><th>결제</th><th>좌석 번호</th><th>규정상 가능한가?</th></tr></thead>
+    <tbody><tr><td>완료</td><td>표시</td><td>가능</td></tr>
+    <tr><td>미완료</td><td>표시</td><td id="other"></td></tr></tbody></table>
+    <p class="small">실제로 좌석 번호가 뜬 경우만 표시합니다.</p>
+  </figure>
+  <figure id="bounds" hidden>
+    <h2>두 조건을 직접 입력해 보세요.</h2>
+    <figcaption id="syntax">0 이상의 정수에 단위와 범위 표현을 붙입니다. 시간은 1초 단위, 수량은 1단위로 셉니다.</figcaption>
+    <label for="original">원래 조건</label>
+    <input type="text" id="original" value="24시간 미만" aria-describedby="syntax limits" maxlength="32" autocomplete="off">
+    <label for="revision">바꾼 조건</label>
+    <input type="text" id="revision" value="24시간 이내" aria-describedby="syntax limits" maxlength="32" autocomplete="off">
+    <div>
+      <button class="light" data-bounds="24시간 미만|24시간 이내">마감 시각</button>
+      <button class="light" data-bounds="5개 이하|6개 미만">같은 수량</button>
+      <button class="light" data-bounds="1시간 이상|60분 초과">다른 단위</button>
+    </div>
+    <p id="limits" class="small">단위는 초, 분, 시간, 개, 건, 회, 명, 대를 씁니다. 표현은 미만, 이하, 이내, 이상, 초과 중 하나를 씁니다.</p>
+  </figure>
+  <figure id="ranking" hidden>
+    <h2>관련도 점수가 가장 높은 문서 한 개를 따라가 봅니다.</h2>
+    <figcaption>숫자는 검색어가 많이 나온 순위입니다. 24개 중 처음 20개만 후보로 뽑습니다. 줄을 그은 문서는 빠집니다.</figcaption>
+    <div class="rank-grid" id="candidates" aria-hidden="true"></div>
+    <div id="rankPrompt">이 문서가 첫 단계에서 받은 순위</div>
+    <div class="options" role="group" aria-labelledby="rankPrompt">
+      <button class="light" aria-pressed="true">6위</button>
+      <button class="light" aria-pressed="false">20위</button>
+      <button class="light" aria-pressed="false">21위</button>
+    </div>
+    <p id="rankNote">후보를 관련도 점수순으로 다시 정렬합니다. 이 예시에서는 나머지 문서의 순서가 바뀌지 않고 최종 5개를 보여 줍니다.</p>
+    <div class="control">화면에 나오는 다섯 문서의 첫 단계 순위</div>
+    <div class="rank-grid" id="finalRanks"></div>
+  </figure>
+  <section id="summary" aria-label="설명 비교">
+    <div><h3 id="firstLabel">한 문장으로 쓴 설명</h3><p id="dense"></p></div>
+    <h2 id="secondLabel">K-STE로 풀어 쓴 설명</h2>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="answer" id="answer"></p><p id="why"></p><p><mark id="key"></mark></p>
+    </div>
+    <details><summary id="editLabel">자료에서 무엇을 골랐나요?</summary><p id="edit"></p></details>
+  </section>
+</article>
+<section id="lookup" aria-labelledby="lookupTitle">
+  <h2 id="lookupTitle">두 글에서 모두 답을 찾을 수 있습니다. 차이는 어디에 있을까요?</h2>
+  <p>회의에서 2라인의 불량품이 지난주와 이번 주에 각각 몇 개였는지 묻습니다. 위의 도표 없이 글만 받았을 때, 두 수를 어떻게 찾는지 비교해 보세요.</p>
+  <table>
+    <thead><tr><th>기간</th><th>한 문장으로 쓴 설명</th><th>풀어 쓴 설명</th></tr></thead>
+    <tbody>
+      <tr><th>지난주</th><td>1,000개 × 10% × 8% = 8개</td><td>8개</td></tr>
+      <tr><th>이번 주</th><td id="derive"></td><td id="direct"></td></tr>
+    </tbody>
+  </table>
+  <p class="small">첫 글에서는 검사 수와 두 비율로 불량품 수를 계산할 수 있습니다. 둘째 글에는 계산한 값이 있습니다. 독자가 실제로 시간을 얼마나 아꼈는지는 이 비교로 알 수 없습니다.</p>
+</section>
+<details id="own">
+  <summary>내 자료로 설명을 요청하는 글 만들기</summary>
+  <p>두 칸을 바꾸면 지침에 입력한 내용이 들어갑니다. 지침을 복사해 사용하는 AI에 붙여 넣으세요. 이 페이지에서는 입력한 내용을 저장하거나 보내지 않습니다.</p>
+  <div class="fields">
+    <div>
+      <label for="audience">독자와 질문</label>
+      <textarea id="audience" rows="3">고객 상담팀. 저장 성공 알림이 떴는데 글이 검색되지 않는다. 저장에 실패한 걸까?</textarea>
+      <label for="source">근거로 쓸 자료</label>
+      <textarea id="source" rows="6">서비스는 원본에 글을 기록한 뒤에만 저장 성공을 알린다. 검색기는 별도의 색인에서 글을 찾는다. 저장한 글이 색인에 들어가기까지 시간이 걸릴 수 있다. 색인 파일의 보관 위치는 매달 바뀐다.</textarea>
+    </div>
+    <div>
+      <label for="instruction">복사할 지침과 자료</label>
+      <textarea id="instruction" readonly rows="13"></textarea>
+      <button id="copy">전체 복사</button><span id="copied" role="status"></span>
+    </div>
+  </div>
+</details>
+</main>
+<footer>가상 사례입니다. 검색 순위에서 인용한 모델의 문장 외에는 직접 썼습니다. 이 페이지에서는 독자의 점수나 읽는 시간을 측정하지 않습니다.</footer>
+<script type="text/plain" id="guide">
+자료를 근거로 독자의 질문에 바로 답한다. 질문에 대한 답과 그 이유만 쓴다.
+먼저 자료에서 결론을 가르는 사실을 골라 서로 연결한다. 조건이 결과를 어떻게 바꾸는지 독자가 따라갈 수 있게 쓴다. 이때 필요한 용어와 수치, 예외는 남긴다.
+자료로 결론을 낼 수 없으면 그 결론을 가르는 빠진 조건만 밝힌다. 가정은 사실과 구분한다.
+문장을 하나씩 가려 본다. 그 문장이 없어도 답과 이유, 적용 범위가 같고 요청한 정보가 모두 남으면 뺀다. 뺀 내용과 점검 과정은 쓰지 않는다.
+답이 끝나면 멈춘다. 자료에 없는 절차나 별도의 조언, 확인 목록을 덧붙이지 않는다.
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+function show(id, text) { $(id).textContent = text; }
+const panels = ["rate","replicas","logic","bounds","ranking"];
+const titles = [$("heading").textContent,"저장에 성공하면 언제나 새 값을 읽을까요?","좌석 번호가 떴습니다. 결제가 끝났을까요?","표현을 바꿔도 같은 범위일까요?","네 문제를 다 맞혔습니다. 읽은 글도 정확했을까요?"];
+const edits = [
+  "전체 불량률을 구하려면 라인별 비율과 검사 수가 모두 필요합니다. 검사 수가 결과를 바꾸는 이유를 밝혔습니다. 보고서 보관 요일과 포장 색상은 이 판단에 쓰이지 않아 뺐습니다.",
+  "어느 복제본을 읽는지와 여러 값 중 무엇을 고르는지가 모두 필요합니다. 다섯 대가 처음에는 같은 값을 갖고 한 번만 새 값을 씁니다. 저장한 값은 사라지지 않습니다. 장비 관리 번호와 로그 압축 주기는 뺐습니다.",
+  "번호가 보인다는 사실에서 출발해 결제하지 않고도 번호가 보일 수 있는지 따졌습니다. 예매할 수 있는 좌석 수와 약도 발송일은 뺐습니다.",
+  "두 조건을 각각 가능한 정수의 범위로 바꿔 비교합니다. 시간은 초로 환산합니다. 같은 시작 시점과 같은 대상에 적용할 때만 유효합니다. 소수, 날짜, 반올림을 포함한 규정은 여기서 비교할 수 없습니다. 규칙 밖에서 실제로 어떤 일이 일어날지는 별도 근거가 필요합니다.",
+  "58차 실험의 T05에서 Haiku가 한 줄 지시로 쓴 글을 다른 세션의 Haiku가 읽었습니다. 후보 21위의 탈락과 동점 처리 등을 묻는 네 문제를 모두 맞혔습니다. 그런데 글에는 틀린 문장이 있었습니다. 원래 규칙은 후보 중 최대 5개를 보여 줍니다. 위 반례는 5개를 보여 주고 동점이 없는 경우입니다. 실제 검색 서비스 전체에 적용되는 규칙은 아닙니다."
+];
+let page = 0, count = 2, only = false, masked = false, rank = 6;
+function explain(dense, answer, why, key) {
+  for (const [id,text] of Object.entries({dense,answer,why,key})) show(id,text);
+}
+function totals(b) {
+  const a = 1000-b, n = a/100 + b/100*7;
+  return {a,b,n,pct:(n/10).toFixed(1) + "%"};
+}
+function rate() {
+  $("lookup").hidden=masked;
+  $("known").hidden=$("reverse").hidden=masked;
+  $("possibilities").hidden=!masked;
+  $("bar").classList.toggle("unresolved",masked);
+  show("mask",masked?"검사 수 다시 보기":"검사 수 가리기");
+  if(masked) {
+    const body=$("possibilities").tBodies[0];
+    body.replaceChildren();
+    for(const b of [100,900]){
+      const row=body.insertRow(), t=totals(b);
+      for(const text of [t.a+"개",t.b+"개",t.pct]) row.insertCell().textContent=text;
+    }
+    show("percent","전체 불량률 미상");
+    show("line1","1라인 불량률 1%");show("line2","2라인 불량률 7%");
+    show("firstLabel","라인별 검사 수를 뺀 설명");
+    show("secondLabel","남은 근거로 알 수 있는 것");
+    show("editLabel","왜 검사 수를 남기나요?");
+    show("edit","두 경우 모두 매주 1,000개를 검사하고 라인별 불량률도 같습니다. 전체 불량률이 어느 쪽으로 움직였는지는 라인마다 검사한 수나 그 비중을 알아야 판단할 수 있습니다.");
+    explain("1라인의 불량률은 2%에서 1%로, 2라인은 8%에서 7%로 낮아졌습니다. 이번 주에도 두 라인을 합쳐 1,000개를 검사했습니다.",
+      "전체 불량률이 낮아졌는지는 알 수 없습니다.",
+      "2라인에서 100개를 검사했다면 전체 불량률은 "+totals(100).pct+"로 낮아집니다. 900개를 검사했다면 "+totals(900).pct+"로 높아집니다.",
+      "두 경우 모두 위 설명과 맞습니다. 빠진 정보는 이번 주에 각 라인에서 몇 개를 검사했는지입니다.");
+    return;
+  }
+  const {a,b,n,pct}=totals(Number($("quantity").value));
+  show("derive","1,000개 × "+b/10+"% × 7% = "+b/100*7+"개");
+  show("direct",b/100*7+"개");
+  const change = n > 26 ? "높아졌습니다." : "낮아졌습니다.";
+  show("percent","불량률 " + pct);
+  show("bar1",a); show("bar2",b);
+  $("bar1").style.width = (a/10) + "%";
+  show("amount",b+"개");
+  show("line1","1라인 "+a+"개 중 "+a/100+"개 (1%)");
+  show("line2","2라인 "+b+"개 중 "+b/100*7+"개 (7%)");
+  show("reverse",b===100 ? "2라인 검사 수를 900개로 바꾸기" : "지난주와 같은 수로 바꾸기");
+  explain("매주 두 라인을 합쳐 1,000개를 검사했고 두 라인의 불량률이 각각 2%에서 1%로, 8%에서 7%로 하락했으며, 2라인의 검사 비중이 지난주 10%에서 이번 주 "+b/10+"%"+(b===100?"로 유지된":"로 바뀐")+" 상태에서 검사 수로 가중 평균한 전체 불량률은 2.6%에서 "+pct+"로 "+change,
+    "공장 전체 불량률은 2.6%에서 "+pct+"로 "+change,
+    b===100 ? "두 라인 모두 지난주와 같은 수를 검사했습니다. 1라인의 불량품은 18개에서 9개로, 2라인은 8개에서 7개로 줄었습니다." :
+    "불량률이 더 높은 2라인에서 검사한 제품이 100개에서 "+b+"개로 늘었습니다. 2라인의 불량률은 8%에서 7%로 낮아졌지만, 검사 수가 늘어 불량품은 8개에서 "+b/100*7+"개로 늘었습니다."+(n>26?"":" 하지만 1라인의 불량품이 18개에서 "+a/100+"개로 더 많이 줄었습니다."),
+    "매주 1,000개를 검사했습니다. 불량품은 1라인과 2라인을 합쳐 지난주 26개, 이번 주 "+n+"개입니다.");
+}
+function replicas() {
+  const overlap = Math.max(0,count-2), nodes = $("nodes");
+  const nums = ["한","두","세","네","다섯"], n=nums[count-1]+" 대";
+  nodes.replaceChildren();
+  for (let i=1;i<=5;i++) {
+    const cell = document.createElement("div"), label = document.createElement("span"), value = document.createElement("strong"), read = document.createElement("b");
+    cell.className="server"; label.textContent=i+"번"; value.textContent=i<=3?"새 값":"이전 값";
+    if (i<=3) value.className="new";
+    if (i>5-count) { value.classList.add("read"); read.textContent="읽기"; }
+    cell.append(label,value,read); nodes.append(cell);
+  }
+  const result=overlap?"최소 "+nums[overlap-1]+" 대가 겹칩니다.":"한 대도 겹치지 않을 수 있습니다.";
+  show("overlap",result);
+  explain("복제본 다섯 대 중 적어도 세 대가 저장한 뒤에만 성공을 알리고 임의의 "+n+"에서 읽은 값 중 최신 값을 반환하는 이 방식에서는 읽기 집합과 쓰기 집합이 "+(overlap?"항상 겹치므로":"겹치지 않을 수도 있으므로")+" 최신 값의 반환을 "+(overlap?"보장합니다.":"보장하지 않습니다."),
+    n+"에서 읽으면 "+(overlap?"언제나 새 값이 나옵니다.":"이전 값이 나올 수 있습니다."),
+    "저장 성공을 알릴 때는 다섯 대 중 적어도 세 대에 새 값이 있습니다. "+(overlap ? "이전 값만 가진 복제본은 많아야 두 대입니다. "+n+"를 고르면 새 값을 저장한 복제본이 적어도 "+nums[overlap-1]+" 대 들어갑니다." : "나머지 두 대에는 이전 값이 남아 있을 수 있습니다. 그중 "+n+"에서만 읽으면 새 값을 찾을 수 없습니다."),
+    "읽은 값 중 가장 최신 값을 돌려줍니다. 그래서 새 값을 가진 복제본을 한 대라도 읽으면 새 값이 나옵니다.");
+}
+function logic() {
+  const term = only?"끝난 경우에만":"끝나면";
+  show("term",term); show("other",only?"불가능":"가능");
+  explain("결제가 "+term+" 예매 내역에 좌석 번호가 표시된다는 규정에 따르면 좌석 번호가 표시된 사실만으로 결제 완료 여부를 "+(only?"판단할 수 있습니다.":"판단할 수 없습니다."),
+    only?"결제가 끝났습니다.":"결제가 끝났는지 알 수 없습니다.",
+    only?"결제가 끝나야 좌석 번호가 뜹니다. 지금 좌석 번호가 보이므로 결제는 끝났습니다.":"이 규정은 결제가 끝나면 번호가 뜬다고 설명합니다. 결제 전에도 번호가 뜨는지는 밝히지 않았습니다.",
+    only?"다만 결제한 사람 모두에게 번호가 뜨는지는 이 규정만으로 알 수 없습니다.":"번호만으로 결제를 확인하려면 결제 전에는 번호가 뜨지 않는다는 근거가 필요합니다.");
+}
+function ranking() {
+  const order=Array.from({length:24},(_,i)=>i+1);
+  const visible=order.slice(0,20).sort((a,b)=>Number(b===rank)-Number(a===rank)).slice(0,5);
+  function draw(id,list) {
+    $(id).replaceChildren(...list.map(n=>{
+      const el=document.createElement("span");
+      el.textContent=id==="finalRanks"?n+"위":n;
+      el.classList.toggle("target",n===rank);
+      el.classList.toggle("out",n>20);
+      return el;
+    }));
+  }
+  draw("candidates",order);
+  draw("finalRanks",visible);
+  show("firstLabel","모델 독자가 읽은 글에서 틀린 문장");
+  show("secondLabel","두 단계의 기준을 구분하면");
+  show("editLabel","네 문제를 맞혔다는 근거는 무엇인가요?");
+  explain("“후보 6~20위에 있는 문서는 점수가 높아도 최종 결과에 나타나지 않습니다.”",
+    visible.includes(rank)?"처음에 "+rank+"위였던 문서가 최종 1위로 나옵니다.":"처음에 21위였던 문서는 나오지 않습니다.",
+    "검색어가 나온 횟수로 후보 20개를 먼저 뽑습니다. 그다음에는 후보 안에서 관련도 점수가 높은 순서로 최대 5개를 보여 줍니다.",
+    visible.includes(rank)?"이 문서는 후보에 들었고 관련도 점수가 가장 높습니다. 첫 단계에서 5위 안에 들 필요는 없습니다.":"첫 단계에서 후보에 들지 못했습니다. 관련도 점수가 가장 높아도 순서를 다시 정할 때 이 문서는 이미 빠져 있습니다.");
+}
+// 각 조건을 0 이상의 정수 구간 [lo, hi]로 정규화한다. 빈 구간은 hi < lo다.
+const scale={시간:3600,분:60,초:1};
+function interval(text) {
+  const group=text.trim().match(/^([0-9]{1,9})\s*(시간|분|초|개|건|회|명|대)\s*(미만|이하|이내|이상|초과)$/u);
+  if (!group) return null;
+  const [,value,name,op]=group;
+  const bound=Number(value)*(scale[name] || 1);
+  const unit=scale[name]?"초":name;
+  if(op==="이상"||op==="초과")return {lo:bound+Number(op==="초과"),hi:Infinity,unit};
+  return {lo:0,hi:bound-Number(op==="미만"),unit};
+}
+function displayValue(value,unit) {
+  if(unit==="초" && value>0) {
+    const h=Math.floor(value/3600), m=Math.floor(value/60)%60, s=value%60;
+    return [h&&h.toLocaleString("ko-KR")+"시간",m&&m+"분",s&&s+"초"].filter(Boolean).join(" ");
+  }
+  return value.toLocaleString("ko-KR")+unit;
+}
+function difference(a,b) {
+  if(!a||!b||a.unit!==b.unit)return null;
+  const contains=(range,x)=>range.lo<=x && x<=range.hi;
+  // 두 구간의 시작과 끝 바로 다음 값에서만 참과 거짓이 바뀐다.
+  const boundaries=[a.lo,b.lo,a.hi+1,b.hi+1].filter(Number.isFinite).sort((x,y)=>x-y);
+  const x=boundaries.find(x=>contains(a,x)!==contains(b,x));
+  return x===undefined?{same:true}:{same:false,x,before:contains(a,x),after:contains(b,x)};
+}
+function bounds() {
+  const inputs=[$("original"),$("revision")], values=inputs.map(el=>el.value.trim());
+  const [a,b]=values.map(interval);
+  for(const [i,range] of [a,b].entries())inputs[i].setAttribute("aria-invalid",String(!range));
+  const result=difference(a,b);
+  if(result===null) {
+    explain("두 조건의 범위를 비교하려면 같은 종류의 수치가 필요합니다.",
+      a&&b?"서로 다른 단위입니다.":"조건을 확인해 주세요.",
+      a&&b?"초, 분, 시간은 서로 비교할 수 있습니다. 수량은 두 단위가 같아야 합니다.":"예시처럼 숫자, 단위, 범위 표현만 입력하세요. 숫자는 아홉 자리까지 쓸 수 있습니다.","");
+    return;
+  }
+  const fmt=x=>displayValue(x,a.unit);
+  function describe(range){
+    if(range.hi<range.lo)return "충족하는 값이 없습니다.";
+    if(range.hi===Infinity)return fmt(range.lo)+"부터입니다.";
+    if(range.hi===0)return fmt(0)+"만 포함합니다.";
+    return fmt(0)+"부터 "+fmt(range.hi)+"까지입니다.";
+  }
+  const desc="원래 조건은 "+describe(a)+" 바꾼 조건은 "+describe(b);
+  if(result.same){
+    explain(desc,"두 조건의 범위가 같습니다.",
+      a.unit==="초"?"초 단위로 환산하면 조건을 충족하는 시간이 하나도 달라지지 않습니다.":"정수로 셀 때 두 조건에 모두 같은 값이 들어갑니다.",
+      "대상과 기준 시점, 조건이 걸리는 동작도 같은지 확인하세요.");
+  } else {
+    const test=fmt(result.x);
+    explain(desc,"두 조건은 "+test+"에서 처음 달라집니다.",
+      test+"일 때 원래 조건은 "+(result.before?"성립합니다.":"성립하지 않습니다.")+" 바꾼 조건은 "+(result.after?"성립합니다.":"성립하지 않습니다."),
+      "원래 뜻을 유지하려면 범위를 나타내는 표현을 다시 확인하세요.");
+  }
+}
+for(const id of ["original","revision"])$(id).oninput=bounds;
+for(const button of document.querySelectorAll("[data-bounds]"))button.onclick=()=>{
+  [$("original").value,$("revision").value]=button.dataset.bounds.split("|");bounds();
+};
+function choose(buttons,n) {buttons.forEach((el,i)=>el.setAttribute("aria-pressed",String(n===i)));}
+function render() {
+  panels.forEach((id,i)=>$(id).hidden = page!==i);
+  $("lookup").hidden=page!==0 || masked;
+  show("heading", titles[page]); show("edit",edits[page]);
+  show("firstLabel",page===3?"범위":"한 문장으로 쓴 설명");
+  show("secondLabel",page===3?"비교 결과":"K-STE로 풀어 쓴 설명");
+  show("editLabel",page===3?"어떻게 비교하나요?":"자료에서 무엇을 골랐나요?");
+  [rate,replicas,logic,bounds,ranking][page]();
+}
+function bind(selector,fn) {
+  const buttons = document.querySelectorAll(selector);
+  buttons.forEach((button,i)=>button.onclick=()=>{choose(buttons,i);fn(i);render()});
+}
+bind("nav button",i=>{page=i});
+bind("#replicas button",i=>{count=i+1});
+bind("#logic button",i=>{only=Boolean(i)});
+bind("#ranking button",i=>{rank=[6,20,21][i]});
+$("quantity").oninput=rate;
+$("reverse").onclick=()=>{$("quantity").value=$("quantity").value==="100"?900:100;rate()};
+$("mask").onclick=()=>{masked=!masked;render()};
+$("jump").onclick=()=>{$("own").open=true;$("audience").focus({preventScroll:true})};
+function followLink() {
+  const selected=panels.indexOf(location.hash.slice(1));
+  if(selected>=0)document.querySelectorAll("nav button")[selected].click();
+  if(location.hash==="#own") $("own").open=true;
+}
+window.addEventListener("hashchange",followLink);
+followLink();
+function prepare() {
+  const ok=$("audience").value.trim()&&$("source").value.trim();
+  $("instruction").value=ok?$("guide").textContent.trim()+"\n\n독자와 질문 = "+$("audience").value+"\n자료 = "+$("source").value:"";
+  $("copy").disabled=!ok;show("copied",ok?"":"독자와 질문, 자료를 모두 입력해 주세요.");
+}
+$("source").oninput=$("audience").oninput=prepare;
+$("copy").onclick=async()=>{
+  const area=$("instruction"); area.focus();area.select();
+  try {await navigator.clipboard.writeText(area.value);show("copied","복사했습니다.")}
+  catch {show("copied","선택한 내용을 복사해 주세요.");}
+};
+render();prepare();
+</script>
+</body>
+</html>

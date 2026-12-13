@@ -1,0 +1,5 @@
+{"server":"8.0.34","index":{"v":2,"key":{"createdAt":1},"name":"createdAt_1","expireAfterSeconds":60}}
+{"elapsedMs":2,"rows":[{"_id":"edited","createdAt":"2026-12-13T14:17:08.150Z"},{"_id":"untouched","createdAt":"2026-12-13T14:17:08.150Z"}]}
+{"elapsedMs":50005,"rows":[{"_id":"edited","createdAt":"2026-12-13T14:17:08.150Z","updated":true},{"_id":"untouched","createdAt":"2026-12-13T14:17:08.150Z"}]}
+{"elapsedMs":61003,"rows":[{"_id":"edited","createdAt":"2026-12-13T14:17:08.150Z","updated":true},{"_id":"untouched","createdAt":"2026-12-13T14:17:08.150Z"}]}
+{"elapsedMs":119062,"rows":[]}
