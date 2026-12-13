@@ -134,6 +134,12 @@ MongoDB에서 TTL(유효 기간)을 60초로 설정했다. [61초 뒤에 조회�
 npx skills add HC-kang/K-STE
 ```
 
+설치하거나 갱신한 뒤에는 새 대화에서 다음과 같이 요청한다.
+
+> 설치된 `k-ste` 스킬에서 `SKILL.md`와 `references/` 아래의 파일을 각각 열어 줘. 읽은 파일 이름과 각 파일의 첫 제목을 보여 줘. 열지 못한 파일은 따로 알려 줘.
+
+[스킬 본문](skills/k-ste/SKILL.md)과 [참고 자료](skills/k-ste/references/)가 모두 목록에 있는지 확인한다. Hermes가 갱신에 성공했다고 표시했지만 재작성에 쓰는 `rewrite.md`와 `word-swaps.md`가 빠진 사례가 있었다.
+
 [기본 짧은판과 전체판](prompts/system-prompt.md)에서 원하는 판의 표지 주석 사이를 복사한다. 에이전트가 모든 요청에서 스킬을 읽는다고 가정하면 안 된다. 매번 적용할 지침은 따로 넣는다.
 
 | 환경 | 상시 지침 | 재작성과 검수 |
