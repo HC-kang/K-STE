@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
-<title>TTL은 60초, 조회는 61초 | K-STE 30초 읽기</title>
+<title>MongoDB 문서의 만료와 삭제 | K-STE</title>
 <style>
 :root { --ink:#182a3a; --soft:#4d6274; --paper:#fafbf9; --line:#ccd6d8; --blue:#174ba6; --green:#006350; --mint:#d3f5df; }
 * { box-sizing:border-box }
@@ -137,8 +137,8 @@ footer { flex-wrap:wrap; color:var(--soft); font-size:14px; padding:18px 0 36px 
   <a href="#own" id="jump">내 글에 써 보기</a>
 </header>
 <main>
-  <h1>61초에 보인 두 알림, 어느 쪽이 이미 만료됐을까?</h1>
-  <p class="lead">MongoDB와 Azure Cosmos DB의 TTL(유효 기간)은 모두 60초입니다. 두 글을 한 편에 30초씩 읽어 보세요.</p>
+  <h1>MongoDB 문서의 만료와 삭제</h1>
+  <p class="lead">MongoDB 8.0.34에서 유효 기간이 60초인 문서 두 건을 조회했습니다. 61.003초에는 두 건이 모두 보였고, 119.062초에는 한 건도 보이지 않았습니다.</p>
   <div class="tools" hidden>
     <div class="group" id="modes" role="group" aria-label="읽을 글">
       <button data-mode="before" aria-pressed="false">AS-IS</button>
@@ -152,31 +152,30 @@ footer { flex-wrap:wrap; color:var(--soft); font-size:14px; padding:18px 0 36px 
   </div>
   <div id="limitBox" hidden>
     <label for="limit">앞에서 <output for="limit" id="limitCount">80자</output></label>
-    <input id="limit" type="range" min="1" max="334" value="80">
+    <input id="limit" type="range" min="1" max="100" value="80">
   </div>
   <noscript>두 글은 그대로 읽을 수 있습니다. 시간을 재거나 조건을 바꾸려면 자바스크립트를 켜세요.</noscript>
-  <section id="papers" aria-label="같은 알림에 관한 두 설명">
+  <section id="papers" aria-label="MongoDB 매뉴얼의 문단과 K-STE 개선문">
     <article id="before">
-      <h2><span class="tag">AS-IS</span> 개발팀 위키 예시 <span class="count"></span></h2>
+      <h2><span class="tag">AS-IS</span> <a href="https://www.mongodb.com/ko-kr/docs/manual/core/index-ttl/#timing-of-the-delete-operation">MongoDB 한국어 매뉴얼</a> <span class="count"></span></h2>
       <div class="text">
-        <p>두 저장소에 같은 알림을 0초에 저장하고 50초에 <code>updated</code> 값만 바꿨다. 두 곳 모두 TTL은 60초다. MongoDB는 TTL 인덱스를 설정한 <code>createdAt</code>에 기록된 시각을 기준으로 만료 시각을 정한다. 이 값은 처음 저장한 0초 그대로다. Azure Cosmos DB for NoSQL 문서는 TTL을 이렇게 설명한다. “이 값을 항목이 마지막으로 수정된 시간의 델타로 해석합니다.” 두 저장소 모두 만료된 데이터를 백그라운드에서 삭제한다. MongoDB에서는 삭제 전까지 만료된 문서도 조회될 수 있다. Cosmos DB에서는 삭제가 늦어져도 만료 즉시 항목이 쿼리 결과에서 빠진다.</p>
+        <p>제거 작업 기간은 <code>mongod</code> 인스턴스의 워크로드에 따라 달라지므로 만료된 데이터가 백그라운드 작업의 실행 간격인 60초를 초과하는 기간 동안 존재할 수 있습니다.</p>
       </div>
     </article>
     <article id="after">
       <h2><span class="tag">TO-BE</span> K-STE로 쓴 설명 <span class="count"></span></h2>
       <div class="text">
-        <p>61초에 MongoDB의 알림은 이미 만료됐다. Cosmos DB의 알림은 아직 유효하다.</p>
-        <p>MongoDB는 TTL 인덱스를 설정한 <code>createdAt</code>의 값에 60초를 더한다. 50초에 바꾼 값은 <code>updated</code>뿐이다. <code>createdAt</code>은 처음 저장한 0초 그대로여서 알림은 60초에 만료됐다. 만료된 알림도 MongoDB가 백그라운드에서 삭제하기 전까지는 조회될 수 있다.</p>
-        <p>Azure Cosmos DB for NoSQL은 알림을 마지막으로 수정한 50초부터 60초를 다시 센다. 그래서 알림은 110초에 만료된다. 그 순간 알림은 쿼리 결과에서 빠진다. 백그라운드에서 삭제를 마치기 전에도 마찬가지다.</p>
+        <p>문서가 만료된 뒤에도 60초 넘게 남아 있을 수 있습니다.</p>
+        <p>백그라운드에서 만료된 문서를 삭제하는 작업은 60초마다 실행됩니다. 삭제에 걸리는 시간은 <code>mongod</code>의 작업량에 따라 달라집니다.</p>
       </div>
     </article>
   </section>
-  <p id="tip" class="note" role="status">두 글은 공백을 포함해 각각 334자입니다. 문단 사이는 한 칸으로 셉니다. 따옴표 안은 Microsoft Learn 한국어판에서 가져왔습니다.</p>
-  <button id="reveal" class="primary" aria-controls="lab" hidden>계산을 보고 수정 시각 바꾸기</button>
+  <p id="tip" class="note" role="status">원문은 MongoDB 한국어 매뉴얼의 한 문단입니다. 글자 수에는 공백을 포함합니다.</p>
+  <button id="reveal" class="primary" aria-controls="lab" hidden>두 데이터베이스의 만료 시각 비교</button>
   <section id="lab" aria-labelledby="change">
     <div>
-      <h2 id="change" tabindex="-1">수정 시각만 바꿔 보면?</h2>
-      <p>0초에 저장한 알림의 <code>updated</code>만 바꿉니다. <code>createdAt</code>은 0초로 둡니다. 61초가 막 지났을 때 조회한다고 가정합니다.</p>
+      <h2 id="change" tabindex="-1">유효 기간이 60초일 때의 만료 시각</h2>
+      <p>아래는 공식 문서에 따라 계산한 값입니다. MongoDB는 <code>createdAt</code>이 가리키는 0초부터, Azure Cosmos DB for NoSQL은 마지막 수정 시각부터 60초를 셉니다. <code>updated</code>만 바꾸고 61초가 막 지난 시점에 조회한다고 가정합니다.</p>
       <div id="controls" hidden>
         <label for="editAt">마지막 수정 <output id="stamp" for="editAt">50초</output></label>
         <input id="editAt" type="range" min="0" max="59" value="50" step="1">
@@ -263,7 +262,7 @@ function resetClock() {
   seconds.textContent = "30초 재기";
   clock.className = "";
   tip.textContent = skim.checked
-    ? "띄어쓰기를 포함해 같은 글자 수를 남겼습니다. 수정 시각과 만료 여부가 각각 언제 보이는지 비교해 보세요."
+    ? "띄어쓰기를 포함해 같은 글자 수를 남겼습니다. 만료된 데이터가 얼마나 오래 남을 수 있는지 비교해 보세요."
     : defaultTip;
 }
 clock.onclick = () => {
@@ -281,7 +280,7 @@ clock.onclick = () => {
       ticker = undefined;
       seconds.textContent = "다시 재기";
       clock.className = "done";
-      tip.textContent = "30초가 지났습니다. 다른 글로 바꾸거나 아래에서 수정 시각을 바꿔 보세요.";
+      tip.textContent = "30초가 지났습니다.";
     }
   };
   ticker = setInterval(tick, 200);
@@ -293,6 +292,7 @@ const previews = versions.map(article => {
   article.append(preview);
   return {article, preview, text};
 });
+limit.max = Math.max(...previews.map(entry => entry.text.length));
 function showLength() {
   const count = limit.valueAsNumber;
   byId("limitBox").hidden = !skim.checked;

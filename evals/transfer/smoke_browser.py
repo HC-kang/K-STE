@@ -25,14 +25,15 @@ def ttl(page):
     assert not page.is_visible("#after") and not page.is_visible("#lab")
     page.click('[data-mode="both"]')
     assert page.is_visible("#lab")
-    texts = [page.inner_text(f"#{name} .text") for name in ("before", "after")]
+    texts = [" ".join(page.inner_text(f"#{name} .text").split()) for name in ("before", "after")]
     page.check("#skim")
-    assert page.input_value("#limit") == "80"
-    for limit in (80, 1, 50, 250, 333, 334):
+    lengths = {len(text) for text in texts}
+    assert int(page.get_attribute("#limit", "max")) == max(lengths)
+    for limit in sorted({1, *lengths, *(size - 1 for size in lengths)}):
         page.fill("#limit", str(limit))
         for name, text in zip(("before", "after"), texts):
-            if limit < 334:
-                assert page.inner_text(f"#{name} > p") == " ".join(text.split())[:limit] + "…"
+            if limit < len(text):
+                assert page.inner_text(f"#{name} > p") == text[:limit] + "…"
             else:
                 assert page.is_visible(f"#{name} .text")
         fits(page)

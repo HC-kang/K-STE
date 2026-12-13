@@ -17,18 +17,27 @@ HTML = (REPO / "docs" / "try.html").read_text()
 
 
 class Examples(unittest.TestCase):
-    def test_ttl_reading_copy(self):
-        page = (REPO / "docs/ttl.html").read_text()
+    def test_readme_inline_examples(self):
         readme = (REPO / "README.md").read_text()
-        for name, label in (("before", "AS-IS"), ("after", "TO-BE")):
-            quote = readme.split("**" + label + " / ")[1].split("\n\n")[1]
-            prose = [line[2:].replace("`", "") for line in quote.splitlines() if line.startswith("> ")]
-            article = page.split(f'<article id="{name}">')[1].split("</article>")[0]
-            lines = re.findall(r"<p>(.*?)</p>", article)
-            self.assertEqual(len(" ".join(prose)), 334)
-            self.assertEqual([re.sub(r"</?code>", "", line) for line in lines], prose)
-        guide = readme.split("```text\n")[1].split("\n```")[0]
-        self.assertIn(guide, page)
+        self.assertNotRegex(readme, r"\]\((?!https?://)[^)]*\.html(?:#|\))")
+        pairs = re.findall(
+            r"\*\*AS-IS\*\* \[[^\n]+?\]\((https://[^)]+#[^)]+)\)\n\n> (.+?)\n\n"
+            r"\*\*TO-BE\*\* K-STE\n\n> (.+)",
+            readme,
+        )
+        self.assertEqual(len(pairs), readme.count("**AS-IS**"))
+        self.assertEqual(len(pairs), readme.count("**TO-BE**"))
+        sources = {url.split("#")[0].rstrip("/").split("/")[-1]: (a, b) for url, a, b in pairs}
+        for slug, terms in (
+            ("duplicate-detection", ("MessageId", "GUID")),
+            ("retryable-writes", ("MongoDB 6.1", "NoWritesPerformed")),
+            ("conceptual-resilient-sdk-applications", ("SDK", "알 수 없습니다")),
+        ):
+            original, revision = sources[slug]
+            self.assertNotEqual(original, revision)
+            for term in terms:
+                self.assertIn(term, original)
+                self.assertIn(term, revision)
 
     def test_mongo_example_evidence(self):
         folder = REPO / "examples/ttl"
@@ -45,6 +54,10 @@ class Examples(unittest.TestCase):
         explanation = (folder / "README.md").read_text()
         for r in records:
             self.assertIn(f"| {r['elapsedMs'] / 1000:.3f}초 |", explanation)
+        page = (REPO / "docs/ttl.html").read_text()
+        for r in records[-2:]:
+            self.assertIn(f"{r['elapsedMs'] / 1000:.3f}초", page)
+        self.assertIn((HERE.parent / "results/it57-focus/guide.txt").read_text(), page)
 
     def test_weighted_rates(self):
         def calculate(items):
