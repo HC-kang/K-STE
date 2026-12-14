@@ -1,0 +1,19 @@
+PostgreSQL|17.12
+before rollback|13
+after rollback|17
+saved|19
+changed|14
+empty|f|t
+one|t|t
+two|t|f
+MongoDB|8.0.34
+first|10|13
+second|16|16
+changed|16|19
+Python|3.12.13
+[1, 0, 1]|['A', 'C']
+[1, 0, 1, 0, 1]|['A', 'C', 'E']
+[1, 0, 1, 1, 0]|['A', 'C', 'D']
+BAABC|B|['B', 'A']
+ABCBA|A|['A', 'B']
+CBBAA|B|['B', 'A']
