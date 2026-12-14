@@ -24,7 +24,7 @@ AS-IS는 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 �
 >
 > `ordered: false`로 바꾸면 MongoDB는 중복 키 오류가 나도 나머지 문서의 저장을 계속 시도합니다. 이 설정으로 실행했을 때는 Inception과 Interstellar 두 편이 저장됐지만, 입력 순서를 보장하지 않으므로 13번으로 The Dark Knight가 저장될 수도 있습니다.
 
-[영화 예제](https://www.mongodb.com/ko-kr/docs/manual/reference/method/db.collection.insertmany/#insert-several-document-specifying-an-_id-field) / [`ordered` 옵션](https://www.mongodb.com/ko-kr/docs/manual/reference/command/insert/#command-fields) / [실행 결과와 재현 방법](examples/insert-many/README.md)
+[영화 예제](https://www.mongodb.com/ko-kr/docs/manual/reference/method/db.collection.insertmany/#insert-several-document-specifying-an-_id-field) / [`ordered` 옵션](https://www.mongodb.com/ko-kr/docs/manual/reference/command/insert/#command-fields) / [실행 결과](examples/insert-many/README.md)
 
 ### 2. Azure Service Bus에서 결제 메시지를 두 번 보냈을 때
 
@@ -60,7 +60,7 @@ Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`inc
 >
 > 가격을 `355.45`로 정하는 요청은 서버가 한 번 실행하든 두 번 실행하든 가격이 `355.45`로 같습니다. 같은 요청을 여러 번 실행해도 한 번 실행했을 때와 결과가 같은 성질을 멱등성이라고 합니다. 재고를 10대 늘리는 요청에는 멱등성이 없으므로, 응답 시간이 초과돼도 클라이언트 라이브러리(SDK)는 기본 설정에서 이 요청을 자동으로 다시 보내지 않습니다.
 
-[시간 초과](https://learn.microsoft.com/ko-kr/azure/cosmos-db/conceptual-resilient-sdk-applications#timeouts-and-connectivity-related-failures-http-408503) / [MDN의 멱등성 정의](https://developer.mozilla.org/ko/docs/Glossary/Idempotent) / [자전거 예제](https://learn.microsoft.com/ko-kr/azure/cosmos-db/partial-document-update) / [SDK 기본값](https://learn.microsoft.com/en-us/java/api/com.azure.cosmos.nonidempotentwriteretryoptions?view=azure-java-stable)
+[시간 초과](https://learn.microsoft.com/ko-kr/azure/cosmos-db/conceptual-resilient-sdk-applications#timeouts-and-connectivity-related-failures-http-408503) / [멱등성](https://developer.mozilla.org/ko/docs/Glossary/Idempotent) / [자전거 예제](https://learn.microsoft.com/ko-kr/azure/cosmos-db/partial-document-update) / [SDK 기본값](https://learn.microsoft.com/en-us/java/api/com.azure.cosmos.nonidempotentwriteretryoptions?view=azure-java-stable)
 
 ### 4. MongoDB에서 한 건도 저장되지 않았는지 구별하는 법
 
@@ -78,7 +78,7 @@ Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`inc
 >
 > MongoDB 6.1부터는 첫 시도와 재시도를 통틀어 문서를 한 건도 저장하지 못했을 때만 오류에 `NoWritesPerformed` 라벨을 붙입니다. 이전 버전에서는 두 경우 모두 이 라벨 없이 오류를 반환했기 때문에, 앱이 오류만 보고는 한 건도 저장하지 못한 경우와 일부만 저장한 경우를 구분할 수 없었습니다.
 
-[재시도 가능한 쓰기](https://www.mongodb.com/ko-kr/docs/ops-manager/current/reference/resilient-application/#retryable-writes) / [오류 라벨](https://www.mongodb.com/ko-kr/docs/manual/core/retryable-writes/#error-handling) / [저장 건수별 결과](https://www.mongodb.com/docs/manual/core/retryable-writes/#error-handling)
+[쓰기 재시도](https://www.mongodb.com/ko-kr/docs/ops-manager/current/reference/resilient-application/#retryable-writes) / [오류 라벨](https://www.mongodb.com/ko-kr/docs/manual/core/retryable-writes/#error-handling) / [저장 결과표](https://www.mongodb.com/docs/manual/core/retryable-writes/#error-handling)
 
 ## 내 글에 써 보기
 
