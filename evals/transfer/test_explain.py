@@ -118,7 +118,9 @@ class Reading(unittest.TestCase):
         # 배포한 JSON만으로도 판정을 재현한다. 지침 해시는 Git에서 verify로 검사한다.
         study = runpy.run_path(str(STUDY / "run.py"))
         seen = set()
-        for number in (*range(70, 77), 78, 88, 89, 90):
+        for number, (_, _, topics) in study["STUDIES"].items():
+            if not topics:
+                continue
             with self.subTest(number=number):
                 (folder,) = STUDY.parent.glob(f"it{number}-*")
                 study["select_study"](number)
@@ -226,7 +228,6 @@ class Reading(unittest.TestCase):
 
     def test_explicit_reference_is_only_for_new_explanations(self):
         study = runpy.run_path(str(STUDY / "run.py"))
-        study["select_study"](90)
         with patch.dict(
             study["inputs"].__globals__,
             {
@@ -234,16 +235,37 @@ class Reading(unittest.TestCase):
                 "instructions": lambda: "상시 지침",
             },
         ):
-            named = [
-                job
-                for job in study["jobs"]()
-                if study["inputs"](job)[1].startswith(study["NAMED"])
-            ]
-            self.assertEqual(len(named), 40)
-            self.assertTrue(all(job[0] == "skill" for job in named))
+            for number in (90, 91):
+                study["select_study"](number)
+                named = [
+                    job
+                    for job in study["jobs"]()
+                    if study["inputs"](job)[1].startswith(study["NAMED"])
+                ]
+                self.assertEqual(len(named), 40)
+                self.assertTrue(all(job[0] == "skill" for job in named))
             study["select_study"](89)
             for job in study["jobs"]():
                 self.assertTrue(study["inputs"](job)[1].startswith(study["PREFIX"]))
+
+    def test_install_guide_uses_observed_baseline_and_tested_instructions(self):
+        guide = (STUDY.parents[2] / "docs/install.md").read_text()
+        self.assertIn(RUN["ROUTE"], guide)
+        self.assertIn(RUN["NAMED"], guide)
+        calls = {"skill": [], "file": []}
+        for number, (name, _, topics) in RUN["STUDIES"].items():
+            if not topics or number > 90:
+                continue
+            folder = STUDY.parent / f"it{number}-{name}"
+            cases = RUN["load"](folder / "cases.json")
+            for row in RUN["load"](folder / "data.json")["rows"]:
+                setup, key, _, arm = row["job"]
+                if setup == "skill" and arm == "before" and "need" in cases[key]:
+                    self.assertTrue(row["active"] and row["body"])
+                    target = "file" if number == 90 else "skill"
+                    calls[target].append("references/explain.md" in row["read"])
+        self.assertEqual(calls["skill"], [False] * 200)
+        self.assertEqual(calls["file"], [True] * 20)
 
     def test_explicit_reference_rejects_edits_to_other_skill_files(self):
         study = runpy.run_path(str(STUDY / "run.py"))
@@ -262,6 +284,33 @@ class Reading(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "설명 파일만"),
         ):
             verify()
+
+    def test_direct_trial_preserves_product_code_and_observations(self):
+        for number in (90, 91):
+            study = runpy.run_path(str(STUDY / "run.py"))
+            study["select_study"](number)
+            verify = study["verify_registration"]
+            folder = verify.__globals__["HERE"]
+            originals = [
+                (folder / name).read_text()
+                for name in (
+                    "PREREG.md",
+                    "cases.json",
+                    "check-facts.sh",
+                    "observed.txt",
+                )
+            ]
+            originals[-1] += "extra row\n"
+            with (
+                self.subTest(number=number),
+                patch.dict(
+                    verify.__globals__,
+                    {"package": lambda rev: {"references/explain.md": rev}},
+                ),
+                patch("subprocess.check_output", side_effect=originals),
+                self.assertRaisesRegex(ValueError, "observed.txt"),
+            ):
+                verify()
 
     def test_first_choice_does_not_count_as_a_number_only_response(self):
         records = RUN["load"](STUDY / "probe.json")["rows"]
@@ -336,6 +385,7 @@ class Reading(unittest.TestCase):
             (STUDY.parent / "it88-subject", "update"),
             (STUDY.parent / "it89-preserve", "returning"),
             (STUDY.parent / "it90-reference", "stockchange"),
+            (STUDY.parent / "it91-focusref", "bucket"),
         ]:
             rows = RUN["load"](study / "data.json")["rows"]
             result = (study / "RESULTS.md").read_text()
@@ -392,9 +442,19 @@ class Reading(unittest.TestCase):
                 )
                 self.assertIn(quote, report)
 
-    def test_named_explanation_request_and_four_answers(self):
-        folder = STUDY.parent / "it90-reference"
-        ledger = RUN["load"](folder / "ledger.json")
+    def test_named_explanation_requests_and_answers(self):
+        for base, revision in (
+            (STUDY.parent / "it90-reference/ledger", RUN["STUDIES"][90][1]),
+            (
+                STUDY.parents[2] / "examples/read-committed/installed",
+                RUN["REVS"]["before"],
+            ),
+        ):
+            with self.subTest(revision=revision):
+                self.check_ledger(base, revision)
+
+    def check_ledger(self, base, revision):
+        ledger = RUN["load"](base.with_suffix(".json"))
         original, named = ledger["trials"]
         prior = RUN["load"](STUDY.parents[2] / "examples/read-committed/answers.json")
         self.assertEqual(original["request"], prior["trials"][1]["request"])
@@ -402,8 +462,8 @@ class Reading(unittest.TestCase):
             named["request"],
             RUN["NAMED"] + original["request"].removeprefix(RUN["PREFIX"]),
         )
-        self.assertEqual(ledger["skill"], RUN["STUDIES"][90][1])
-        report = (folder / "ledger.md").read_text()
+        self.assertEqual(ledger["skill"], revision)
+        report = base.with_suffix(".md").read_text()
         for trial in ledger["trials"]:
             self.assertEqual(report.count(trial["request"]), 1)
             for alias, row in zip(RUN["MODELS"], trial["answers"], strict=True):

@@ -1,4 +1,4 @@
-"""70-90차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-91차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -58,6 +58,7 @@ STUDIES = {
     88: ("subject", "127e7363", ("count", "counter")),
     89: ("preserve", "0af4b0b9", ("count", "counter")),
     90: ("reference", "eb573466", ("count", "counter")),
+    91: ("focusref", "8785b896", ("count", "counter")),
 }
 EXTRA = {76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89}
 
@@ -66,7 +67,7 @@ def select_study(number, *, extra=False):
     """시험별 후보판, 자료, 가린 번호를 선택한다."""
     global HERE, CASES, SALT, REMINDER, DIRECT
     name, rev, topics = STUDIES[number]
-    DIRECT = number == 90
+    DIRECT = number in (90, 91)
     if not extra and topics is None:
         raise ValueError(f"{number}차는 별도 PR만 검수했다.")
     if extra and number not in EXTRA:
@@ -534,7 +535,10 @@ def verify_registration():
             raise ValueError("설명 파일만 바뀐 후보가 아니다.")
     extra = HERE.name == "extra"
     study = HERE.parent if extra else HERE
-    for name in ("PREREG.md", "pr.json" if extra else "cases.json"):
+    names = ["PREREG.md", "pr.json" if extra else "cases.json"]
+    if DIRECT:
+        names.extend(("check-facts.sh", "observed.txt"))
+    for name in names:
         path = study / name
         original = git("show", f"{REVS['after']}:{path.relative_to(ROOT).as_posix()}")
         if path.read_text(encoding="utf-8") != original:
@@ -596,6 +600,7 @@ def main():
                 verify_registration()
                 report(HERE, rows_for(HERE), check=True)
         verify_examples(ROOT / "examples/read-committed/answers.json")
+        verify_examples(ROOT / "examples/read-committed/installed.json")
         verify_examples(RESULTS / "it85-retain/memo.json")
         verify_examples(RESULTS / "it90-reference/ledger.json")
         return
@@ -609,13 +614,11 @@ def main():
         if args.action in ("collect", "probe"):
             parser.error("외부 실행은 --dir로 실험 폴더를 지정한다.")
         args.dir = HERE
+    if args.action == "verify" or (DIRECT and args.action in ("collect", "probe")):
+        verify_registration()
     if args.action == "collect":
-        if DIRECT:
-            verify_registration()
         collect(args.dir)
         return
-    if args.action == "verify":
-        verify_registration()
     rows = rows_for(args.dir)
     if args.action == "sheet":
         if not args.out:

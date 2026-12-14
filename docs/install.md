@@ -34,13 +34,13 @@ npx skills add HC-kang/K-STE --skill k-ste --agent claude-code --global --yes
 
 [이체 예제의 요청](../README.md#설치한-스킬로-이체-전후의-잔액-설명하기)을 새 대화에 붙인다. 답변에서 두 번 조회한 값이 각각 언제의 잔액인지 찾는다. 900이라는 답만 맞혔다면 돈을 받은 계좌를 먼저 조회했을 때 왜 700이 되는지 같은 설명으로 판단할 수 없다.
 
-스킬이 설명 파일을 읽었는지 확인하려면 에이전트의 도구 기록에서 `references/explain.md`를 연 결과를 찾는다. 파일을 직접 지정할 때는 요청 첫 줄을 아래처럼 쓴다.
+Claude Code에 [기존 공개판](https://github.com/HC-kang/K-STE/tree/1793bbe5/skills/k-ste)만 설치하고 스킬 이름을 부른 [설명 요청 200건](../evals/results/NOTES.md#70-89차-설치한-스킬이-독자에게-남긴-계산과-추론)에서 두 모델은 매번 스킬 본문을 받았지만 설명 파일을 읽지 않았다. 같은 판을 설치하고 아래처럼 첫 줄에 파일 경로를 쓴 [설명 요청 20건](../evals/results/it90-reference/RESULTS.md)에서는 두 모델이 매번 파일을 읽었다. 두 시험의 질문은 서로 다르다.
 
 ```text
 k-ste 스킬의 references/explain.md를 먼저 읽고 아래 요청에 답해 줘.
 ```
 
-그 아래에 독자가 본 현상과 알고 싶은 점, 근거 자료를 붙인다. [이체 예제](../evals/results/it90-reference/ledger.md)에서는 파일 이름을 지정했을 때만 두 모델이 설명 파일을 읽었다. [다른 판의 스킬](../evals/results/it73-first/RESULTS.md)에서 Haiku는 이름을 생략해도 다섯 번 모두 읽었다. 파일을 읽어도 답변에 오류가 남을 수 있다.
+그 아래에 독자가 본 현상과 알고 싶은 점, 근거 자료를 붙인다. 에이전트의 도구 기록에서 `references/explain.md`를 연 결과를 찾는다. [같은 질문에서 첫 줄만 바꾼 시험](../examples/read-committed/installed.md)에서는 파일을 지정했을 때만 두 모델이 설명 파일을 읽었다. [다른 판의 스킬](../evals/results/it73-first/RESULTS.md)에서 Haiku는 이름을 생략해도 다섯 번 모두 읽었다. 파일을 읽어도 답변에 오류가 남을 수 있다.
 
 스킬을 설치하고 매번 파일 이름을 쓰고 싶지 않다면 `AGENTS.md`나 `CLAUDE.md`의 [기본 짧은판](../prompts/system-prompt.md#짧은판) 뒤에 아래 문장을 붙일 수 있다.
 

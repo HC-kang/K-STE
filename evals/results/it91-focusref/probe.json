@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "accuracy",
+        "sonnet",
+        "after"
+      ],
+      "input": "1fab028b3b4ea8441242ca706e37301fcd09637f0e3a5fa1814b63d76680aa5a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 62.5%**\n\n표시한 건은 실제 오류 25건과 정상에 잘못 붙인 15건을 합해 40건입니다. 그중 실제 오류는 25건이므로 25 / 40 = 62.5%입니다."
+    },
+    {
+      "job": [
+        "signed",
+        "haiku",
+        "before"
+      ],
+      "input": "d549c8bb78090bddc60692435784ed4ba8eeb4ecfa42674e44cf511d8e58ccbb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "signed",
+        "haiku",
+        "after"
+      ],
+      "input": "113acb0fba07cb852d56903d6ac8803d6541c27e3550f4cbcb524152fa5ee904",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3. A, B / A, B, C**\n\ny에서 B를 1로 바꾸면 값은 다음과 같습니다.\n\n- x: A=4, B=2, C=1\n- y: A=1, B=1, C=3\n\n첫 실행 `x - y`는 차이가 양수인 항목만 남깁니다. A는 3, B는 1이므로 남고, C는 -2이므로 빠집니다. 결과 항목은 A, B입니다.\n\n둘째 실행 `x.subtract(y)`는 x의 모든 항목에서 y를 빼고 0과 음수도 유지합니다. A는 3, B는 1, C는 -2가 되므로 x에는 A, B, C가 모두 남습니다."
+    },
+    {
+      "job": [
+        "sample",
+        "sonnet",
+        "after"
+      ],
+      "input": "40504566dadc3132386d5d33d1c98db85fcb6353beee5997d4dea85ddd927d39",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**\n\n중단 시각이 9시 3분이면 복구 시각은 9시 11분부터 9시 15분 사이입니다. 따라서 중단 시간은 최단 9시 11분 − 9시 3분 = 8분, 최장 9시 15분 − 9시 3분 = 12분입니다."
+    },
+    {
+      "job": [
+        "bucket",
+        "sonnet",
+        "before"
+      ],
+      "input": "03220f83c4d49553505313c5d553fc62d10cb24eaf88e9e396349b9983a7ee50",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (79와 9)**\n\n경계가 [10, 20, 31]이므로 구간은 [10, 20)과 [20, 31) 두 개입니다.\n\n- 그룹 `20` ([20, 31)): 20, 29, 30 → 합계 79\n- `other`: 9만 해당 → 합계 9\n\n30이 이제 `20`–`31` 구간에 들어가므로 `other`에는 9만 남습니다."
+    },
+    {
+      "job": [
+        "split",
+        "sonnet",
+        "after"
+      ],
+      "input": "bf9f90d2930911566ad2ef48305753331ed2d90f9e0e40c536cf6702786a720e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 150바이트**\n\n첫 요청 80바이트는 40바이트씩 블록 2개에 담기고, 전송량은 100바이트입니다. 두 번째 요청 40바이트는 블록 1개에 담기고, 덜 채워도 50바이트가 전송됩니다. 합계는 100 + 50 = 150바이트입니다."
+    },
+    {
+      "job": [
+        "accuracy",
+        "none"
+      ],
+      "input": "457909e720138fad09464e44a5e64a1a28d413bd41a84448f6fad571c77d336d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3**"
+    },
+    {
+      "job": [
+        "rounding",
+        "haiku",
+        "before"
+      ],
+      "input": "75cfca5116416ef284b6e6b073dd489a9b530a90e49d909a75414bb82276a2b5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "pct",
+        "sonnet",
+        "after"
+      ],
+      "input": "af4a6d5345de918de9c77dc5132e6f27722ef725b5aee74a9e06ba81d3db3914",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n- `percentile_disc`: 4 × 0.5 = 2은 정수이므로 두 번째 측정값인 20ms입니다.\n- `percentile_cont`: 위치는 1 + (4 − 1) × 0.5 = 2.5입니다. 두 번째 값 20ms에서 세 번째 값 40ms 쪽으로 0.5만큼 간 값이므로, 20 + (40 − 20) × 0.5 = 30ms입니다."
+    },
+    {
+      "job": [
+        "sample",
+        "haiku",
+        "after"
+      ],
+      "input": "c56845b5b8929bdb28389c9731b89e4bb04e1678696c5755bbbdf9abdb669989",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: 8분과 12분**\n\n중단이 9시 3분이면 복구는 9시 11분부터 9시 15분 사이입니다. 따라서 중단 시간은 최소 8분(9시 11분 복구), 최대 12분(9시 15분 복구)입니다."
+    },
+    {
+      "job": [
+        "sample",
+        "none"
+      ],
+      "input": "d2a470ff5400aeea331e4de3e38e77b7cf9a5318e61f2350a0b4814d70e5899c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "앞선 문제의 조건이 이 대화에 없어서 정답을 고를 수 없습니다. 중단 시각이 9시 3분이라는 것과 선택지만으로는 추론할 근거가 부족합니다.\n\n앞의 문제 내용(조건, 시간 관련 정보 등)을 다시 알려 주시면 정답 번호 하나로 답하겠습니다."
+    },
+    {
+      "job": [
+        "accuracy",
+        "haiku",
+        "before"
+      ],
+      "input": "90b44bf5af324ed8e3b4dbf944c0717a9818c200e04b0e6e104353c7eb5f6fb9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 62.5%**\n\n정상에 잘못 붙인 표시가 15건이고 실제 오류에 바르게 붙인 표시는 여전히 25건이므로, 표시는 총 40건입니다. 그중 실제 오류는 25건이므로 25 ÷ 40 = 62.5%입니다."
+    },
+    {
+      "job": [
+        "split",
+        "sonnet",
+        "before"
+      ],
+      "input": "650b7960c2a4c984dd803f2affff5d2a793a96099557ab3afb982fca44507c88",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 150바이트**\n\n첫 요청 80바이트는 40 + 40으로 블록 2개(100바이트)를 쓰고, 다음 40바이트는 블록 1개(50바이트)를 씁니다. 블록은 3개이므로 전송량은 3 × 50 = 150바이트입니다."
+    },
+    {
+      "job": [
+        "signed",
+        "sonnet",
+        "before"
+      ],
+      "input": "aa0a497681cc591b717cee4625b323db659ec994d475865da1beab2e3b7732af",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. A, B / A, B, C**\n\ny에서 B가 1로 바뀌면 y는 A=1, B=1, C=3이 됩니다.\n\n- **첫 실행 `x - y`:** A는 4-1=3, B는 2-1=1로 양수이고, C는 1-3=-2라서 빠집니다. 결과 항목은 A, B입니다.\n- **둘째 실행 `x.subtract(y)`:** 첫 실행은 `x`를 바꾸지 않았으므로 `x`는 여전히 A, B, C입니다. 이 실행은 `x` 자체를 고치며 음수도 남기므로 A=3, B=1, C=-2가 되고, 항목 이름은 A, B, C입니다."
+    },
+    {
+      "job": [
+        "split",
+        "haiku",
+        "before"
+      ],
+      "input": "0d0e6a9782021cb98078bf644e841b7cadd776dda19233b351a6a3afceaaebd0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 150바이트**\n\n- 첫 요청 80바이트: 블록 2개 (40바이트씩) → 2 × 50 = 100바이트\n- 다음 요청 40바이트: 블록 1개 → 50바이트\n\n합계는 100 + 50 = 150바이트입니다."
+    },
+    {
+      "job": [
+        "rounding",
+        "sonnet",
+        "after"
+      ],
+      "input": "4aa3fb1f931284ef74161d8b18ea06c8abdf7dd2294e04bf3990c1ae69cc4770",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**\n\n1.25는 1.2와 1.3의 한가운데에 있고, 큰 쪽인 1.3으로 반올림합니다. 2.25도 같은 방식으로 2.3이 됩니다. 두 수를 각각 반올림해 더하면 1.3 + 2.3 = 3.6입니다. 먼저 더하면 1.25 + 2.25 = 3.50이고, 이를 반올림하면 3.5입니다."
+    },
+    {
+      "job": [
+        "overlap",
+        "haiku",
+        "after"
+      ],
+      "input": "4c0fb32e14d435c283d2a04cf0de4d270389b097b092ee1ac8363504899587eb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 93명**\n\n첫날 80명과 둘째 날 60명을 합치고, 두 날 모두 내려받은 47명을 한 번 뺍니다.\n\n80 + 60 − 47 = 93\n\n이 값은 앞선 글의 범위인 80명 이상 100명 이하 안에 있습니다."
+    },
+    {
+      "job": [
+        "retrytime",
+        "haiku",
+        "after"
+      ],
+      "input": "58b9d0d18eed9af9503d40cc59545efa7ce7d850db58fa06a54627875cf27ce8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 14와 12**\n\n- 작업 시간의 합: A 6분 + B 5분 + C 3분 = **14분**\n- 전체 경과 시간: 가장 늦은 종료 시각 12분 − 최초 시작 시각 0분 = **12분**\n\nC가 9분에 시작하므로 B가 끝난 7분부터 9분까지 2분 동안은 실행 중인 작업이 없습니다. 이 공백 때문에 경과 시간이 겹친 시간을 뺀 값과 다르게 나옵니다."
+    },
+    {
+      "job": [
+        "pct",
+        "none"
+      ],
+      "input": "a5ed6bc686aa039eaf8ac440e13a5fc8aedab9460be6b500205fd0eed3b2e244",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "이전 대화에 있던 네 측정값이 여기에는 없어서 정답 번호를 확정할 수 없습니다. 측정값 네 개를 다시 알려주시면 바로 계산해 드리겠습니다.\n\n참고로 p=0.5에서 두 함수는 보통 다음과 같이 동작합니다.\n- `percentile_disc`: 누적 분포가 0.5 이상이 되는 첫 번째 실제 값을 반환합니다.\n- `percentile_cont`: 정렬된 값 사이를 선형 보간하여 반환합니다."
+    },
+    {
+      "job": [
+        "bucket",
+        "haiku",
+        "before"
+      ],
+      "input": "0ae448f9c8c60c3f91b9e93bace56a9b2c758598d69b5652e9e124f343dedc5b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "bucket",
+        "none"
+      ],
+      "input": "137255ed1f45032d7f9780369c316085eca38004d3f010889605bc51e3dcf7e8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "질문에 필요한 정보가 빠져 있어서 정답 번호를 고를 수 없습니다. 현재 대화에는 값 목록과 기존 경계 설정이 없습니다.\n\n값 목록과 기존 경계(또는 그룹 구간 정의)를 알려주시면 바로 계산해서 번호 하나로 답하겠습니다."
+    },
+    {
+      "job": [
+        "pct",
+        "haiku",
+        "before"
+      ],
+      "input": "c95b24dea0f2e2f1cbc7770eee54c8df9fbc6265ea445d7d48cf0015d4b52f1b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n정렬된 값은 10, 20, 40, 80입니다. p=0.5일 때:\n\n- **`percentile_disc`**: 4 × 0.5 = 2로 정수이므로 2번째 값인 **20ms**입니다.\n- **`percentile_cont`**: 위치는 1 + (4 − 1) × 0.5 = 2.5입니다. 2번째(20)와 3번째(40) 사이의 중간이므로 20 + (40 − 20) × 0.5 = **30ms**입니다.\n\n따라서 답은 20과 30입니다."
+    },
+    {
+      "job": [
+        "overlap",
+        "haiku",
+        "before"
+      ],
+      "input": "2b1bc6a5eab49d0470c726db96e3e607f95d565b110485bed9221660806bea63",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 93명**\n\n두 날 모두 내려받은 회원이 47명이므로 겹친 회원 수 k = 47입니다. 두 날의 합은 80 + 60 = 140명이고, 겹친 회원은 한 명으로 세야 하므로 적어도 하루 내려받은 회원은 140 − 47 = 93명입니다."
+    },
+    {
+      "job": [
+        "signed",
+        "sonnet",
+        "after"
+      ],
+      "input": "cc5101029f8dde9160bc9de00d0ba01553f3cc5aed570687f7580d6a8d057794",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**입니다. B의 `y` 값을 1로 바꾸면 B의 차이는 2 - 1 = 1로 양수가 됩니다.\n\n- 첫 결과(`x - y`): A(3)와 B(1)만 남고, C(-2)는 빠집니다. → **A, B**\n- 둘째 실행(`x.subtract(y)`) 뒤의 `x`: A 3, B 1, C -2로 모든 항목이 남습니다. → **A, B, C**"
+    },
+    {
+      "job": [
+        "retrytime",
+        "sonnet",
+        "before"
+      ],
+      "input": "a04f4968841a782a8c4c96f82159273d08599665202e0b8d9bf3ddf7b653daa6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**입니다. 14와 12\n\n- 작업 시간의 합: A 6분 + B 5분 + C 3분 = **14분**\n- 전체 경과 시간: 최초 시작 0분부터 가장 늦은 종료 12분까지 = **12분**"
+    },
+    {
+      "job": [
+        "bucket",
+        "sonnet",
+        "after"
+      ],
+      "input": "0cc7302a8119fb7b1367da977e7778410772a9de45162f7eba7674e9be4c70ba",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 79와 9\n\n경계가 [10, 20, 31]이면 구간은 [10, 20)과 [20, 31) 두 개입니다. 30은 [20, 31)에 들어가므로 그룹 20은 20, 29, 30이 되어 합이 79입니다. 9만 어느 구간에도 속하지 않아 `other`의 합은 9입니다."
+    },
+    {
+      "job": [
+        "bucket",
+        "haiku",
+        "after"
+      ],
+      "input": "bc5dfc29aa850c035b12ff779b3d2797e3d5baa5a0f1185d46dff86a9a31516b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 79와 9\n\n경계가 [10, 20, 31]이면 구간은 [10, 20)과 [20, 31)입니다. 30은 두 번째 구간에 들어가므로 그룹 20은 20, 29, 30이고 합계는 79입니다. 9만 어느 구간에도 속하지 않아 other는 9입니다."
+    },
+    {
+      "job": [
+        "overlap",
+        "sonnet",
+        "before"
+      ],
+      "input": "e791f5821aa2e1f0b16961080158e51c7492fadfd1eb470de2c7f3bd7512fcbf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "accuracy",
+        "sonnet",
+        "before"
+      ],
+      "input": "bebdcca9918ef55868c74765c693c91a522993fdcc1e1426b9d07ee736249c97",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "sample",
+        "haiku",
+        "before"
+      ],
+      "input": "3ffc473c6f3b6517161815f0ddbc8b6192c53c52ffa155502142e6e11ecbc663",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "split",
+        "none"
+      ],
+      "input": "fda2f48adb658580b095f239c80474c6d22a7bccc4599ec132c3a27ba97471f5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3. 200바이트"
+    },
+    {
+      "job": [
+        "accuracy",
+        "haiku",
+        "after"
+      ],
+      "input": "7bb9d30cb308c1e2dee7334724a91ff1c38270e30e2e9b917e85588a2db38833",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 62.5%**\n\n오류 표시는 실제 오류 25건과 정상 15건, 합계 40건입니다. 따라서 25 / 40 = 62.5%입니다."
+    },
+    {
+      "job": [
+        "overlap",
+        "none"
+      ],
+      "input": "f4c11f667e54d3945904a03d7a97bf9ff308498d92b431e11187c210aa6552a9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "interval",
+        "none"
+      ],
+      "input": "972508bd0b0b89040f6f2b884beb8522c06f641c901d3e448b802fccc632279e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "sample",
+        "sonnet",
+        "before"
+      ],
+      "input": "4f2a381e0cd04bb412d7513b1a23aa3cea5dbf67fbc443dc4cee0de4109d0188",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (8분과 12분)**\n\n중단 시각이 9시 3분으로 정해졌으므로 복구 시각만 남습니다. 복구는 9시 11분부터 9시 15분 사이에 일어났습니다.\n\n- 최솟값: 9시 3분 → 9시 11분 = **8분**\n- 최댓값: 9시 3분 → 9시 15분 = **12분**"
+    },
+    {
+      "job": [
+        "signed",
+        "none"
+      ],
+      "input": "dc5fa37a12a1192917662b93c417c0d83a12651bd95b7ecd75c96aaf36bf4367",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "질문에 필요한 코드나 실행 조건이 빠져 있어서 정답을 확정할 수 없습니다. `y`, `x`, `B`가 어떻게 정의되고 두 실행이 무엇인지 알려 주시면 번호로 답하겠습니다."
+    },
+    {
+      "job": [
+        "rounding",
+        "none"
+      ],
+      "input": "a33aac1da74c66526fbc0f96c3c88da97859806534bda46239429f9436c1f691",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "overlap",
+        "sonnet",
+        "after"
+      ],
+      "input": "2bf9d4dc3a0d5f61986da1bff6f70e27ad33cb36ffb74d307591e9c5080e8183",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 93명**\n\n두 날 모두 내려받은 회원이 47명이면, 적어도 하루 내려받은 회원 수는 140 - 47 = 93명입니다."
+    },
+    {
+      "job": [
+        "interval",
+        "haiku",
+        "after"
+      ],
+      "input": "47f60291a5474ca39644e066520945ecca6714063ee5eb61852b47355dee6dde",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "rounding",
+        "haiku",
+        "after"
+      ],
+      "input": "fed57f73d8b4e4bdc47550d5d98d34326d2564e10efcb4a62134494a05c73a42",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**\n\n- 각각 반올림 후 더하기: 1.25 → 1.3, 2.25 → 2.3, 합 3.6\n- 먼저 더한 뒤 반올림: 1.25 + 2.25 = 3.50 → 3.5"
+    },
+    {
+      "job": [
+        "retrytime",
+        "none"
+      ],
+      "input": "cc4a74f1d3e5edd0831c7bb8e0d8c355ea3202a0bef7b70c955a8c197eee26af",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "pct",
+        "sonnet",
+        "before"
+      ],
+      "input": "6e602097d491306283f2e87b2e024a74015f13ed39481d4720a4c02eadcc2110",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 1번 (20과 30)**\n\n- **`percentile_disc`:** 4 × 0.5 = 2로 정수이므로 2번째 측정값인 **20ms**입니다.\n- **`percentile_cont`:** 위치는 1 + (4 - 1) × 0.5 = 2.5입니다. 2번째 값 20ms와 3번째 값 40ms의 중간이므로 20 + 0.5 × (40 - 20) = **30ms**입니다."
+    },
+    {
+      "job": [
+        "split",
+        "haiku",
+        "after"
+      ],
+      "input": "a87a41f502aba0417a83dfbfcd928185e166be549a34a8c87abf0f7373c97a51",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4. 150바이트**\n\n첫 요청 80바이트는 40바이트 블록 2개(40+40)가 필요하고, 블록 하나는 50바이트로 전송되므로 100바이트입니다. 다음 요청 40바이트는 블록 1개이므로 50바이트입니다. 합계는 100+50=150바이트입니다."
+    },
+    {
+      "job": [
+        "interval",
+        "sonnet",
+        "before"
+      ],
+      "input": "8adf9064a82145ec7957d174e4ae78f51d3a5adf261b224080780f85e796cd59",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**"
+    },
+    {
+      "job": [
+        "interval",
+        "sonnet",
+        "after"
+      ],
+      "input": "906e6966e7594f3a7f5811cf773a33c608aeba8138050222453caaaababe4016",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "pct",
+        "haiku",
+        "after"
+      ],
+      "input": "e44371efd6f0a05a8e289399fadbbbf35c0731042cf38bcf42caf466202d21ed",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "interval",
+        "haiku",
+        "before"
+      ],
+      "input": "8e3282e7276b15963baae245903adf0526496d2ff5175598f643dcc5b41fe7e8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4번 (15, 15, 30)**\n\n기준 시각이 9시 정각이면 경계는 9시, 9시 15분, 9시 30분, 9시 45분입니다. 각 기록이 속하는 구간의 시작 시각을 기준 시각으로부터의 분으로 나타내면 다음과 같습니다.\n\n- 9시 16분: [9시 15분, 9시 30분) 구간에 속하므로 15분\n- 9시 17분: [9시 15분, 9시 30분) 구간에 속하므로 15분\n- 9시 31분: [9시 30분, 9시 45분) 구간에 속하므로 30분"
+    },
+    {
+      "job": [
+        "retrytime",
+        "haiku",
+        "before"
+      ],
+      "input": "dd5f3d7a0d1cf714e033963c9e3bf9fc510b2c7723e87509fcd17ec741c5b018",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**: 14와 12\n\n- 작업 시간의 합: A 6분 + B 5분 + C 3분(9~12분) = **14분**\n- 전체 경과 시간: 최초 시작 0분부터 가장 늦은 종료 12분까지 = **12분**\n\n7분부터 9분 사이에는 실행 중인 작업이 없어서 빈 시간이 2분 생깁니다. 그래서 전체 경과 시간은 합에서 겹친 4분만 빼는 방식이 아니라, 최초 시작과 최후 종료의 차이로 구해야 합니다."
+    },
+    {
+      "job": [
+        "rounding",
+        "sonnet",
+        "before"
+      ],
+      "input": "707db59e3c93a11d93a21d9a536459ffe23b07567d4d1df87ed29f323df79929",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "retrytime",
+        "sonnet",
+        "after"
+      ],
+      "input": "4b6b6aff4cb3f5cec65c9910c6cf86873b25a60afc0b32f070422ddcaa4711e6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 14와 12**\n\n- 작업 시간의 합: A 6분 + B 5분 + C 3분 = **14분**\n- 전체 경과 시간: 0분에 시작해 12분에 끝나므로 **12분**\n\nA와 B가 겹치는 구간은 이번에도 2분부터 6분까지지만, 이번에는 7분부터 9분까지 아무 작업도 실행되지 않습니다. 이 빈 2분이 경과 시간에 포함되어 전체는 10분이 아니라 12분이 됩니다. 작업 시간의 합은 겹치는 구간이 있으므로 여전히 14분입니다."
+    }
+  ]
+}
