@@ -1,0 +1,25 @@
+PostgreSQL|17.12
+window|3500|3500
+window|3900|7400
+window|4200|11600
+window|4500|16100
+window|4800|25700
+window|4800|25700
+window2|100|100
+window2|200|500
+window2|200|500
+window2|300|800
+nulls|1|4|3|30
+nulls|2|4|2|30
+having|B|110
+having|C|100
+MongoDB|8.0.34
+unwind|default|3|AAB
+unwind|keep|4|AABC
+unwind2|default|3|AAA
+unwind2|keep|5|AAABC
+Python|3.12.13
+binding|16|16
+binding2|9|9
+groups|서울 2|부산 1|서울 1
+groups|부산 1|서울 1|부산 2|서울 1
