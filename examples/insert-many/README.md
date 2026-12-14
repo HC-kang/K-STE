@@ -30,18 +30,20 @@ MongoDB 8.0.34에서 [매뉴얼의 영화 세 편](https://www.mongodb.com/ko-kr
 
 ## 같은 입력이면 같은 영화가 남을까?
 
-빈 컬렉션에 같은 세 편을 보내고 중복 키 외에 다른 오류가 없다고 하자. 기본 설정에서는 입력 순서대로 저장하므로 Inception만 남는다. `ordered: false`에서는 두 편이 남지만, 두 편의 제목까지 매번 같다고 할 수는 없다.
+빈 컬렉션에 같은 세 편만 넣는다. 다른 작업이 컬렉션을 바꾸지 않고 중복 키 외에 다른 오류가 없다고 하자. 기본 설정에서는 입력 순서대로 저장하므로 Inception만 남는다. `ordered: false`에서는 두 편이 남지만, 두 편의 제목까지 매번 같다고 할 수는 없다.
 
 13번을 먼저 쓰는 영화가 바뀌면 무엇이 달라지는지 보자. 아래 두 경우 모두 앱이 MongoDB에 보낸 순서는 같다.
 
-| `ordered: false` | 13번으로 저장 | 13번 중복 오류 | 14번으로 저장 |
-|---|---|---|---|
-| 실행 기록 | Inception | The Dark Knight | Interstellar |
-| 규칙이 허용하는 다른 경우 | The Dark Knight | Inception | Interstellar |
+| `ordered: false` | 이번 기록 | 다른 경우 |
+|---|---|---|
+| 13번으로 저장 | Inception | The Dark Knight |
+| 중복 키 오류 | The Dark Knight | Inception |
+| 14번으로 저장 | Interstellar | Interstellar |
+| 저장 편수 | 두 편 | 두 편 |
 
-두 번째 행은 [MongoDB가 저장 순서를 바꿀 수 있다](https://www.mongodb.com/docs/manual/reference/method/db.collection.insertmany/#execution-of-operations)는 규칙을 적용한 예다. The Dark Knight가 13번을 먼저 쓰면 Inception을 저장할 때 중복 키 오류가 난다. Interstellar만 14번을 쓰고 오류가 나도 나머지 영화를 계속 시도하므로 어느 경우든 Interstellar는 남는다.
+‘다른 경우’는 [MongoDB가 저장 순서를 바꿀 수 있다](https://www.mongodb.com/docs/manual/reference/method/db.collection.insertmany/#execution-of-operations)는 규칙을 적용한 예다. The Dark Knight가 13번을 먼저 쓰면 Inception을 저장할 때 중복 키 오류가 난다. 오류가 나도 MongoDB는 나머지 문서의 저장을 계속 시도한다. 14번을 쓰는 영화는 Interstellar뿐이므로 어느 경우든 Interstellar는 남는다.
 
-두 번째 행은 실행 기록에 없다. 두 경우가 같은 빈도로 일어난다는 근거도 없다.
+이번 실행에서 관측한 결과는 ‘이번 기록’ 열에만 적었다. 두 경우가 같은 빈도로 일어난다는 근거도 없다.
 
 ### Interstellar를 오류 뒤에 저장했을까?
 
@@ -60,7 +62,9 @@ MongoDB 8.0.34에서 [매뉴얼의 영화 세 편](https://www.mongodb.com/ko-kr
 python3 examples/insert-many/check.py
 ```
 
-기본 설정은 입력 순서만 검사한다. `ordered: false`는 세 편을 한 편씩 시도하는 순서 여섯 가지를 대입하고, 영화별 결과가 같은 경우를 묶는다. 이 계산으로 특정 서버가 실제로 어느 순서를 선택할지는 알 수 없다.
+기본 설정은 입력 순서만 검사한다. `ordered: false`는 세 편을 한 편씩 시도하는 순서 여섯 가지를 대입한다. 어느 순서로 시도해도 영화 두 편이 저장되고 그중 한 편은 Interstellar다. 이 중 [실행 기록](observed.jsonl)과 일치하는 세 가지 순서만 살펴보면 14번을 저장한 시점이 오류 전인 경우와 오류 후인 경우가 모두 있다.
+
+이 계산은 중복 키 규칙으로 어디까지 설명할 수 있는지 보여 준다. 특정 서버가 여섯 가지 순서를 실제로 모두 쓰는지, 다음에는 어느 순서를 선택할지 예측하지 않는다. 직접 얻은 같은 형식의 기록을 대조하려면 명령 끝에 파일 경로를 붙인다.
 
 ## 재현
 

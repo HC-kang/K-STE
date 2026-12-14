@@ -149,12 +149,16 @@ class Examples(unittest.TestCase):
 
     def test_insert_many_guarantees(self):
         folder = REPO / "examples/insert-many"
-        check = runpy.run_path(str(folder / "check.py"))["check"]
+        program = runpy.run_path(str(folder / "check.py"))
+        check, summarize = program["check"], program["summarize"]
         info, default, unordered = map(json.loads, (folder / "observed.jsonl").read_text().splitlines())
         movies = info["movies"]
         observed, possible = check(movies, default, True)
         self.assertEqual(observed, ("저장", "실패", "시도 안 함"))
         self.assertEqual(possible, {observed: [(0, 1, 2)]})
+        self.assertEqual(list(summarize(movies, observed, possible)), [
+            "이번에 저장한 영화 | Inception", "가능한 저장 편수 | 1편", "모든 경우에 남는 영화 | Inception",
+        ])
         observed, possible = check(movies, unordered, False)
         self.assertEqual(observed, ("저장", "실패", "저장"))
         other = ("실패", "저장", "저장")
@@ -164,10 +168,23 @@ class Examples(unittest.TestCase):
         # 반대 영화가 먼저 저장된 가상 기록도 허용한다. 편수만 맞고 실패 목록이 틀리면 거부한다.
         changed = dict(unordered, stored=movies[1:], failedTitles=["Inception"])
         self.assertEqual(check(movies, changed, False), (other, possible))
+        for actual, winner in [(observed, "Inception"), (other, "The Dark Knight")]:
+            self.assertEqual(list(summarize(movies, actual, possible)), [
+                "이번에 저장한 영화 | " + winner + ", Interstellar",
+                "가능한 저장 편수 | 2편", "모든 경우에 남는 영화 | Interstellar",
+                "경우에 따라 달라지는 영화 | Inception, The Dark Knight",
+                "이번 기록과 맞는 14번 저장 시점 | 오류 전, 오류 후",
+            ])
+        # 같은 결과라도 먼저 저장한 순서만 남기면 시점 결론도 달라져야 한다.
+        first_only = {observed: [(2, 0, 1)], other: possible[other]}
+        self.assertEqual(list(summarize(movies, observed, first_only))[-1], "이번 기록과 맞는 14번 저장 시점 | 오류 전")
         for invalid in (dict(changed, failedTitles=["The Dark Knight"]),
+                        dict(unordered, options={"ordered": 0}), dict(unordered, code=0),
                         dict(unordered, insertedCount=1), dict(default, options={"ordered": False})):
             with self.assertRaises(ValueError):
                 check(movies, invalid, False)
+        with self.assertRaises(ValueError):
+            check(movies, dict(default, insertedCount=True), True)
 
     def test_insert_many_example_evidence(self):
         folder = REPO / "examples/insert-many"
