@@ -1,0 +1,23 @@
+PostgreSQL|17.12
+first|{1,3}
+saved|{1,2,3}
+second|0
+saved|{1,2,3}
+changed|{2}
+report|A|0|30
+report|NULL|0|30
+report|NULL|1|60
+total|120
+changed|A|0|40
+changed|NULL|0|20
+changed|NULL|1|60
+MongoDB|8.0.34
+7,3,7,7|pop|7,3,7
+7,3,7,7|pull|3
+7,3,7,4|pop|7,3,7
+7,3,7,4|pull|3,4
+Python|3.12.13
+' A  B '|['A', 'B']|['', 'A', '', 'B', '']
+' A   B '|['A', 'B']|['', 'A', '', '', 'B', '']
+ABCDE|[('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E')]|[('A', 'B'), ('C', 'D'), ('E',)]
+ABCDEF|[('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F')]|[('A', 'B'), ('C', 'D'), ('E', 'F')]

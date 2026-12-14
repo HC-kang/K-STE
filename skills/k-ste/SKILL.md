@@ -9,7 +9,7 @@ description: 한국어 기술 문서와 업무 글을 쓰고 다듬거나 검수
 
 ## 요청별 지침
 
-PR 설명은 `references/genres.md`를 읽는다. 이미 한다체인 문장은 그대로 옮긴다. 제목을 요청받으면 항목 이름만 쓴다.
+PR 작성은 `references/genres.md`를 읽는다. 한다체 원문은 첫 단어부터 끝까지 복사한다. 제목 요청에는 항목 이름만 쓴다.
 
 재작성과 검수는 고칠 곳이 없어도 먼저 `references/rewrite.md`를 읽는다.
 
