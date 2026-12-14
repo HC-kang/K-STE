@@ -64,6 +64,21 @@ class Guarantees(unittest.TestCase):
         output = subprocess.check_output([sys.executable, str(RUN), "--references", "report"], text=True)
         self.assertIn("azure conclusions 8 8\nazure all 8 6\nother conclusions 11 12\n"
                       "other all 7 8\nrewrite 4 4\nHOLD", output)
+        # 보고서의 두 판정을 임시 검수표에서만 바꿔 채택 기준에 미치는 영향을 확인한다.
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "review.json"
+            cmd = [sys.executable, str(RUN), "--references"]
+            subprocess.check_call(cmd + ["sheet", "--out", str(path)])
+            sheet = LOAD(path)
+            for key, finding in LOAD(folder / "review.json")["findings"].items():
+                sheet[key]["findings"] = finding
+            for key, decision in (("B04", "HOLD"), ("B11", "PASS")):
+                sheet[key]["findings"] = "통과"
+                path.write_text(json.dumps(sheet))
+                trial = subprocess.check_output(cmd + ["report", "--ratings", str(path)], text=True)
+                self.assertEqual(trial.splitlines()[-1], decision)
+            comparison = subprocess.check_output(cmd + ["compare", "--second", str(path)], text=True)
+            self.assertIn("통과 여부 일치 46/48", comparison)
 
     def test_selected_pairs(self):
         for folder, arms in [

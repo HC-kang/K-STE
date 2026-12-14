@@ -28,6 +28,12 @@ Claude Code 2.1.346의 `claude-haiku-5-5`, `claude-sonnet-5-5`로 각 조건에 
 python3 evals/results/it64-guarantee/run.py --references report
 ```
 
+두 판정에 따라 채택 여부가 달라지는지도 검사할 수 있다. [검사 코드](../../transfer/test_guarantees.py)는 공개 판정을 임시 검수표에 복사하고, B04만 통과로 봤을 때와 B04, B11을 모두 통과로 봤을 때의 결과를 각각 대조한다. 이 검사는 두 판정 중 어느 쪽이 맞는지 결정하지 않는다.
+
+```sh
+python3 -m unittest discover -s evals/transfer -p test_guarantees.py
+```
+
 ## 응답을 받기 전에 고른 첫 비교
 
 Azure Cosmos DB for NoSQL에서 유효 기간이 60초인 항목을 마지막으로 수정한 지 70초가 됐다. 백그라운드 삭제가 아직 끝나지 않았다면 쿼리 결과에 항목이 보이는지 물었다. 아래는 Haiku의 두 답변이다. 두 답변 모두 [Azure의 규칙](https://learn.microsoft.com/en-us/azure/cosmos-db/time-to-live)을 맞게 설명했다.

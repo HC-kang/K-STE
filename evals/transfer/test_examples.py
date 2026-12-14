@@ -175,6 +175,16 @@ class Examples(unittest.TestCase):
         self.assertEqual(set(possible), {observed, other})
         self.assertEqual(set(possible[observed]), {(0, 1, 2), (0, 2, 1), (2, 0, 1)})
         self.assertEqual(set(possible[other]), {(1, 0, 2), (1, 2, 0), (2, 1, 0)})
+        # 공개 표의 왼쪽 열은 DB 기록, 오른쪽 열은 이 규칙이 허용하는 다른 결과다.
+        page = (folder / "README.md").read_text().split("## 같은 입력, 두 가지 결과\n")[1]
+        self.assertIn("| 구분 | 이번 기록 | 다른 경우 |", page)
+        for key in (13, 14):
+            names = [next(m["title"] for m, status in zip(movies, row)
+                          if status == "저장" and m["_id"] == key) for row in (observed, other)]
+            self.assertIn(f"| `_id` {key} | " + " | ".join(names) + " |", page)
+        failed = [movies[row.index("실패")]["title"] for row in (observed, other)]
+        self.assertIn("| 실패 | " + " | ".join(failed) + " |", page)
+        self.assertIn("| 편수 | 두 편 | 두 편 |", page)
         # 반대 영화가 먼저 저장된 가상 기록도 허용한다. 편수만 맞고 실패 목록이 틀리면 거부한다.
         changed = dict(unordered, stored=movies[1:], failedTitles=["Inception"])
         self.assertEqual(check(movies, changed, False), (other, possible))

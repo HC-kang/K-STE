@@ -35,9 +35,9 @@ MongoDB 8.0.34에서 [매뉴얼의 영화 세 편](https://www.mongodb.com/ko-kr
 `ordered: false`의 실행 기록과 같은 규칙으로 가능한 다른 경우를 비교한다. 앱이 보낸 순서는 그대로 두고, The Dark Knight가 13번을 먼저 쓴다고 가정했다.
 
 | 구분 | 이번 기록 | 다른 경우 |
-|---|---|---|
-| 13번 | Inception | The Dark Knight |
-| 14번 | Interstellar | Interstellar |
+|:---:|---|---|
+| `_id` 13 | Inception | The Dark Knight |
+| `_id` 14 | Interstellar | Interstellar |
 | 실패 | The Dark Knight | Inception |
 | 편수 | 두 편 | 두 편 |
 
