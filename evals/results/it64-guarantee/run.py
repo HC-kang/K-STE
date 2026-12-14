@@ -109,11 +109,12 @@ def collect(folder):
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows = [row for pair in pool.map(run_pair, jobs(cli)) for row in pair]
     validate(rows, cli)
-    save(folder / "data.json", {"cli": cli, "system": SYSTEM, "answers": rows})
+    base = "base_system" if STUDY == 66 else "system"
+    save(folder / "data.json", {"cli": cli, base: SYSTEM, "answers": rows})
 
 
 def blind(data):
-    if data["system"] != SYSTEM:
+    if data["base_system" if STUDY == 66 else "system"] != SYSTEM:
         raise ValueError("시스템 지침이 다르다.")
     rows = data["answers"]
     validate(rows, data["cli"])
@@ -129,6 +130,45 @@ def sheet(rows):
     }
 
 
+def decision(rows, findings):
+    """각 차수의 사전 기준을 적용한다. 한 편을 여러 번 세지 않는다."""
+    before, after = ARMS
+
+    def passed(arm, cases, model=None, conclusion=False):
+        return sum(
+            findings[key] == "통과" or (conclusion and "A" not in findings[key])
+            for key, row in rows.items()
+            if row["arm"] == arm and row["case"] in cases and (not model or row["alias"] == model)
+        )
+
+    movie = {"movie"}
+    rest = {row["case"] for row in rows.values()} - movie
+    old, new = (passed(arm, movie) for arm in ARMS)
+    answers = [passed(arm, movie, conclusion=True) for arm in ARMS]
+    print("movie conclusions", *answers)
+    print("movie all", old, new)
+    ok = new >= 2 * REPEATS - 1 and new >= old + 2
+    ok &= all(passed(after, movie, m) >= passed(before, movie, m) for m in MODELS)
+    if STUDY in (65, 66):
+        ok &= answers[1] == 2 * REPEATS
+    if STUDY == 66:
+        rewrites = {case for case in rest if case.startswith("S")}
+        rest -= rewrites
+        ok &= passed(after, rewrites) >= passed(before, rewrites)
+        ok &= passed(after, {"mail"}) == 2
+        print("rewrite", *(passed(arm, rewrites) for arm in ARMS))
+    else:
+        rest -= {"why"}
+        ok &= passed(after, {"why"}) == 2
+        fixed = {"stable", "unknown"} if STUDY == 64 else {"fixed", "route"}
+        ok &= passed(after, fixed, conclusion=True) == 4
+        if STUDY == 65:
+            ok &= passed(after, {"only"}) == 2
+    print("other", *(passed(arm, rest) for arm in ARMS))
+    ok &= passed(after, rest) >= passed(before, rest)
+    return ok
+
+
 def report(folder):
     path = folder / "data.json"
     rows = blind(load(path))
@@ -138,8 +178,9 @@ def report(folder):
     counts = Counter()
     for key, row in rows.items():
         issues = review["findings"][key]
+        allowed = {"R"} if row["case"].startswith("S") else {"A", "G", "X"}
         if issues != "통과" and (
-            not isinstance(issues, dict) or not issues or set(issues) - {"A", "G", "X"}
+            not isinstance(issues, dict) or not issues or set(issues) - allowed
             or not all(isinstance(value, str) and value.strip() for value in issues.values())
         ):
             raise ValueError(f"미검수 또는 근거 누락. {key}")
@@ -150,6 +191,7 @@ def report(folder):
     for case in inputs()[1]:
         for model in MODELS:
             print(case, model, *(counts[case, model, arm] for arm in ARMS))
+    print("PASS" if decision(rows, review["findings"]) else "HOLD")
     return counts
 
 
