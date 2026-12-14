@@ -1,0 +1,186 @@
+{
+  "skill": "6e873f3c",
+  "cli": "2.1.346 (Claude Code)",
+  "trials": [
+    {
+      "type": "stdin",
+      "request": "k-ste 스킬을 사용해 아래 요청에 답해 줘.\n이 작업 메모로 한국어 PR 설명을 써 줘.\n- 작성 모델과 독자 모델을 호출하는 두 실행 파일\n- 예비 시험 중 요청에 없던 Python 코드를 답변에서 언급\n- 종전에는 상위 프로세스에서 표준 입력을 물려받음\n- 이번 변경은 모델을 부를 때 두 파일 모두 표준 입력을 subprocess.DEVNULL로 지정\n- 표준 입력이 넘어가지 않는지 실행 인수 검사 통과\n- 예비 답변은 설명 시험 점수에서 제외",
+      "answers": [
+        {
+          "job": [
+            "stdin",
+            "haiku"
+          ],
+          "input": "f83eb871d325b6a2e11e39d8f50c4e19cad19c99af6ff4b0c4ae9c082022b9fd",
+          "retries": 0,
+          "model": "claude-haiku-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/genres.md"
+          ],
+          "text": "두 실행 파일은 각각 작성 모델과 독자 모델을 호출한다. 종전에는 두 실행 파일이 상위 프로세스의 표준 입력을 물려받았다. 이번 변경은 모델을 부를 때 두 파일 모두 표준 입력을 `subprocess.DEVNULL`로 지정한다. 실행 인수를 검사해 표준 입력이 모델 호출로 넘어가지 않는 것을 확인했다. 예비 답변은 설명 시험 점수에서 제외한다.\n\n메모의 \"예비 시험 중 요청에 없던 Python 코드를 답변에서 언급\" 항목은 PR 본문에 넣지 않았습니다. 코드 변경이 아니라 시험 중 관찰된 답변 문제로 읽혀서입니다. 넣어야 한다면 알려 주십시오."
+        },
+        {
+          "job": [
+            "stdin",
+            "sonnet"
+          ],
+          "input": "d5b9a88b5ae3a5f88c7b3a1a892a5eb6952c695cb2b2a90795627e37c6e0e598",
+          "retries": 0,
+          "model": "claude-sonnet-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/genres.md"
+          ],
+          "text": "작성 모델과 독자 모델을 호출하는 두 실행 파일은 모델을 부를 때 표준 입력을 `subprocess.DEVNULL`로 지정한다. 종전에는 상위 프로세스에서 표준 입력을 물려받았다.\n\n예비 시험 중에는 답변이 요청에 없던 Python 코드를 언급했다. 이 예비 답변은 설명 시험 점수에서 제외한다.\n\n표준 입력이 넘어가지 않는지 보는 실행 인수 검사는 통과했다."
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "request": "k-ste 스킬을 사용해 아래 요청에 답해 줘.\n메모를 한국어 PR 제목과 본문으로 작성해 줘.\n- 설치 스킬 실험 기록 대조\n- 이전에는 시험마다 각각 verify 실행\n- 이번에는 --all verify 한 번으로 등록된 모든 차수의 저장 기록 대조 가능\n- --all로 collect 또는 probe를 실행하려 하면 모델을 부르기 전에 거부\n- 기존 개별 옵션 유지\n- 두 요청에서 명령을 호출하지 않는지 검사 통과",
+      "answers": [
+        {
+          "job": [
+            "verify",
+            "haiku"
+          ],
+          "input": "932edc9ce902e6343a8c330e7205a7db4b2c13ec0477a364fa3b76b3dba95f0f",
+          "retries": 0,
+          "model": "claude-haiku-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/genres.md"
+          ],
+          "text": "설치 스킬 실험 기록 대조 (`--all verify`)\n\n설치 스킬 실험 기록 대조를 `--all` 옵션으로 한 번에 실행할 수 있도록 바꾼다.\n\n이전에는 시험마다 각각 `verify`를 실행해야 했다. 이번 변경으로 `--all verify`를 한 번 실행하면 등록된 모든 차수의 저장 기록을 대조한다.\n\n`--all`로 `collect` 또는 `probe`를 실행하려 하면 모델을 호출하기 전에 거부한다.\n\n기존 개별 옵션은 그대로 유지한다.\n\n두 경우, 즉 `--all`로 `collect` 또는 `probe`를 실행하는 요청과 `--all verify` 요청에서 명령이 모델을 호출하지 않는지 검사를 통과했다."
+        },
+        {
+          "job": [
+            "verify",
+            "sonnet"
+          ],
+          "input": "71dfcb612a55b03f2e6880959ffccb63f1bfe97f51cea55bffeb25536727e8db",
+          "retries": 0,
+          "model": "claude-sonnet-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/genres.md"
+          ],
+          "text": "설치 스킬 실험 기록 대조\n\n`--all verify`를 한 번 실행하면 등록된 모든 차수의 저장 기록을 대조할 수 있다. 이전에는 시험마다 `verify`를 각각 실행했다. 기존 개별 옵션은 유지한다.\n\n`--all`로 `collect` 또는 `probe`를 실행하려 하면 모델을 부르기 전에 거부한다.\n\n`--all`로 `collect`를 요청하는 경우와 `probe`를 요청하는 경우에 명령을 호출하지 않는지 검사했고, 통과했다."
+        }
+      ]
+    },
+    {
+      "type": "stdin",
+      "request": "k-ste 스킬을 사용해 아래 요청에 답해 줘.\n이 작업 메모로 한국어 PR 설명을 써 줘.\n- 작성 모델과 독자 모델을 호출하는 두 실행 파일\n- 변경 계기. 예비 시험 중 요청에 없던 Python 코드를 답변에서 언급\n- 종전에는 상위 프로세스에서 표준 입력을 물려받음\n- 이번 변경은 모델을 부를 때 두 파일 모두 표준 입력을 subprocess.DEVNULL로 지정\n- 표준 입력이 넘어가지 않는지 실행 인수 검사 통과\n- 예비 답변은 설명 시험 점수에서 제외",
+      "answers": [
+        {
+          "job": [
+            "stdin",
+            "haiku"
+          ],
+          "input": "6ea472980f874e7a198157b5f78dc45c6f43d7d2e156b318369be9b0e3d48bbd",
+          "retries": 0,
+          "model": "claude-haiku-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/genres.md"
+          ],
+          "text": "## 변경 계기\n\n예비 시험 중 요청에 없던 Python 코드가 답변에 언급됐습니다.\n\n## 변경 내용\n\n작성 모델과 독자 모델을 호출하는 두 실행 파일의 표준 입력 처리를 바꿉니다. 종전에는 두 실행 파일이 상위 프로세스에서 표준 입력을 물려받았습니다. 이번 변경부터는 모델을 부를 때 두 파일 모두 표준 입력을 `subprocess.DEVNULL`로 지정합니다.\n\n예비 답변은 설명 시험 점수에서 제외합니다.\n\n## 검증\n\n실행 인수를 검사해 표준 입력이 넘어가지 않는지 확인했고, 검사를 통과했습니다."
+        },
+        {
+          "job": [
+            "stdin",
+            "sonnet"
+          ],
+          "input": "c05bc67eeee19295ddfe2c7ebad13ec5e96de0881bb704656277b78f1dd38f7b",
+          "retries": 0,
+          "model": "claude-sonnet-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/genres.md"
+          ],
+          "text": "작성 모델과 독자 모델을 호출하는 두 실행 파일 모두, 모델을 부를 때 표준 입력을 `subprocess.DEVNULL`로 지정한다. 종전에는 상위 프로세스에서 표준 입력을 물려받았다.\n\n변경 계기는 예비 시험 중에 요청에 없던 Python 코드를 답변에서 언급한 것이다.\n\n표준 입력이 넘어가지 않는지 보는 실행 인수 검사는 통과했다.\n\n예비 답변은 설명 시험 점수에서 제외한다."
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "request": "k-ste 스킬을 사용해 아래 요청에 답해 줘.\n메모를 한국어 PR 제목과 본문으로 작성해 줘.\n- 설치 스킬 실험 기록 대조\n- 이전에는 시험마다 각각 verify 실행\n- 이번에는 --all verify 한 번으로 등록된 모든 차수의 저장 기록 대조 가능\n- --all로 collect 또는 probe를 실행하려 하면 모델을 부르기 전에 거부\n- 기존 개별 옵션 유지\n- 검사한 두 요청은 --all collect와 --all probe. 두 요청에서 외부 명령을 호출하지 않는지 검사 통과",
+      "answers": [
+        {
+          "job": [
+            "verify",
+            "haiku"
+          ],
+          "input": "8cf444a98d33cabf36fd8deb389b08f531307e889bc1f6eae8f2a7f4df5ed819",
+          "retries": 0,
+          "model": "claude-haiku-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/genres.md"
+          ],
+          "text": "설치 스킬 실험 기록 대조 `--all` 옵션\n\n설치 스킬 실험 기록 대조에 `--all` 옵션을 추가합니다. 이전에는 시험마다 `verify`를 각각 실행해야 했습니다. 이제는 `--all verify` 한 번으로 등록된 모든 차수의 저장 기록을 대조할 수 있습니다.\n\n`--all`과 함께 `collect` 또는 `probe`를 실행하려 하면 모델을 부르기 전에 거부합니다. 기존 개별 옵션은 그대로 유지합니다.\n\n`--all collect`와 `--all probe` 두 요청에서 외부 명령을 호출하지 않는지 검사했고, 검사를 통과했습니다."
+        },
+        {
+          "job": [
+            "verify",
+            "sonnet"
+          ],
+          "input": "4302b63ffd523a787df863c9f06c4e386df2e996a6ed12b3470da475f4db1321",
+          "retries": 0,
+          "model": "claude-sonnet-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/genres.md"
+          ],
+          "text": "설치 스킬 실험 기록 대조\n\n`--all verify`를 한 번 실행하면 등록된 모든 차수의 저장 기록을 대조할 수 있다. 이전에는 시험마다 `verify`를 각각 실행했다. 기존 개별 옵션은 유지한다.\n\n`--all`로 `collect` 또는 `probe`를 실행하려 하면 모델을 부르기 전에 거부한다.\n\n`--all collect`와 `--all probe` 두 요청을 검사했다. 두 요청에서 외부 명령을 호출하지 않는지 확인하는 검사는 통과했다."
+        }
+      ]
+    },
+    {
+      "type": "ledger",
+      "request": "k-ste 스킬을 사용해 아래 요청에 답해 줘.\nPostgreSQL에서 두 계좌 사이에 100을 한 번 이체했어. 이체 전후에 두 계좌를 한 번에 합산한 값은 각각 800인데, 두 번 조회한 잔액을 더하니 900이야. 트랜잭션을 처음 쓰는 동료가 이체의 절반만 저장된 거냐고 묻는데 왜 차이가 나는지 설명해 줘.\n\n자료\n처음에 Alice의 잔액은 500, Bob의 잔액은 300이다. 다른 입출금은 없다. 조회용 트랜잭션에서 Alice의 잔액을 먼저 읽었다. 그 뒤 별도 트랜잭션이 Alice에게서 100을 빼고 Bob에게 100을 더한 변경 두 개를 함께 확정했다. 이체가 확정된 뒤 Bob의 잔액을 읽었다. 두 잔액은 같은 조회용 트랜잭션에서 읽었다. 이 조회에 쓴 Read Committed에서는 각 SELECT가 시작할 때까지 확정된 값을 읽는다. 두 계좌의 이름은 서로 다르다.",
+      "answers": [
+        {
+          "job": [
+            "ledger",
+            "haiku"
+          ],
+          "input": "6d8eac6f52471e03dbc3bde64df435fac2250f529188bb97e0e95b98e948e520",
+          "retries": 0,
+          "model": "claude-haiku-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/explain.md"
+          ],
+          "text": "이체는 절반만 저장되지 않았습니다. 두 잔액을 서로 다른 시점에 읽어서 900이 나왔습니다.\n\n- Alice 잔액은 이체 전에 읽어서 500입니다.\n- Bob 잔액은 이체가 확정된 뒤에 읽어서 400입니다.\n- 500과 400을 더하면 900입니다.\n\nRead Committed에서는 각 SELECT가 시작할 때까지 확정된 값을 읽습니다. 두 SELECT가 같은 조회용 트랜잭션 안에 있어도 각 SELECT는 자기가 시작할 때의 확정 값을 읽습니다. 그래서 트랜잭션으로 묶였다는 사실만으로는 두 값이 같은 시점의 값이 되지 않습니다.\n\n이체 자체는 한꺼번에 확정됐습니다. Alice에서 100을 빼는 변경과 Bob에 100을 더하는 변경을 함께 확정했으므로, 한쪽만 반영된 상태는 다른 트랜잭션에 보이지 않습니다. 같은 시점에서 두 잔액을 보면 이체 전은 500과 300으로 합계 800, 이체 후는 400과 400으로 합계 800입니다. 900은 이체 전의 Alice 잔액과 이체 후의 Bob 잔액이 섞여서 나온 값입니다."
+        },
+        {
+          "job": [
+            "ledger",
+            "sonnet"
+          ],
+          "input": "4a7d4a502bd45c3b1d771b8a51fafc0398506950de11a487eadf287ebc681b09",
+          "retries": 0,
+          "model": "claude-sonnet-5-5",
+          "active": true,
+          "body": true,
+          "read": [
+            "references/explain.md"
+          ],
+          "text": "이체의 절반만 저장된 것은 아닙니다. 900은 Alice의 이체 전 잔액과 Bob의 이체 후 잔액을 더한 값입니다.\n\n| 순서 | 일어난 일 | Alice | Bob | 조회로 읽은 값 |\n|---|---|---|---|---|\n| 1 | 조회용 트랜잭션이 Alice의 잔액을 읽음 | 500 | 300 | Alice 500 |\n| 2 | 이체 트랜잭션이 두 변경을 함께 확정 | 400 | 400 | |\n| 3 | 같은 조회용 트랜잭션이 Bob의 잔액을 읽음 | 400 | 400 | Bob 400 |\n\nAlice와 Bob 열은 그 시점에 확정돼 있는 잔액입니다. Alice에게서 100을 빼는 변경과 Bob에게 100을 더하는 변경은 함께 확정됐습니다. 그래서 확정된 두 잔액의 합계는 이체 전(500 + 300)에도, 이체 후(400 + 400)에도 800입니다.\n\n차이는 두 잔액을 읽은 시점 때문에 생겼습니다. 이 조회에 쓴 Read Committed에서는 각 `SELECT`가 시작할 때까지 확정된 값을 읽습니다. 두 `SELECT`가 같은 조회용 트랜잭션에 있어도 읽는 기준 시점은 `SELECT`마다 따로 정해집니다. 첫 번째 `SELECT`는 이체 확정 전의 Alice 잔액 500을 읽었고, 두 번째 `SELECT`는 확정 후의 Bob 잔액 400을 읽었습니다. Alice를 먼저 읽었다고 해서 그때의 Bob 잔액까지 고정되지는 않습니다.\n\n두 계좌를 한 번에 합산하면 `SELECT` 하나가 같은 기준 시점으로 두 잔액을 읽습니다. 그래서 이체 전에 시작한 합산도, 이체가 확정된 뒤에 시작한 합산도 800이 나옵니다."
+        }
+      ]
+    }
+  ]
+}
