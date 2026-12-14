@@ -4,7 +4,7 @@
 
 | 확인할 내용 | 자료 |
 |---|---|
-| 설치한 스킬이 새 설명에 필요한 근거를 남기는가 | [설치판 비교 기록](results/NOTES.md#70-86차-설치한-스킬이-독자에게-남긴-계산과-추론), [단계별 상태](results/it75-state/RESULTS.md) |
+| 설치한 스킬이 새 설명에 필요한 근거를 남기는가 | [설치판 비교 기록](results/NOTES.md#70-87차-설치한-스킬이-독자에게-남긴-계산과-추론), [단계별 상태](results/it75-state/RESULTS.md) |
 | 같은 영화 예제에서 지침만 바꾸면 무엇이 달라지는가 | [실제 답변 여덟 편](../examples/insert-many/compare.md), [62차 검수](results/it62-movies/RESULTS.md) |
 | 이번 결과를 다음에도 보장한다고 단정하는가 | [영화 저장 순서 대조](../examples/insert-many/README.md#같은-입력-두-가지-결과), [64-68차 검수](results/NOTES.md#64-68차-실행-기록과-보장-범위) |
 | MongoDB 예시를 읽고 Azure의 규칙을 혼동하는가 | [69차 참고 자료 검수](results/it69-references/RESULTS.md) |
