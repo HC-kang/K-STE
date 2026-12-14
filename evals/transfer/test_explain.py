@@ -143,7 +143,7 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        for number, size in [(76, 8), (77, 16), (78, 20)]:
+        for number, size in [(76, 8), (77, 16), (78, 20), (79, 20)]:
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
                 study["select_study"](number, extra=True)
