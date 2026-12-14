@@ -248,6 +248,7 @@ class Publication(unittest.TestCase):
             ("it64-guarantee", [], r"movie conclusions 5 8\nmovie all 5 6\nother 8 10\nHOLD"),
             ("it64-guarantee", ["--split"], r"movie conclusions 10 11\nmovie all 9 11\nother 9 12\nHOLD"),
             ("it64-guarantee", ["--review"], r"simple 1 2 7\ndetail 1 4 9\nHOLD"),
+            ("it64-guarantee", ["--grouped"], r"movie conclusions 10 10\nmovie all 6 7\nother 16 18\nHOLD"),
         ):
             run = ROOT.parent / "results" / folder / "run.py"
             output = subprocess.check_output([sys.executable, str(run), *options, "report"], text=True)

@@ -57,7 +57,17 @@
 
 ## 이번 기록과 다음 실행을 검수할 때
 
-[64차 이후의 수집기](evals/results/it64-guarantee/run.py)에서 `sheet`는 판과 모델을 가린 검수표를 만든다. 아래 예는 65차다. 64차는 `--split`을 빼고, 66차는 `--skill`로, 67차는 `--review`로 바꾼다. 66차는 [기준 커밋](https://github.com/HC-kang/K-STE/tree/9468811d)이 있어야 한다.
+[64-68차의 수집기](evals/results/it64-guarantee/run.py)에서 `sheet`는 판과 모델을 가린 검수표를 만든다. 아래 예는 65차다. 다른 실험을 보려면 `--split` 자리에 표의 옵션을 넣는다.
+
+| 비교 | 옵션 |
+|---|---|
+| [64차. 반례를 찾는 지침](evals/results/it64-guarantee/PREREG.md) | 옵션 생략 |
+| [65차. 기록과 예측을 나누는 지침](evals/results/it65-record/PREREG.md) | `--split` |
+| [66차. 스킬 본문의 K6](evals/results/it66-k6/PREREG.md) | `--skill` |
+| [67차. 검수 요청](evals/results/it67-review/PREREG.md) | `--review` |
+| [68차. 질문과 자료의 구성](evals/results/it68-input/PREREG.md) | `--grouped` |
+
+66차는 [기준 커밋](https://github.com/HC-kang/K-STE/tree/9468811d)이 있어야 한다. 68차의 검수표에는 같은 문제의 두 판에 원래 질문과 자료를 제시한다. 입력 형식과 답변의 표 형식은 채점하지 않는다.
 
 1. 다음 명령으로 새 검수표를 만든다.
 
@@ -88,13 +98,15 @@ python3 evals/results/it59-contrast/run.py --scope report
 python3 evals/results/it59-contrast/run.py --install report
 python3 evals/results/it64-guarantee/run.py report
 python3 evals/results/it64-guarantee/run.py --split report
+python3 evals/results/it64-guarantee/run.py --review report
+python3 evals/results/it64-guarantee/run.py --grouped report
 python3 examples/insert-many/check.py
 git diff --check
 ```
 
 이 검사는 도구와 저장한 응답을 검증한다. 새로 쓴 글의 의미가 맞는지, 사람이 이해했는지는 별도로 검증해야 한다.
 
-기준 커밋이 있는 Git 저장소에서는 59-61차 명령의 `report`를 `verify`로 바꾸면 비교에 사용한 지침, 자료, 호출 순서와 사전 등록을 복원해 기록한 해시값과 대조한다. 모델을 호출하는 명령은 `collect`뿐이다.
+기준 커밋이 있는 Git 저장소에서는 59-61차 명령의 `report`를 `verify`로 바꾸면 비교에 사용한 지침, 자료, 호출 순서와 사전 등록을 복원해 기록한 해시값과 대조한다. 66차는 `python3 evals/results/it64-guarantee/run.py --skill report`로 집계한다. 모델을 호출하는 명령은 `collect`뿐이다.
 
 HTML을 바꿀 때는 Chrome과 Playwright로 실제 사용 과정까지 확인할 수 있다. 아래 명령은 처음에 Playwright를 내려받을 수 있다. 검사는 브라우저의 네트워크를 끄고 임시 폴더에 만든 질문지를 사용한다. Chrome을 다른 경로에 설치했다면 `CHROME_BIN`에 실행 파일 경로를 지정한다.
 

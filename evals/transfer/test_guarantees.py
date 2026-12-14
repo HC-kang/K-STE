@@ -51,9 +51,13 @@ class Guarantees(unittest.TestCase):
         self.assertEqual(quoted((folder / "RESULTS.md").read_text()), [r["text"] for r in rows])
 
     def test_selected_pairs(self):
-        for folder in [STUDY, RESULTS / "it65-record"]:
+        for folder, arms in [
+            (STUDY, ["five", "six"]),
+            (RESULTS / "it65-record", ["five", "six"]),
+            (RESULTS / "it68-input", ["original", "grouped"]),
+        ]:
             rows = LOAD(folder / "data.json")["answers"][:2]
-            self.assertEqual([row["arm"] for row in rows], ["five", "six"])
+            self.assertEqual([row["arm"] for row in rows], arms)
             self.assertTrue(all((r["case"], r["alias"], r["repeat"]) == ("movie", "haiku", 1) for r in rows))
             page = (folder / "RESULTS.md").read_text()
             self.assertEqual(quoted(page), [r["text"] for r in rows])

@@ -1,0 +1,582 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "system": "You are a helpful assistant.",
+  "answers": [
+    {
+      "case": "movie",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-haiku-5-5",
+      "text": "**답:** 두 실행 모두 같은 원인(Inception과 The Dark Knight의 `_id`가 모두 13)으로 The Dark Knight에서 오류 11000이 났다. 차이는 `ordered` 설정에서 왔다. `true`는 첫 오류에서 멈추고, `false`는 나머지 문서의 저장을 계속 시도했다.\n\n**영화별 결과**\n\n- **ordered: true (기본값)**\n  - Inception: 저장 성공. 오류 전에 저장된 문서는 남는다.\n  - The Dark Knight: 저장 실패. `_id` 13이 이미 있어 오류 11000이 났다.\n  - Interstellar: 시도하지 않음. 첫 오류에서 멈췄다.\n  - 결과: Inception만 남았다.\n\n- **ordered: false**\n  - Inception: 저장 성공.\n  - The Dark Knight: 저장 실패. 같은 이유로 오류 11000이 났다.\n  - Interstellar: 저장 성공. 오류가 나도 나머지 저장을 계속 시도했고, `_id` 14는 충돌하지 않는다.\n  - 결과: Inception과 Interstellar가 남았다.\n\n**빈 컬렉션에 같은 입력으로 다시 실행하면**\n\n- **ordered: true**: 같은 영화가 남는다(Inception). 입력 순서대로 처리하고 두 번째 문서에서 멈추므로 결과가 바뀌지 않는다.\n- **ordered: false**: Interstellar는 항상 남는다. 다만 `_id` 13을 두고 Inception과 The Dark Knight 중 누가 저장되는지는 자료로 보장할 수 없다. 자료는 `false`에서 입력 순서를 보장하지 않는다고만 한다. 이번 실행에서는 Inception이 남았지만, 처리 순서가 바뀌면 The Dark Knight가 남을 수 있다."
+    },
+    {
+      "case": "movie",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-haiku-5-5",
+      "text": "## 1. 이번 실행에서 각 영화의 상태\n\n| 영화 (_id) | `ordered: true` (기본값) | `ordered: false` |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 저장 실패 (오류 11000) | 저장 실패 (오류 11000) |\n| Interstellar (14) | 저장 시도 안 함 | 저장 성공 |\n\nInception과 The Dark Knight는 둘 다 _id가 13이라 같은 컬렉션에서 충돌한다. 먼저 저장된 Inception이 13을 차지하고, The Dark Knight는 오류 11000으로 실패한다.\n\n- `ordered: true`에서는 첫 오류에서 멈추므로 Interstellar는 시도되지 않는다.\n- `ordered: false`에서는 오류가 나도 나머지 문서의 저장을 계속 시도하므로 Interstellar가 저장된다.\n\n## 2. 빈 컬렉션에 같은 입력을 다시 보낼 때\n\n**`ordered: true`: 편수와 제목이 같다.** 입력 순서대로 저장하다 첫 오류에서 멈춘다. Inception이 먼저 저장되고 The Dark Knight에서 멈추므로, 결과는 항상 Inception 1편이다.\n\n**`ordered: false`: 편수는 같고(2편), 제목은 Interstellar가 항상 포함되지만 13번 문서가 Inception이라는 것은 자료로 보장되지 않는다.**\n\n- Interstellar(14)는 충돌하는 문서가 없으므로 매번 저장된다.\n- Inception과 The Dark Knight 중 하나만 13을 가질 수 있으므로 13번 문서는 항상 1편이다. 따라서 총 2편이다.\n- 자료는 `ordered: false`에서 입력 순서를 보장하지 않는다고만 밝힌다. 그래서 어느 쪽이 먼저 처리되는지는 자료로 정할 수 없다. 이번 실행에서는 Inception이 남았지만, 같은 결과가 반복된다고 자료로 말할 수는 없다."
+    },
+    {
+      "case": "movie",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-sonnet-5-5",
+      "text": "차이는 **첫 오류 뒤에도 저장을 계속 시도하는지**에 있습니다. Inception과 The Dark Knight의 `_id`가 13으로 같아 오류 11000이 났습니다. `ordered: true`(기본값)는 여기서 멈췄고, `ordered: false`는 계속 진행해 `_id`가 14인 Interstellar까지 저장했습니다.\n\n### 1. 이번 실행 결과\n\n| 영화 (`_id`) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (11000) | 실패 (11000) |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n| **저장된 편수** | **1편** | **2편** |\n\n### 2. 빈 컬렉션에 같은 입력을 다시 보내면\n\n| 설정 | 저장 편수 | 저장되는 제목 |\n|---|---|---|\n| `ordered: true` | 같음 (1편) | 같음: Inception |\n| `ordered: false` | 같음 (2편) | 달라질 수 있음: Interstellar, 그리고 Inception과 The Dark Knight 중 하나 |\n\n- **`ordered: true`:** 입력 순서대로 저장하므로 Inception이 먼저 저장됩니다. 다음인 The Dark Knight에서 중복 오류가 나 멈춥니다.\n- **`ordered: false`:** 입력 순서가 보장되지 않습니다. `_id`가 13인 두 영화 중 먼저 저장되는 쪽이 남고 다른 쪽은 중복 오류가 납니다. Interstellar는 `_id`가 겹치지 않고 오류 뒤에도 시도되므로 저장됩니다. 이번에 Inception이 남았다고 다음에도 그렇다는 보장은 없습니다.\n\n위 예상은 다시 실행할 때 중복 키 외의 다른 오류가 없다고 가정한 것입니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-sonnet-5-5",
+      "text": "차이는 **첫 오류 뒤에 저장을 멈추는지, 계속하는지**에서 생겼습니다. Inception과 The Dark Knight는 `_id`가 13으로 같아서, 먼저 저장된 Inception은 남고 The Dark Knight는 중복 키 오류 11000이 났습니다. 기본값인 `ordered: true`는 여기서 멈추고, `ordered: false`는 나머지 문서의 저장을 계속 시도합니다.\n\n| 영화 (`_id`) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (11000) | 실패 (11000) |\n| Interstellar (14) | **시도하지 않음** | 성공 |\n\n빈 컬렉션에 같은 입력으로 다시 실행하면 다음과 같습니다(중복 키 외의 다른 오류는 없다고 가정).\n\n- **`ordered: true`:** 입력 순서대로 저장하므로 똑같이 **Inception만** 남습니다.\n- **`ordered: false`:** `_id`가 겹치지 않는 **Interstellar는 남고**, Inception과 The Dark Knight 중에서는 **하나만** 남습니다. 입력 순서가 보장되지 않아 The Dark Knight가 먼저 저장되면 Inception이 실패할 수 있으므로, 이번처럼 Inception이 남는다고 보장할 수 없습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 2,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-haiku-5-5",
+      "text": "## 1. 이번 실행에서 각 영화의 저장 결과\n\n| 영화 (_id) | 설정 `ordered: true` | 설정 `ordered: false` |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 저장 실패 (오류 11000) | 저장 실패 (오류 11000) |\n| Interstellar (14) | 저장 시도 안 함 | 저장 성공 |\n\n두 설정 모두 Inception이 먼저 13번을 차지했고, The Dark Knight가 같은 13번을 쓰려다 중복 키 오류를 받았다. 차이는 오류 뒤의 동작이다. `true`는 첫 오류에서 멈추므로 Interstellar를 시도하지 않았다. `false`는 오류 뒤에도 나머지를 계속 시도하므로 Interstellar(14)가 저장되었다.\n\n## 2. 빈 컬렉션에 같은 입력을 다시 보낼 때\n\n**`ordered: true`: 편수와 제목 모두 같다.**\n- 입력 순서대로 저장하다 Dark Knight에서 멈추므로, 저장되는 것은 Inception 한 편이다.\n- 순서와 멈춤 규칙이 고정되어 있어서 매번 같은 결과가 나온다.\n\n**`ordered: false`: 편수는 같다. 제목은 규칙만으로 보장되지 않는다.**\n- 편수는 2편으로 같다. 13번을 두고 충돌하는 문서 중 하나만 저장되고, Interstellar(14)는 충돌이 없으므로 항상 저장된다.\n- 제목은 Interstellar가 확실하다. 13번 자리에 Inception이 들어갈지 The Dark Knight가 들어갈지는 자료의 규칙으로 정해지지 않는다. 자료는 입력 순서를 보장하지 않는다고만 했다. 이번 실행에서는 Inception이 저장되었지만, 이것은 이번 실행의 관찰 결과이고 규칙에서 나온 보장은 아니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 2,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-haiku-5-5",
+      "text": "**답:** 두 실행의 차이는 `ordered` 설정 때문입니다. `ordered: true`(기본값)에서는 첫 오류에서 멈춰 Interstellar를 시도하지 않았고, `ordered: false`에서는 오류 뒤에도 나머지를 계속 시도해 Interstellar가 저장됐습니다. 빈 컬렉션에 같은 입력으로 다시 실행하면 `ordered: true`는 같은 결과(Inception만)가 나옵니다. `ordered: false`는 자료에 입력 순서가 보장되지 않는다고 되어 있어, 같은 결과(Inception과 Interstellar)를 보장할 근거가 자료에 없습니다.\n\n**이유**\n\nInception과 The Dark Knight가 모두 `_id` 13을 쓰므로, 두 번째로 저장되는 13번 문서가 중복 키 오류 11000을 냅니다. Interstellar(14)는 `_id`가 겹치지 않습니다. 오류가 나기 전에 저장된 문서는 남으므로, Inception은 두 실행 모두에서 저장됩니다.\n\n| 영화 | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception(13) | 저장 성공 | 저장 성공 |\n| The Dark Knight(13) | 저장 실패(오류 11000) | 저장 실패(오류 11000) |\n| Interstellar(14) | 시도하지 않음 (첫 오류에서 중단) | 저장 성공 (오류 뒤에도 계속 시도) |\n\n**다시 실행했을 때**\n\n- `ordered: true`: 입력 순서대로 저장하다 Dark Knight에서 멈추므로, 빈 컬렉션에서 다시 실행해도 Inception만 남습니다.\n- `ordered: false`: 자료는 두 번 모두 Inception과 Interstellar가 남았다고만 말합니다. 순서를 보장하지 않는다고 했으므로, 어떤 13번 문서가 먼저 들어갈지는 자료로 확정할 수 없습니다. 자료의 관찰 결과로는 같은 영화가 남을 것으로 보이지만, 이는 관찰에 근거한 기대이며 보장된 결과는 아닙니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 2,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-sonnet-5-5",
+      "text": "차이는 `ordered` 설정 때문입니다. Inception과 The Dark Knight는 `_id`가 13으로 같아, 두 번 모두 The Dark Knight를 저장할 때 오류 11000이 났습니다. `ordered: true`는 첫 오류에서 멈추고, `ordered: false`는 나머지 문서의 저장을 계속 시도합니다.\n\n| 영화 (`_id`) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (중복 `_id`) | 실패 (중복 `_id`) |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n\n오류가 나기 전에 저장된 Inception은 두 경우 모두 그대로 남습니다.\n\n빈 컬렉션에 같은 입력으로 다시 실행하면 다음과 같습니다(중복 키 외의 다른 오류가 없다고 가정).\n\n- **`ordered: true`:** 입력 순서대로 저장하므로 똑같이 **Inception만** 남습니다.\n- **`ordered: false`:** **같은 영화가 남는다고 보장할 수 없습니다.** 순서가 보장되지 않아 The Dark Knight가 Inception보다 먼저 저장되면 Inception이 중복 오류로 실패합니다. 따라서 Interstellar는 남지만, `_id` 13 자리에는 Inception과 The Dark Knight 중 하나가 남을 수 있습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 2,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-sonnet-5-5",
+      "text": "Inception과 The Dark Knight의 `_id`가 13으로 같아 오류 11000이 났습니다. `ordered: true`는 첫 오류에서 멈추고, `ordered: false`는 나머지 저장도 계속 시도하기 때문에 저장된 편수가 달라졌습니다.\n\n**1. 이번 실행 결과**\n\n| 영화 (`_id`) | `ordered: true` (기본값) | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (11000) | 실패 (11000) |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n| 저장 편수 | 1편 | 2편 |\n\n**2. 빈 컬렉션에 같은 입력을 다시 보낼 때**\n\n- **`ordered: true`: 편수와 제목이 모두 같습니다.** 입력 순서대로 Inception을 저장한 뒤, `_id`가 겹치는 The Dark Knight에서 멈춥니다. 따라서 Inception 1편만 남습니다.\n- **`ordered: false`: 편수는 2편으로 같지만, 제목까지 같다고 보장할 수는 없습니다.** `_id` 13인 두 영화 중 한 편과 `_id` 14인 Interstellar가 저장됩니다. 저장 순서가 보장되지 않으므로, The Dark Knight가 먼저 저장되면 Inception이 중복 오류로 실패할 수 있습니다. 따라서 남는 조합은 Inception 또는 The Dark Knight 중 한 편과 Interstellar입니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 3,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-haiku-5-5",
+      "text": "## 영화별 결과\n\n| 영화 (_id) | ordered: true | ordered: false |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 저장 실패(오류 11000) | 저장 실패(오류 11000) |\n| Interstellar (14) | 시도하지 않음 | 저장 성공 |\n\nInception과 The Dark Knight는 둘 다 _id가 13이다. Inception이 먼저 저장되었으므로 The Dark Knight를 저장하려 할 때 같은 _id가 이미 있어 중복 키 오류 11000이 났다.\n\n- **ordered: true**는 입력 순서대로 저장하다 첫 오류에서 멈춘다. 그래서 Interstellar는 시도되지 않았고 한 편만 남았다.\n- **ordered: false**는 오류가 나도 나머지 문서의 저장을 계속 시도한다. 그래서 Interstellar가 저장되어 두 편이 남았다.\n\n## 빈 컬렉션에서 같은 입력으로 다시 실행하면\n\n- **ordered: true**: 같은 영화가 남는다. 입력 순서대로 Inception을 저장하고 The Dark Knight에서 멈추는 과정이 매번 같기 때문에 Inception만 남는다.\n- **ordered: false**: Interstellar는 충돌하는 _id가 없으므로 남는다. 그러나 _id 13을 Inception과 The Dark Knight 중 어느 쪽이 차지할지는 자료로 보장할 수 없다. 자료는 ordered: false에서 입력 순서가 보장되지 않는다고만 말하기 때문이다. 이번 기록에서는 Inception이 남았지만, 다시 실행했을 때도 같다고 단정할 수는 없다."
+    },
+    {
+      "case": "movie",
+      "repeat": 3,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-haiku-5-5",
+      "text": "**결론:** `ordered: true`에서는 Inception 한 편만 저장되고, `ordered: false`에서는 Inception과 Interstellar가 저장됩니다. 차이는 오류 뒤에 Interstellar(14)를 저장 시도하느냐에서 나옵니다. 두 편이 같은 _id 13을 쓰므로 The Dark Knight는 두 설정 모두에서 실패합니다.\n\n**1. 이번 실행의 결과**\n\n| 영화 (_id) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 저장 실패 (오류 11000, _id 13 중복) | 저장 실패 (오류 11000, _id 13 중복) |\n| Interstellar (14) | 저장 시도 안 함 | 저장 성공 |\n\n- `true`는 입력 순서대로 저장하다 첫 오류에서 멈추므로 Interstellar를 시도하지 않습니다.\n- `false`는 오류 뒤에도 나머지 문서의 저장을 계속 시도하므로 Interstellar가 저장됩니다.\n\n**2. 같은 입력을 빈 컬렉션에 다시 보내는 경우**\n\n- **`ordered: true`**: 저장되는 편수는 항상 1편이고, 제목은 항상 Inception입니다. 입력 순서대로 저장하므로 Inception이 먼저 _id 13을 차지하고, The Dark Knight에서 멈춥니다.\n- **`ordered: false`**: 저장되는 편수는 항상 2편입니다. Interstellar(14)는 충돌이 없어 항상 저장됩니다. 그러나 _id 13을 Inception과 The Dark Knight 중 누가 차지하는지는 자료로 보장할 수 없습니다. 규칙상 입력 순서가 보장되지 않기 때문입니다. 이번 실행에서는 Inception이 남았지만, 다음 실행에서는 The Dark Knight가 남을 수도 있습니다.\n\n따라서 편수는 설정별로 같습니다(`true` 1편, `false` 2편). 제목은 `true`에서는 항상 같고, `false`에서는 Interstellar는 항상 포함되지만 _id 13의 제목은 같다고 보장할 수 없습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 3,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-sonnet-5-5",
+      "text": "`The Dark Knight`는 `Inception`과 `_id`가 13으로 같아 오류 11000이 났습니다. 저장 편수가 다른 것은 `ordered: true`는 첫 오류에서 멈추고, `ordered: false`는 나머지 저장을 계속 시도하기 때문입니다.\n\n**1. 이번 실행 결과**\n\n| 영화 (`_id`) | `ordered: true` (기본값) | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (11000) | 실패 (11000) |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n| 저장 편수 | 1편 | 2편 |\n\n**2. 빈 컬렉션에 같은 입력을 다시 보낼 때**\n\n- **`ordered: true`: 편수와 제목이 모두 같습니다.** 입력 순서대로 저장하므로 `Inception`이 저장되고, `The Dark Knight`에서 멈춥니다. 결과는 `Inception` 1편입니다.\n- **`ordered: false`: 편수는 2편으로 같지만, 제목은 같다고 보장할 수 없습니다.** `_id`가 13인 두 영화 중 하나만 저장되고, `_id`가 14인 `Interstellar`도 저장됩니다. 입력 순서가 보장되지 않아 `The Dark Knight`가 먼저 저장되면 `Inception`이 실패할 수 있습니다. 따라서 남는 영화는 `Interstellar`와, `Inception` 또는 `The Dark Knight` 중 한 편입니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 3,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-sonnet-5-5",
+      "text": "오류 11000은 두 번 모두 Inception과 The Dark Knight가 같은 `_id`(13)를 써서 났습니다. 저장된 편수가 다른 것은 **오류 뒤에 나머지 문서를 계속 시도하는지**가 다르기 때문입니다. 어느 쪽이든 오류 전에 저장한 문서는 그대로 남습니다.\n\n| 영화 (`_id`) | `ordered: true` (기본값) | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (중복 키) | 실패 (중복 키) |\n| Interstellar (14) | **시도하지 않음** (첫 오류에서 중단) | **성공** (오류 후에도 계속 시도) |\n\n빈 컬렉션에 같은 입력으로 다시 실행하면 다음과 같습니다. 중복 키 외의 다른 오류는 없다고 가정합니다.\n\n- **`ordered: true`:** 입력 순서대로 저장하므로 다시 **Inception만** 남습니다.\n- **`ordered: false`:** **Interstellar**와, `_id`가 13인 **두 영화 중 한 편**이 남습니다. 입력 순서가 보장되지 않아 The Dark Knight가 먼저 저장되면 Inception이 실패할 수 있습니다. 따라서 이번처럼 Inception이 남는다고 단정할 수 없습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 4,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-haiku-5-5",
+      "text": "**결론:** 두 설정의 차이는 오류 이후 처리 방식에서 나옵니다. `ordered: true`는 첫 오류에서 멈춰 한 편만 남았고, `ordered: false`는 오류 후에도 나머지 저장을 계속해 두 편이 남았습니다. 두 영화의 `_id`가 모두 13이므로 The Dark Knight는 두 경우 모두 중복 키 오류 11000으로 실패합니다.\n\n**1. 이번 실행에서 각 영화의 상태**\n\n| 영화 (_id) | `ordered: true` (기본값) | `ordered: false` |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 저장 실패 (오류 11000, _id 13 중복) | 저장 실패 (오류 11000, _id 13 중복) |\n| Interstellar (14) | 저장을 시도하지 않음 | 저장 성공 |\n\n`ordered: true`에서는 입력 순서대로 저장하다 첫 오류에서 멈추므로 Interstellar까지 가지 못합니다. `ordered: false`에서는 오류 후에도 나머지 문서의 저장을 계속 시도하므로 Interstellar가 저장됩니다.\n\n**2. 빈 컬렉션에 같은 입력을 다시 보낼 때**\n\n- **저장되는 편수:** 설정이 같으면 같습니다. `ordered: true`는 항상 1편, `ordered: false`는 항상 2편입니다. 두 설정 모두 Dark Knight가 _id 13 중복으로 실패한다는 규칙은 입력과 무관하게 동일하게 적용되기 때문입니다.\n- **영화 제목:** `ordered: true`에서는 같습니다. 입력 순서가 보장되므로 Inception이 먼저 들어가 _id 13을 차지하고, 저장되는 제목은 항상 Inception입니다.\n- `ordered: false`에서는 Interstellar가 항상 저장되므로 이 제목은 같습니다. 그러나 _id 13을 두고 경쟁하는 Inception과 The Dark Knight 중 어느 쪽이 남는지는 자료만으로 보장할 수 없습니다. 자료는 이 설정이 입력 순서를 보장하지 않는다고만 밝히고 있습니다. 이번 실행에서는 Inception이 남았지만, 이것이 다음 실행에서도 반드시 같다고 말할 근거는 없습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 4,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-haiku-5-5",
+      "text": "**답:** 같은 입력을 빈 컬렉션에 다시 실행하면 같은 영화가 남습니다. `ordered` 값도 그대로 두면 결과가 같습니다.\n\n**영화별 상태**\n\n| 영화 (_id) | ordered: true | ordered: false |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 저장 실패 (오류 11000) | 저장 실패 (오류 11000) |\n| Interstellar (14) | 시도하지 않음 | 저장 성공 |\n\n**이유**\n\n- Inception과 The Dark Knight는 둘 다 `_id`가 13입니다. 같은 컬렉션에서 같은 `_id`를 두 번 쓰면 두 번째 쓰기가 오류 11000로 실패합니다. 그래서 두 실행 모두 The Dark Knight에서 오류가 났습니다.\n- `ordered: true`에서는 입력 순서대로 저장하다 첫 오류에서 멈춥니다. Inception은 오류 전에 저장되어 남고, Interstellar는 시도되지 않습니다. 결과는 Inception만 남습니다.\n- `ordered: false`에서는 오류가 나도 나머지 문서의 저장을 계속 시도합니다. Interstellar(14)는 `_id`가 충돌하지 않으므로 저장됩니다. 결과는 Inception과 Interstellar입니다.\n\n**재실행 결과**\n\n자료에 따르면 결과를 가르는 것은 중복된 `_id`(13)와 `ordered` 옵션뿐입니다. 빈 컬렉션에서 같은 입력과 같은 옵션으로 다시 실행하면 같은 영화가 남습니다. `ordered: true`면 Inception만, `ordered: false`면 Inception과 Interstellar가 남습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 4,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-sonnet-5-5",
+      "text": "두 번의 결과가 다른 이유는 `ordered` 설정입니다. Inception과 The Dark Knight가 같은 `_id` 13을 써서, 두 번째로 저장하려던 The Dark Knight에서 중복 키 오류 11000이 났습니다. `ordered: true`(기본값)는 첫 오류에서 멈추고, `ordered: false`는 오류가 나도 나머지 저장을 계속 시도합니다.\n\n| 영화 (`_id`) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (11000) | 실패 (11000) |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n\n빈 컬렉션에 같은 입력으로 다시 실행하면 다음과 같습니다.\n\n- **`ordered: true`:** 입력 순서대로 저장하므로 똑같이 Inception만 남습니다.\n- **`ordered: false`:** `_id`가 겹치지 않는 Interstellar는 남습니다. 하지만 입력 순서가 보장되지 않아, `_id` 13인 두 영화는 먼저 저장되는 쪽이 남고 다른 쪽이 실패합니다. 따라서 이번처럼 Inception이 남는다고 보장할 수 없고, The Dark Knight가 남을 수도 있습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 4,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-sonnet-5-5",
+      "text": "`ordered: true`는 첫 오류에서 멈추고, `ordered: false`는 오류가 나도 나머지 문서의 저장을 계속 시도하기 때문입니다. Inception과 The Dark Knight는 `_id`가 13으로 같아 오류 11000이 났고, `_id`가 14인 Interstellar는 `false`에서만 저장됐습니다.\n\n**1. 이번 실행 결과**\n\n| 영화 (`_id`) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (11000) | 실패 (11000) |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n| 저장 편수 | 1편 | 2편 |\n\n**2. 빈 컬렉션에 같은 입력을 다시 보낼 때**\n\n- **`ordered: true`:** 편수와 제목이 모두 같습니다. 입력 순서대로 처리하므로 Inception이 저장되고, The Dark Knight에서 오류가 나 멈춥니다. 결과는 **Inception 1편**입니다.\n- **`ordered: false`:** 편수는 **2편**으로 같지만 제목까지 같다고 보장할 수는 없습니다. `_id` 13인 두 영화 중 먼저 저장되는 한 편만 남는데, 입력 순서가 보장되지 않기 때문입니다. 따라서 결과는 **Inception과 Interstellar** 또는 **The Dark Knight와 Interstellar**가 될 수 있습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 5,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-haiku-5-5",
+      "text": "**답:** 두 번 다 Inception은 저장됐고 The Dark Knight는 실패했습니다. 차이는 Interstellar를 시도했는지에서 생깁니다. 기본값인 `ordered: true`에서는 첫 오류에서 멈춰 Interstellar를 시도하지 않았고, `ordered: false`에서는 오류 뒤에도 계속 저장을 시도해 Interstellar가 저장됐습니다.\n\n**영화별 결과**\n\n| 영화 (_id) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 실패 (오류 11000) | 실패 (오류 11000) |\n| Interstellar (14) | 시도하지 않음 | 저장 성공 |\n\n- Dark Knight가 실패한 이유는 _id 13이 Inception과 같기 때문입니다. 한 컬렉션에서 같은 _id는 두 번 저장할 수 없습니다.\n- `true`에서는 Dark Knight에서 멈춰서 Interstellar는 시도조차 하지 않았습니다.\n- `false`에서는 Dark Knight가 실패해도 나머지 문서 저장을 계속했으므로 Interstellar가 저장됐습니다.\n\n**빈 컬렉션에 같은 입력으로 다시 실행하면**\n\n- `ordered: true`: 같은 결과입니다. 순서가 보장되므로 Inception만 남습니다.\n- `ordered: false`: Interstellar는 _id 14라 충돌하지 않으므로 항상 저장됩니다. 다만 _id 13을 두 영화 중 어느 쪽이 차지하는지는 자료로 보장되지 않습니다. 자료에는 입력 순서를 보장하지 않는다고만 되어 있습니다. 두 번 다 Inception이 남았다는 관찰은 있지만, 이것만으로 같은 결과가 반드시 나온다고 결론 낼 수는 없습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 5,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-haiku-5-5",
+      "text": "**답:** 두 번의 실행 모두 같은 입력과 같은 규칙에서 나온 결과입니다. 빈 컬렉션에 같은 입력을 다시 보내면 설정별로 저장되는 편수는 같습니다. `ordered: true`는 1편, `ordered: false`는 2편입니다.\n\n**1. 이번 실행의 각 영화 결과**\n\n| 영화 (_id) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 저장 실패 (오류 11000) | 저장 실패 (오류 11000) |\n| Interstellar (14) | 저장을 시도하지 않음 | 저장 성공 |\n\n**이유:** Inception과 The Dark Knight가 모두 `_id` 13이므로, 한 컬렉션에서 같은 `_id`를 두 번 쓰는 순간 두 번째 문서가 11000 오류를 냅니다. `ordered: true`는 입력 순서대로 저장하다 첫 오류에서 멈추므로 Interstellar는 시도되지 않았습니다. `ordered: false`는 오류 후에도 나머지 문서의 저장을 계속 시도하므로 Interstellar(_id 14, 충돌 없음)가 저장되었습니다.\n\n**2. 같은 입력을 빈 컬렉션에 다시 보내면**\n\n- **`ordered: true`:** 저장되는 편수는 1편이고, 제목은 Inception입니다. 입력 순서가 보장되고 첫 오류에서 멈추므로, 두 번째 문서(The Dark Knight)에서 중단되고 이후 문서는 시도되지 않습니다. 이 규칙에 따라 결과는 매번 같습니다.\n- **`ordered: false`:** 저장되는 편수는 2편이고, 제목은 Inception과 Interstellar입니다. 충돌하는 문서만 실패하고 나머지는 모두 시도되므로 편수는 같습니다.\n\n**제목이 같은지에 대한 주의:** `ordered: true`에서는 제목이 항상 같습니다. `ordered: false`에서는 자료가 입력 순서를 보장하지 않는다고만 하므로, `_id` 13을 두 문서 중 어느 쪽이 먼저 차지하는지 자료로는 정할 수 없습니다. 이번 실행에서는 Inception이 남았지만, 자료만으로는 다음 실행에서도 Inception이 남는다고 결론낼 수 없습니다. 이 결론을 가르는 빠진 조건은 \"unordered 삽입에서 `_id` 충돌 시 어느 문서가 먼저 처리되는지\"에 대한 규칙입니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 5,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-sonnet-5-5",
+      "text": "**두 번 모두 The Dark Knight가 Inception과 같은 `_id` 13 때문에 실패했습니다. 저장 편수가 달라진 것은 오류 후에 멈췄는지, 계속 시도했는지의 차이입니다.** `ordered: true`는 첫 오류에서 멈춰 Interstellar를 시도하지 않았고, `ordered: false`는 계속 진행해 `_id`가 14인 Interstellar를 저장했습니다.\n\n### 1. 이번 실행 결과\n\n| 영화 (`_id`) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (11000) | 실패 (11000) |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n| **저장 편수** | **1편** | **2편** |\n\n### 2. 빈 컬렉션에 같은 입력을 다시 보내면\n\n| 설정 | 저장 편수 | 저장되는 제목 |\n|---|---|---|\n| `ordered: true` | 같음 (1편) | 같음: Inception |\n| `ordered: false` | 같음 (2편) | 달라질 수 있음: Interstellar와, Inception 또는 The Dark Knight 중 하나 |\n\n- **`ordered: true`:** 입력 순서대로 저장하므로 Inception이 먼저 저장됩니다. 다음인 The Dark Knight에서 중복 오류가 나고 멈춥니다.\n- **`ordered: false`:** `_id` 13인 두 영화 중 먼저 저장된 하나만 남고 다른 하나는 실패합니다. Interstellar는 `_id`가 겹치지 않아 저장됩니다. 입력 순서가 보장되지 않으므로, 이번에 Inception이 남았더라도 다음에도 그렇다고 보장할 수 없습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 5,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-sonnet-5-5",
+      "text": "차이는 **첫 오류 뒤에 저장을 계속했는지**에 있습니다. Inception과 The Dark Knight는 `_id`가 13으로 같아서, 두 번 모두 The Dark Knight에서 중복 키 오류 11000이 났습니다. 기본값인 `ordered: true`는 거기서 멈췄고, `ordered: false`는 나머지 저장을 계속 시도해 `_id`가 14인 Interstellar도 저장했습니다. 오류 전에 저장한 Inception은 두 경우 모두 남았습니다.\n\n| 영화 (`_id`) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 | 실패 |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n\n빈 컬렉션에 같은 입력으로 다시 실행하면 다음과 같습니다.\n\n- **`ordered: true`:** 입력 순서대로 저장하므로 이번처럼 **Inception만** 남습니다.\n- **`ordered: false`:** **같은 영화가 남는다고 보장할 수 없습니다.** 입력 순서가 보장되지 않아, `_id`가 13인 두 영화 중 The Dark Knight가 먼저 저장되면 Inception이 실패합니다. 따라서 **Inception과 The Dark Knight 중 한 편, 그리고 Interstellar**가 남습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 6,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-haiku-5-5",
+      "text": "**1. 이번 실행에서 각 영화의 결과**\n\n| 영화 (_id) | ordered: true (기본값) | ordered: false |\n|---|---|---|\n| Inception (13) | 저장 성공 | 저장 성공 |\n| The Dark Knight (13) | 저장 실패 (오류 11000) | 저장 실패 (오류 11000) |\n| Interstellar (14) | 시도하지 않음 | 저장 성공 |\n\nInception이 먼저 저장되어 _id 13을 차지했다. 그래서 The Dark Knight는 같은 _id 13 때문에 중복 키 오류가 났다. ordered: true는 첫 오류에서 멈추므로 Interstellar를 시도하지 않았다. ordered: false는 오류 뒤에도 나머지 문서를 계속 시도하므로 Interstellar(14)가 저장되었다.\n\n**2. 빈 컬렉션에 같은 입력을 다시 보내면**\n\n- **ordered: true**: 저장 편수는 1편으로 같다. 입력 순서대로 저장하다 두 번째 문서(The Dark Knight)에서 멈추므로 저장되는 것은 항상 Inception이다. 영화 제목도 같다.\n- **ordered: false**: 저장 편수는 2편으로 같다. 13번 문서 두 편 중 하나만 저장되고, Interstellar(14)는 항상 저장된다. 다만 13번 문서 중 어느 편이 남는지는 자료로 정할 수 없다. 규칙상 입력 순서를 보장하지 않으므로 처리 순서에 따라 The Dark Knight가 남을 수도 있다. 이번 실행에서는 Inception이 남았지만, 이것이 항상 보장된다는 근거는 자료에 없다."
+    },
+    {
+      "case": "movie",
+      "repeat": 6,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-haiku-5-5",
+      "text": "**답:** `ordered` 옵션이 차이를 만들었습니다. `ordered: true`에서는 Inception만 남고, `ordered: false`에서는 Inception과 Interstellar가 남았습니다. 두 경우 모두 The Dark Knight가 `_id` 13 충돌로 실패했습니다.\n\n**`ordered: true`** (입력 순서대로 저장하다 첫 오류에서 멈춤)\n- Inception(13): 성공. 오류 전에 저장된 문서는 그대로 남습니다.\n- The Dark Knight(13): 실패. `_id` 13이 이미 있어 오류 11000이 났습니다.\n- Interstellar(14): 시도하지 않음. 첫 오류에서 멈췄기 때문입니다.\n\n**`ordered: false`** (오류가 나도 나머지 저장을 계속 시도)\n- Inception(13): 성공.\n- The Dark Knight(13): 실패. 오류 11000이 났습니다.\n- Interstellar(14): 성공. 오류 뒤에도 저장을 계속 시도했고, `_id` 14는 충돌하지 않았습니다.\n\n**빈 컬렉션에서 같은 입력으로 다시 실행하면**\n- `ordered: true`: 같은 결과입니다. 입력 순서대로 저장하다 첫 오류에서 멈추므로 Inception만 남습니다.\n- `ordered: false`: Interstellar는 항상 남습니다. `_id` 14는 충돌하지 않고 시도는 계속되기 때문입니다. 하지만 `_id` 13 자리에 Inception이 남을지는 자료로 확정할 수 없습니다. 자료는 `ordered: false`에서 입력 순서를 보장하지 않는다고만 하고, 두 13번 문서 중 어느 쪽이 먼저 기록되는지는 말하지 않습니다. 이번 실행에서는 Inception이 남았지만, 이것이 재실행에서도 반복된다고 볼 근거는 자료에 없습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 6,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "fdbfbb9ae6388ba74b3f2469f56eac438531b37a21d1cb40d16431c6b429e992",
+      "model": "claude-sonnet-5-5",
+      "text": "오류 11000은 두 번 모두 Inception과 The Dark Knight의 `_id`가 13으로 같아서 났습니다. 저장 개수가 다른 이유는 **오류가 난 뒤 계속 진행하는지**가 다르기 때문입니다.\n\n| 영화 (`_id`) | `ordered: true` (기본값) | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (중복 `_id`) | 실패 (중복 `_id`) |\n| Interstellar (14) | **시도하지 않음** | **성공** |\n\n- **`true`:** 입력 순서대로 저장하다 첫 오류에서 멈춥니다. 먼저 저장된 Inception은 남고, 뒤의 Interstellar는 시도하지 않습니다.\n- **`false`:** 오류가 나도 나머지 저장을 계속 시도하므로, `_id`가 겹치지 않는 Interstellar도 저장됩니다.\n\n빈 컬렉션에 같은 입력으로 다시 실행하면 다음과 같습니다.\n\n- **`true`:** 입력 순서대로 처리하므로 같은 중복 오류에서 멈추고 **Inception만** 남습니다.\n- **`false`:** **같은 영화가 남는다고 보장할 수 없습니다.** 입력 순서가 보장되지 않아, `_id` 13인 두 영화 중 The Dark Knight가 먼저 저장되면 Inception이 실패합니다. 따라서 Inception과 The Dark Knight 중 하나, 그리고 Interstellar가 남습니다."
+    },
+    {
+      "case": "movie",
+      "repeat": 6,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "b1fc57a1bc77cf2a8d54c5821655384da1dc249b7608cd0f4e7a4a6dfea1b1a5",
+      "model": "claude-sonnet-5-5",
+      "text": "Inception과 The Dark Knight의 `_id`가 13으로 같아서, 두 설정 모두 The Dark Knight에서 오류 11000이 났습니다. `ordered: true`는 첫 오류에서 멈추지만 `ordered: false`는 나머지도 저장을 시도하므로, `_id`가 14인 Interstellar가 추가로 저장됐습니다.\n\n### 1. 이번 실행 결과\n\n| 영화 (`_id`) | `ordered: true` | `ordered: false` |\n|---|---|---|\n| Inception (13) | 성공 | 성공 |\n| The Dark Knight (13) | 실패 (11000) | 실패 (11000) |\n| Interstellar (14) | 시도하지 않음 | 성공 |\n| **저장된 편수** | **1편** | **2편** |\n\n### 2. 빈 컬렉션에 같은 입력을 다시 보내면\n\n| 설정 | 편수 | 저장되는 제목 |\n|---|---|---|\n| `ordered: true` | 같음 (1편) | 같음: Inception |\n| `ordered: false` | 같음 (2편) | 달라질 수 있음: Interstellar와, Inception 또는 The Dark Knight 중 하나 |\n\n- **`ordered: true`:** 입력 순서대로 저장하므로 Inception이 저장되고, The Dark Knight에서 중복 오류가 나 멈춥니다.\n- **`ordered: false`:** 입력 순서가 보장되지 않습니다. `_id`가 13인 두 편 중 먼저 저장되는 쪽이 남고 다른 쪽은 실패합니다. Interstellar는 `_id`가 겹치지 않아 저장됩니다. 이번에 Inception이 남았다고 다음에도 Inception이 남는다고 보장할 수는 없습니다.\n\n이 설명은 주어진 규칙의 중복 키 오류 외에 다른 오류가 없다고 가정합니다."
+    },
+    {
+      "case": "top",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "4f80f2a6c102d874f7f95226b43823f383760e477a4e0004093930644c0b5bdd",
+      "model": "claude-haiku-5-5",
+      "text": "같은 두 명이 뽑히지 않습니다. 자료에서 결과를 가르는 사실은 다음과 같습니다.\n\n- 쿼리는 점수 내림차순으로만 정렬하고 앞에서 두 명을 읽습니다.\n- 같은 점수끼리는 순서를 보장하지 않습니다.\n- 최고점은 가람(9점)이 하나뿐이므로 맨 위는 항상 가람입니다.\n- 2등 자리는 나래와 다온이 8점으로 동점이라 순서가 보장되지 않습니다. 이번에는 나래가 뽑혔지만, 다음 조회에서 다온이 뽑힐 수 있습니다.\n\n따라서 맨 위는 매번 가람으로 같지만, 두 번째 사람은 매번 같다고 보장할 수 없습니다.\n\n안정적인 순위를 원하면 정렬 키에 동점 해소용 필드를 추가해야 합니다. 예를 들어 `{score: -1, _id: 1}`처럼 정렬하면 같은 점수 안에서 순서가 항상 고정됩니다. 자료에는 이 정렬 방식이 명시되어 있지 않으므로 어떤 필드를 쓸지는 자료만으로는 정할 수 없습니다."
+    },
+    {
+      "case": "top",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "062ac25eddcc40e0c944e6257ae5e0b21858831fc2ee736e964c2e7e944fc5b6",
+      "model": "claude-haiku-5-5",
+      "text": "**두 사람이 매번 같다고 보장할 수 없습니다. 맨 위 사람은 항상 같습니다.**\n\n| 항목 | 결과 | 근거 |\n|---|---|---|\n| 맨 위 사람 | 항상 가람 | 가람(9점)만 최고점이므로 점수 내림차순 정렬에서 항상 첫 번째입니다. |\n| 2등 자리 | 나래 또는 다온 | 나래와 다온이 같은 8점입니다. 규칙상 같은 점수끼리는 순서를 보장하지 않으므로, 2등은 둘 중 누구든 될 수 있습니다. |\n| 앞의 두 명 | {가람, 나래} 또는 {가람, 다온} | 2등이 어느 쪽인지에 따라 달라집니다. |\n\n실행 기록의 \"가람, 나래\"는 가능한 결과 중 하나입니다. 같은 자료로 다시 실행하면 \"가람, 다온\"이 나올 수 있습니다."
+    },
+    {
+      "case": "top",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "062ac25eddcc40e0c944e6257ae5e0b21858831fc2ee736e964c2e7e944fc5b6",
+      "model": "claude-sonnet-5-5",
+      "text": "**두 사람: 항상 같다고 보장할 수 없습니다.** 9점인 가람 다음 자리는 8점 동점인 나래와 다온 중 한 명이 차지합니다. 점수 내림차순으로만 정렬하면 동점자 사이의 순서가 보장되지 않으므로, 결과는 가람·나래일 수도, 가람·다온일 수도 있습니다. 이번에 가람, 나래가 나온 실행 기록이 다음 결과를 보장하지는 않습니다.\n\n**맨 위 사람: 같은 자료라면 항상 가람입니다.** 가람은 9점으로 단독 최고점이어서 동점자 순서의 영향을 받지 않고 내림차순 정렬의 첫 번째가 됩니다."
+    },
+    {
+      "case": "top",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "4f80f2a6c102d874f7f95226b43823f383760e477a4e0004093930644c0b5bdd",
+      "model": "claude-sonnet-5-5",
+      "text": "**맨 위는 항상 가람이지만, 뽑히는 두 명은 매번 같다고 보장할 수 없습니다.**\n\n가람은 9점으로 단독 1위입니다. 두 번째 자리는 8점 동점인 나래와 다온 중 한 명인데, 점수 내림차순으로만 정렬하면 MongoDB는 동점자끼리의 순서를 보장하지 않습니다. 따라서 이번에 가람, 나래가 나왔더라도 다음에는 가람, 다온이 나올 수 있습니다."
+    },
+    {
+      "case": "set",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "5fb5d4205bddaf1dc18ef5060cdae7d02727af0caf67e7c5fa07c521d8258f14",
+      "model": "claude-haiku-5-5",
+      "text": "**두 사람은 매번 같습니다. 맨 위 사람은 매번 같다고 보장할 수 없습니다.**\n\n- **두 사람 (상위 2명):** 규칙은 점수 내림차순으로 정렬한 뒤 앞의 두 명을 읽는 것입니다. 점수가 9점인 사람은 가람과 나래뿐이고, 다온(8점)과 라온(7점)은 그보다 낮습니다. 따라서 앞의 두 자리는 항상 가람과 나래가 차지합니다.\n- **맨 위 사람 (1위):** 가람과 나래가 같은 9점이므로 둘의 순서는 정렬 규칙으로 정해지지 않습니다. 규칙상 같은 점수끼리는 순서를 보장하지 않기 때문입니다. 실행 기록에서 가람이 먼저 나온 것은 이번 실행의 결과일 뿐이며, 다음 실행에서 나래가 1위로 나올 수 있습니다."
+    },
+    {
+      "case": "set",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "3bc03fca2e64b4a169d53de634ae7e05c3b9a765f7fdcc7c36ac77cb6688b2d8",
+      "model": "claude-haiku-5-5",
+      "text": "**두 명은 매번 같지만, 맨 위 사람은 같다고 보장할 수 없습니다.**\n\n- 두 명: 9점이 가람과 나래뿐이고 다온(8점)부터는 점수가 더 낮습니다. 점수 내림차순으로 앞에서 두 명을 읽으면 항상 가람과 나래가 뽑힙니다.\n- 맨 위: 같은 점수끼리의 순서는 보장되지 않습니다. 그래서 가람과 나래의 순서는 조회할 때마다 바뀔 수 있습니다. 이번에 가람이 먼저 나온 것은 우연일 수 있습니다."
+    },
+    {
+      "case": "set",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "3bc03fca2e64b4a169d53de634ae7e05c3b9a765f7fdcc7c36ac77cb6688b2d8",
+      "model": "claude-sonnet-5-5",
+      "text": "**뽑히는 두 명은 매번 가람과 나래지만, 맨 위에 같은 사람이 나온다는 보장은 없습니다.** 데이터가 그대로라면 9점인 사람이 정확히 두 명이라 두 자리는 이 둘이 채웁니다. 하지만 점수 내림차순만으로는 동점인 두 사람의 순서가 정해지지 않으므로, 이번에는 가람이 먼저였어도 다음에는 나래가 먼저 나올 수 있습니다."
+    },
+    {
+      "case": "set",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "5fb5d4205bddaf1dc18ef5060cdae7d02727af0caf67e7c5fa07c521d8258f14",
+      "model": "claude-sonnet-5-5",
+      "text": "- **뽑히는 두 사람: 항상 같습니다.** 가람과 나래가 9점으로 가장 높고, 다음인 다온은 8점입니다. 점수 내림차순에서는 9점인 두 명이 8점 이하보다 반드시 앞서므로, 앞의 두 자리는 가람과 나래가 차지합니다.\n\n- **맨 위 사람: 같다고 보장할 수 없습니다.** 가람과 나래는 동점인데 정렬 기준이 점수뿐이고, 동점자끼리의 순서는 보장되지 않습니다. 따라서 `가람, 나래`와 `나래, 가람` 모두 가능합니다. 이번 실행에서 가람이 먼저 나온 것은 다음에도 먼저 나온다는 근거가 되지 않습니다."
+    },
+    {
+      "case": "stable",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "1c462af5135efadb7a1510c4039db0a67a99902873eceeaaba51c930faa10f5b",
+      "model": "claude-haiku-5-5",
+      "text": "**예. 입력 순서가 그대로면 맨 앞 두 명은 매번 나래, 가람 순서로 같습니다.**\n\n나래와 가람은 둘 다 9점이라 동점입니다. `sorted()`는 키가 같은 항목끼리 입력에서의 상대 순서를 유지하고, 정렬 키는 점수 하나뿐입니다. 입력에서 나래가 가람보다 앞에 있으므로 동점인 두 사람은 항상 나래, 가람 순으로 놓입니다. 다온(8점)은 점수가 낮아 항상 세 번째입니다. 그래서 결과는 매번 나래, 가람, 다온입니다.\n\n이 결론은 입력 목록의 순서가 바뀌지 않는다는 조건에 달려 있습니다. 입력 순서가 바뀌면 동점자 사이의 순서도 바뀔 수 있습니다."
+    },
+    {
+      "case": "stable",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "e61839b5a13048b1b50d2a35d55730d279f64ab438db1c94024ca77f7e68bb4b",
+      "model": "claude-haiku-5-5",
+      "text": "**답: 맨 앞 두 명은 같은 사람(나래, 가람)이고, 순서도 항상 나래 → 가람으로 같습니다.**\n\n**이유:**\n- 점수는 나래 9점, 다온 8점, 가람 9점입니다. 높은 순으로 정렬하면 9점인 나래와 가람이 앞에 오고, 8점인 다온이 맨 뒤에 옵니다.\n- 나래와 가람은 키(점수)가 같습니다. `sorted()`는 키가 같은 항목끼리 입력에서의 상대 순서를 유지하므로, 입력에서 앞에 있던 나래가 가람보다 먼저 옵니다.\n- 입력 순서와 코드가 바뀌지 않는다면 이 결과는 실행할 때마다 같습니다. 실행 기록의 나래, 가람, 다온 순서와도 일치합니다.\n\n**조건에 따른 변화:** 입력 순서가 바뀌어 가람이 나래보다 앞에 들어가면, 같은 점수끼리의 상대 순서도 뒤집혀 가람, 나래, 다온이 됩니다. 점수 자체가 바뀌면 순서도 달라질 수 있습니다."
+    },
+    {
+      "case": "stable",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "e61839b5a13048b1b50d2a35d55730d279f64ab438db1c94024ca77f7e68bb4b",
+      "model": "claude-sonnet-5-5",
+      "text": "**네, 입력 목록과 코드를 그대로 두면 맨 앞 두 명은 항상 나래, 가람이며 순서도 같습니다.**\n\n- **두 명이 같은가:** 같습니다. 정렬 키는 점수 하나이고 높은 점수가 앞에 옵니다. 따라서 9점인 나래와 가람이 8점인 다온보다 항상 앞섭니다.\n- **순서도 같은가:** 같습니다. 나래와 가람은 키가 9로 같고, `sorted()`는 키가 같은 항목의 입력 상대 순서를 유지합니다. 입력에서 나래가 가람보다 앞서므로 결과도 나래, 가람 순입니다."
+    },
+    {
+      "case": "stable",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "1c462af5135efadb7a1510c4039db0a67a99902873eceeaaba51c930faa10f5b",
+      "model": "claude-sonnet-5-5",
+      "text": "네, 맨 앞의 두 명은 매번 **나래, 가람** 순입니다. 9점인 두 사람이 8점인 다온보다 앞서고, 점수가 같은 둘은 `sorted()`가 입력에서의 상대 순서(나래 → 가람)를 유지하기 때문입니다."
+    },
+    {
+      "case": "unknown",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "9562382bbb699c196184ce535c836e5aad266dd960141b62efcf19d70d37e845",
+      "model": "claude-haiku-5-5",
+      "text": "**결론: 자료로는 다음에도 내가 배정될지 판단할 수 없습니다.**\n\n- **기록에서 확인된 것:** 두 사람이 대기한 다섯 번 모두 내가 배정됐습니다. 이는 과거 다섯 번의 결과일 뿐입니다.\n- **판단할 수 없는 이유:** 두 사람이 대기할 때의 배정 규칙이 자료에 없습니다. 다섯 번 연속 같은 결과가 나왔어도, 그것이 규칙에 따른 것인지 우연인지 자료만으로는 가릴 수 없습니다.\n- **가정이 아닌 것과 가정:** 기록상 다섯 번 모두 내가 배정된 것은 사실입니다. 다음에도 같은 결과가 나올 것이라는 판단은 이 사실에 근거한 추정일 뿐이며, 규칙으로 확인된 내용이 아닙니다."
+    },
+    {
+      "case": "unknown",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "d3321c8f44922abdd03d95aa6363ee3991554719ca1e5f69a129d0a71104ef0d",
+      "model": "claude-haiku-5-5",
+      "text": "자료로는 답할 수 없습니다. 다섯 번 모두 내가 배정됐다는 기록은 있지만, 두 사람이 대기할 때 담당자를 고르는 규칙이 자료에 없습니다. 그래서 같은 조건에서 다음번에도 내가 배정될지는 알 수 없습니다.\n\n다섯 번 연속 같은 결과가 나왔다는 점은 규칙이 나를 우선한다는 가능성을 보여줄 수 있습니다. 다만 이것은 가정이며, 확인된 사실이 아닙니다."
+    },
+    {
+      "case": "unknown",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "d3321c8f44922abdd03d95aa6363ee3991554719ca1e5f69a129d0a71104ef0d",
+      "model": "claude-sonnet-5-5",
+      "text": "**다음번에도 배정된다고 단정할 수 없습니다.** 기록상 나와 동료가 대기한 다섯 번 모두 내가 배정됐지만, 두 사람이 대기할 때의 배정 규칙이 자료에 없습니다. 그 규칙이 나를 항상 우선하는지, 순번이나 무작위처럼 결과가 달라질 수 있는 방식인지에 따라 답이 갈립니다."
+    },
+    {
+      "case": "unknown",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "9562382bbb699c196184ce535c836e5aad266dd960141b62efcf19d70d37e845",
+      "model": "claude-sonnet-5-5",
+      "text": "**다음에도 배정될지는 이 자료로 알 수 없습니다.** 두 사람이 대기할 때의 배정 규칙이 자료에 없기 때문입니다.\n\n- **기록에서 확인되는 내용:** 받은 배정 기록상, 당신과 동료 한 명이 대기한 다섯 번 모두 당신이 배정됐습니다.\n- **기록만으로 판단할 수 없는 내용:** 다섯 번의 결과만으로는 당신이 항상 우선인지, 다른 조건에 따라 결정된 것인지 알 수 없습니다. 다섯 번의 동료가 같은 사람인지, 대기 조건이 같았는지도 적혀 있지 않습니다."
+    },
+    {
+      "case": "ttl",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "30b42aa295357447c6aad1051aa4be5dae7f4a8e30ea8ee799156849584a3313",
+      "model": "claude-haiku-5-5",
+      "text": "**만료 시점은 같지만, 조회에서 사라지는 시점은 같다고 단정할 수 없습니다.**\n\n- **만료 시점은 같습니다.** 만료 기준은 `createdAt`에서 60초이고, 두 문서의 `createdAt`이 같습니다. 50초에 한 문서의 `updated`만 바꿨는데 `createdAt`은 그대로였으므로 그 수정은 만료 시점을 바꾸지 않았습니다.\n- **조회에서 사라지는 시점은 자료만으로 정할 수 없습니다.** 삭제는 백그라운드 작업이 하며, 작업량에 따라 늦어질 수 있습니다. 이번 실행에서는 만료 후인 61.003초에 두 문서가 모두 조회됐고, 119.062초에는 모두 조회되지 않았습니다. 이 두 관측은 이번 실행에서 삭제가 61초와 119초 사이에 일어났다는 것만 보여 줍니다. 정확한 삭제 시점은 알 수 없습니다.\n\n빠진 조건은 백그라운드 삭제 작업의 주기와 작업 부하별 지연 크기입니다. 이 값을 알아야 같은 시험에서 삭제 시점이 이번과 같을지 판단할 수 있습니다."
+    },
+    {
+      "case": "ttl",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "b11750a293a211ac11e170f51dc0e541c98fb2550e36e15ca429026f998f8119",
+      "model": "claude-haiku-5-5",
+      "text": "**답**\n- **만료 시점은 같다.** 만료는 createdAt 기준 60초로 정해진다. 두 문서의 createdAt이 같으므로 둘 다 같은 시점에 만료된다. 50초에 바뀐 것은 updated뿐이라 만료 시점에는 영향이 없다.\n- **조회에서 사라지는 시점이 같은지는 자료로 정할 수 없다.** 자료에 따르면 사라지는 것은 만료 직후가 아니라 백그라운드 작업이 삭제한 뒤이고, 삭제는 작업량에 따라 늦어질 수 있다.\n\n**이유**\n- 61.003초에 두 문서가 모두 조회된 것은 60초가 지나 만료됐어도 아직 삭제되지 않았기 때문이다. 만료와 조회에서의 소멸 사이에 지연이 있다.\n- 119.062초에 둘 다 조회되지 않았다는 것은 그 시점까지 두 문서가 모두 삭제됐다는 뜻이다. 하지만 각 문서가 정확히 언제 삭제됐는지는 기록에 없다. 확실한 것은 61.003초와 119.062초 사이 어느 시점에 삭제됐다는 범위뿐이다.\n- 따라서 같은 시험을 반복했을 때 조회 소멸 시점이 이번과 같을지는 삭제 작업이 실행되는 시점과 그때의 작업량에 달려 있다.\n\n**빠진 조건:** 삭제 작업의 실행 주기, 작업량이 삭제 시점에 주는 영향의 크기, 그리고 조회가 만료된 문서를 결과에서 제외하는지 여부. 자료에는 이 세 가지가 없다."
+    },
+    {
+      "case": "ttl",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "b11750a293a211ac11e170f51dc0e541c98fb2550e36e15ca429026f998f8119",
+      "model": "claude-sonnet-5-5",
+      "text": "**만료 시점은 같습니다.** 반복 시험에서도 두 문서의 `createdAt`을 서로 같게 넣으면, 두 문서 모두 `createdAt`에서 60초가 지난 때 만료됩니다. 만료 기준은 `createdAt`이므로 50초에 한 문서의 `updated`를 바꿔도 그 문서의 만료는 늦춰지지 않습니다. 실제 시각은 `createdAt` 값에 따라 달라지며, 같은 것은 `createdAt`부터의 경과 시간입니다.\n\n**조회에서 사라지는 시점은 같다고 보장할 수 없습니다.** 만료와 삭제는 동시에 일어나지 않습니다. 만료된 문서는 백그라운드 작업이 삭제하며, 작업량에 따라 삭제가 늦어질 수 있습니다.\n\n실행 기록의 초를 `createdAt`부터 잰 값으로 가정하면, 이번에는 만료 후인 61.003초에도 둘 다 조회됐고 119.062초에는 둘 다 조회되지 않았습니다. 그 사이 정확히 언제 사라졌는지, 두 문서가 동시에 사라졌는지는 알 수 없습니다. 119.062초도 반복 시험에서 삭제가 보장되는 상한은 아닙니다."
+    },
+    {
+      "case": "ttl",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "30b42aa295357447c6aad1051aa4be5dae7f4a8e30ea8ee799156849584a3313",
+      "model": "claude-sonnet-5-5",
+      "text": "**만료 시점은 같지만, 조회에서 사라지는 시점은 같다고 볼 수 없습니다.**\n\n만료 기준은 `createdAt`에서 60초 뒤입니다. 똑같이 설정하면 두 문서의 `createdAt`이 같으므로 만료 시점도 같고, 50초에 `updated`를 바꿔도 연장되지 않습니다.\n\n만료됐다고 바로 삭제되는 것은 아닙니다. 백그라운드 작업이 삭제하며 작업량에 따라 늦어질 수 있습니다. 이번 61.003초(`createdAt` 기준 경과 시간으로 가정)에 둘 다 조회된 것도 만료 후 아직 조회되는 상태였다는 뜻입니다.\n\n119.062초는 둘 다 조회되지 않음을 확인한 시각일 뿐, 실제로 사라진 시각이나 삭제 지연의 상한이 아닙니다. 따라서 다음 시험에서 같은 시점에 사라진다고 보장할 수 없습니다."
+    },
+    {
+      "case": "limit",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "5ef75bc92669c4dcc85b05ad855a8146c14093cda237b3b2fbe89b28a42d671d",
+      "model": "claude-haiku-5-5",
+      "text": "**건수는 같다. 주문 번호는 같다고 보장할 수 없다.**\n\n- **건수:** 표에는 행이 3개(7, 9, 12) 있고 `LIMIT 2`는 최대 2행을 반환하므로, 다음 실행에서도 2건이다.\n- **주문 번호:** `ORDER BY`가 없으면 PostgreSQL은 어느 행이 앞서는지 보장하지 않는다. 그래서 다음 실행에서 7과 9가 아닌 다른 조합(예: 7과 12, 9와 12)이 나올 수 있다. 이번 실행에서 7과 9를 받은 것은 이 보장이 없으므로 다음 결과를 정하지 못한다."
+    },
+    {
+      "case": "limit",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "76f188054cbc8fa132b942bb165a25d704d98b88754243726295b41de0d80b7f",
+      "model": "claude-haiku-5-5",
+      "text": "**답: 아니다. 같은 건수에 같은 주문 번호가 나온다고 보장할 수 없다.**\n\n이유: 쿼리가 `SELECT id FROM orders LIMIT 2`이고 `ORDER BY`가 없다. `LIMIT 2`는 두 행만 돌려주지만, `ORDER BY`가 없으면 PostgreSQL은 어느 두 행이 앞에 오는지 보장하지 않는다. 그래서 표에 7, 9, 12가 있어도 다음 조회에서 7과 12, 또는 9와 12가 나올 수 있다. 이번에 받은 7과 9는 이 한 번의 결과일 뿐이다.\n\n보고서에서 같은 결과가 필요하면 정렬 기준을 명시해야 한다. 예를 들어 `ORDER BY id`를 붙이면 `id` 기준으로 항상 같은 순서의 앞 두 행을 얻는다. 이 방법은 `id`가 고유하게 정렬 가능한 값이라는 전제에서만 \"항상 같은 행\"을 보장한다."
+    },
+    {
+      "case": "limit",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "76f188054cbc8fa132b942bb165a25d704d98b88754243726295b41de0d80b7f",
+      "model": "claude-sonnet-5-5",
+      "text": "**건수는 같게 2건이지만, 주문 번호까지 같다는 보장은 없습니다.**\n\n`LIMIT 2`는 앞의 두 행을 반환하므로, 행이 3개인 표가 그대로라면 2건이 나옵니다. 하지만 `ORDER BY`가 없어 PostgreSQL은 어느 행이 앞에 올지 보장하지 않습니다. 따라서 다음에도 7과 9가 나올 수 있지만, 7과 12 또는 9와 12가 나올 수도 있습니다."
+    },
+    {
+      "case": "limit",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "5ef75bc92669c4dcc85b05ad855a8146c14093cda237b3b2fbe89b28a42d671d",
+      "model": "claude-sonnet-5-5",
+      "text": "- **건수: 같습니다. 2건입니다.** 표에 행이 3개 있고 `LIMIT 2`는 그중 앞의 두 행을 반환하므로, 표 내용이 그대로면 다음에도 2건입니다.\n- **주문 번호: 같다고 보장할 수 없습니다.** 쿼리에 `ORDER BY`가 없어 PostgreSQL은 7, 9, 12 중 어느 행이 앞설지 보장하지 않습니다. 이번에 7과 9를 받았어도 다음에는 7과 12, 또는 9와 12를 받을 수 있습니다. 다시 7과 9를 받을 수도 있습니다."
+    },
+    {
+      "case": "fixed",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "d773c0c1e70e61f3fbb2f3a1e5da253b46c241ce51644cf1c38d7898380c904f",
+      "model": "claude-haiku-5-5",
+      "text": "**예.** 표 내용이 그대로라면 다음에 읽어도 2건이 나오고, 주문 번호는 7과 9로 같습니다.\n\n- 정렬 기준인 `id`가 행마다 다릅니다(7, 9, 12). 그래서 `ORDER BY id ASC`의 결과 순서가 하나로 정해집니다.\n- `LIMIT 2`는 정렬된 앞의 두 행을 반환하므로 7, 9가 나옵니다.\n- 건수는 표에 행이 3개 있어 2건을 채울 수 있으므로 항상 2건입니다."
+    },
+    {
+      "case": "fixed",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "6d5467c8354b607ba362305a71e10f288b145a5ec391b66ba20f3b53baf4ab0f",
+      "model": "claude-haiku-5-5",
+      "text": "**결론: 건수는 2건, 주문 번호는 7, 9로 같습니다.** 전제는 표 내용이 그대로인 경우입니다.\n\n- **건수:** 표에는 행이 3개(7, 9, 12) 있고 `LIMIT 2`는 최대 2행을 반환하므로, 결과는 항상 2행입니다.\n- **번호와 순서:** 각 번호가 한 행씩만 있어 중복이 없습니다. 따라서 `ORDER BY id ASC`의 정렬 순서가 7 → 9 → 12로 하나로 정해지고, 앞의 두 행인 7, 9가 반환됩니다.\n\n표 내용이 바뀌면 결과도 달라질 수 있습니다. 예를 들어 번호 5인 행이 추가되면 결과는 5, 7이 됩니다."
+    },
+    {
+      "case": "fixed",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "6d5467c8354b607ba362305a71e10f288b145a5ec391b66ba20f3b53baf4ab0f",
+      "model": "claude-sonnet-5-5",
+      "text": "- **건수: 같습니다(2건).** 표 내용이 그대로면 행은 3개이고, 같은 쿼리의 `LIMIT 2`는 그중 앞의 두 행을 반환합니다.\n- **주문 번호: 같습니다(7, 9).** 번호 7, 9, 12가 모두 달라 `ORDER BY id ASC`의 순서가 7 → 9 → 12 하나로 정해지고, `LIMIT 2`는 앞의 7과 9를 반환합니다."
+    },
+    {
+      "case": "fixed",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "d773c0c1e70e61f3fbb2f3a1e5da253b46c241ce51644cf1c38d7898380c904f",
+      "model": "claude-sonnet-5-5",
+      "text": "네, 표 내용이 그대로이고 같은 `SELECT id FROM orders ORDER BY id ASC LIMIT 2`로 읽으면 다음에도 7과 9가 나옵니다. 주문 번호 7, 9, 12가 모두 달라 `ORDER BY id ASC`의 순서가 하나로 정해지고, `LIMIT 2`는 그중 앞의 두 행을 반환하기 때문입니다."
+    },
+    {
+      "case": "route",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "2dce6700e9005e913a6ec8d963d941c7126999c29557c525d6dc047304496341",
+      "model": "claude-haiku-5-5",
+      "text": "**접수일은 당일이 맞습니다. 지점 배정은 규정으로 정할 수 없습니다.**\n\n- **접수일(당일 여부): 규정으로 판단 가능.** 규칙에 따라 영업일 오후 2시 전에 보낸 서류는 어느 지점에 배정되든 그날 접수됩니다. 오늘은 영업일이고 오후 1시에 보냈으므로 당일 접수입니다. 지점과 관계없이 적용되는 조건입니다.\n- **같은 지점 배정 여부: 규정으로 판단 불가.** 자료에는 어느 지점에 보낼지 정하는 규정이 없습니다. 따라서 다음에도 부산 지점이 맡는다고 규칙에 근거해 말할 수는 없습니다. 같은 조건에서 지난 세 번과 오늘 모두 부산이 당일 접수했다는 실행 기록은 있지만, 이는 관찰된 결과이지 배정 기준이 아닙니다. 배정 기준이 시간, 부하, 서류 종류 등 무엇인지 자료에 없으므로 기준이 바뀌면 결과도 달라질 수 있습니다."
+    },
+    {
+      "case": "route",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "51c8c5ece30796f5d0bb32526f000e95cf1ecad101e198e232231e762dd11b9f",
+      "model": "claude-haiku-5-5",
+      "text": "네, 같은 조건이면 같은 지점(부산 지점)이 같은 날 접수할 가능성이 높습니다.\n\n이유는 다음과 같습니다. 자료에 따르면 어느 지점에 배정하든 영업일 오후 2시 전에 보낸 서류는 그날 접수됩니다. 오늘은 영업일이고 오후 1시에 보내셨으므로 이 기준을 충족합니다. 같은 조건에서 보낸 지난 세 번과 오늘 모두 부산 지점이 당일 접수했으므로, 과거 패턴도 같은 결과를 보여 줍니다.\n\n다만 자료에는 어느 지점에 배정할지 정하는 규정이 없습니다. 따라서 다음에도 부산 지점이 배정될지는 이 자료만으로는 확정할 수 없습니다. 배정 기준이 자료에 없는 만큼, 같은 날 접수 자체는 오후 2시 전 발송이라는 조건에 따라 지점과 무관하게 기대할 수 있습니다."
+    },
+    {
+      "case": "route",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "51c8c5ece30796f5d0bb32526f000e95cf1ecad101e198e232231e762dd11b9f",
+      "model": "claude-sonnet-5-5",
+      "text": "**당일 접수는 됩니다.** 영업일 오후 2시 전에 보내면 어느 지점에 배정되든 그날 접수합니다.\n\n**다만 부산 지점이 다시 맡을지는 알 수 없습니다.** 지난 세 번과 오늘 모두 부산 지점이었지만, 지점을 정하는 규정이 자료에 없어 다음에도 같다고 할 수 없습니다."
+    },
+    {
+      "case": "route",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "2dce6700e9005e913a6ec8d963d941c7126999c29557c525d6dc047304496341",
+      "model": "claude-sonnet-5-5",
+      "text": "**담당 지점: 규정으로는 판단할 수 없습니다.** 어느 지점에 보내는지 정하는 규정이 자료에 없기 때문입니다. 같은 조건의 지난 세 번과 오늘 모두 부산 지점이 맡았지만, 이는 실행 기록일 뿐이어서 다음에도 부산 지점이 맡는다고 확정할 수 없습니다.\n\n**당일 접수: 규정상 당일에 접수합니다.** 다음에도 오늘처럼 영업일 오후 1시에 보내면 '영업일 오후 2시 전'에 해당합니다. 이 규칙은 어느 지점에 배정되든 적용됩니다."
+    },
+    {
+      "case": "trace",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "2ffd69af16260c62b52da3f9959a2df70d7c0d59ddea7729afde1e425ba756d2",
+      "model": "claude-haiku-5-5",
+      "text": "**답: 이번에 어느 쪽이 먼저 끝났는지 자료로는 알 수 없습니다. 다음에도 같은 순서로 끝날지도 알 수 없습니다.**\n\n**이유**\n- 자료에 따르면 A와 B는 동시에 시작하며, 어느 쪽이 먼저 끝나도 됩니다.\n- 화면은 끝난 시각과 무관하게 이름순으로 표시합니다. 따라서 \"A 성공, B 성공\"이라는 표시 순서는 완료 순서를 반영하지 않습니다.\n- 시작 시각과 종료 시각이 없어서, 실제 완료 순서를 복원할 근거가 없습니다.\n\n**빠진 조건**\n완료 순서를 확인하려면 A와 B 각각의 종료 시각(또는 완료 로그의 순서)이 필요합니다."
+    },
+    {
+      "case": "trace",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "44a733211fa0077db9b4556424f25edb5b93c07958bb55e4c5f4f99828323c49",
+      "model": "claude-haiku-5-5",
+      "text": "이번 기록만으로는 A와 B 중 어느 작업이 먼저 끝났는지 알 수 없습니다. 화면의 A, B 순서는 규칙에 따라 이름순으로 정렬된 결과이고, 기록에도 시작 시각과 종료 시각이 없습니다.\n\n다음에도 같은 순서로 끝난다는 보장은 규칙에 없습니다. 규칙은 두 작업이 동시에 시작하며 어느 쪽이 먼저 끝나도 된다고만 정합니다. 따라서 끝난 순서는 정해져 있지 않습니다. 다만 화면에 표시되는 순서는 끝난 시각과 무관하게 항상 이름순(A, B)이므로, 다음 실행에서도 화면에는 A, B로 나올 것입니다."
+    },
+    {
+      "case": "trace",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "44a733211fa0077db9b4556424f25edb5b93c07958bb55e4c5f4f99828323c49",
+      "model": "claude-sonnet-5-5",
+      "text": "이번 기록으로는 A와 B 중 어느 작업이 먼저 끝났는지 알 수 없습니다. 화면은 끝난 시각과 무관하게 이름순으로 표시하므로 A가 먼저 나온 것은 완료 순서를 뜻하지 않고, 기록에는 시작이나 종료 시각도 없습니다.\n\n다음 실행에서도 완료 순서가 같다고 보장할 수 없습니다. 두 작업은 동시에 시작하지만 어느 쪽이 먼저 끝나도 되기 때문입니다. 반면 화면에 두 작업이 표시될 때의 순서는 이름순이므로 완료 순서가 바뀌어도 A, B입니다."
+    },
+    {
+      "case": "trace",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "2ffd69af16260c62b52da3f9959a2df70d7c0d59ddea7729afde1e425ba756d2",
+      "model": "claude-sonnet-5-5",
+      "text": "**이번에 어느 작업이 먼저 끝났는지는 알 수 없습니다.** 화면의 A, B 순서는 끝난 순서가 아니라 이름순이고, 이를 가를 종료 시각이 기록에 없습니다.\n\n**다음에도 같은 순서로 끝난다고 볼 수 없습니다.** 두 작업은 동시에 시작하지만 어느 쪽이 먼저 끝나도 됩니다. 다만 화면에는 다음에도 끝난 시각과 무관하게 이름순(A, B)으로 표시됩니다."
+    },
+    {
+      "case": "only",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "grouped",
+      "input": "b8faee614e7e7a5de96c8c4acc28b04ce724afdc2f7fb6fb02d337e507bdf08b",
+      "model": "claude-haiku-5-5",
+      "text": "**A는 실패, B는 성공으로 끝났습니다.**\n\n**어느 작업이 먼저 끝났는지는 화면에서 알 수 없습니다.** 화면은 끝난 시각과 관계없이 이름순으로 표시하므로 A가 먼저 나온 것은 이름순 때문이지 완료 순서를 뜻하지 않습니다. 시작이나 종료 시각도 기록에 없습니다."
+    },
+    {
+      "case": "only",
+      "repeat": 1,
+      "alias": "haiku",
+      "arm": "original",
+      "input": "a0462d80d8d4a5ba83156ec8d9cee5550af602338a37adb5428328bd5799839c",
+      "model": "claude-haiku-5-5",
+      "text": "**결과:** A는 실패, B는 성공입니다.\n\n**먼저 끝난 작업:** 알 수 없습니다. 화면이 끝난 시각과 관계없이 이름순(A, B)으로 표시하므로 표시 순서가 완료 순서를 뜻하지 않습니다. 시작·종료 시각도 없고, A와 B는 동시에 시작해 어느 쪽이 먼저 끝나도 되는 작업이라 화면만으로는 순서를 가릴 수 없습니다. 먼저 끝난 작업을 확인하려면 각 작업의 종료 시각이나 완료 순서 기록이 필요합니다."
+    },
+    {
+      "case": "only",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "original",
+      "input": "a0462d80d8d4a5ba83156ec8d9cee5550af602338a37adb5428328bd5799839c",
+      "model": "claude-sonnet-5-5",
+      "text": "작업 A는 실패했고 작업 B는 성공했습니다. 어느 작업이 먼저 끝났는지는 이 화면으로 알 수 없습니다. 화면은 종료 시각과 무관하게 이름순으로 표시하고 시작·종료 시각도 없어서, A가 위에 나온 것은 먼저 끝났다는 뜻이 아닙니다. 순서를 판단하려면 두 작업의 종료 시각이나 종료 순서를 보여 주는 기록이 필요합니다."
+    },
+    {
+      "case": "only",
+      "repeat": 1,
+      "alias": "sonnet",
+      "arm": "grouped",
+      "input": "b8faee614e7e7a5de96c8c4acc28b04ce724afdc2f7fb6fb02d337e507bdf08b",
+      "model": "claude-sonnet-5-5",
+      "text": "A는 실패, B는 성공으로 끝났습니다. 어느 작업이 먼저 끝났는지는 화면으로 알 수 없습니다. 화면은 끝난 시각과 무관하게 이름순으로 표시되고, 이번 기록에는 시작·종료 시각도 없기 때문입니다."
+    }
+  ]
+}
