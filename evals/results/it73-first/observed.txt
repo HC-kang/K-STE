@@ -1,0 +1,22 @@
+PostgreSQL|17.12
+on|A|t
+on|B|
+on|C|
+where|A|t
+changed|on|3
+changed|where|2
+frame|1|8|6
+frame|2|3|6
+frame|3|6|6
+changed-frame|2|3|2
+MongoDB|8.0.34
+project|50|40
+group|0
+changed-group|40
+Python|3.12.13
+insert|2|1|4
+insert|5|0|4
+minus|2|[('A', 3)]
+subtract|2|[('A', 3), ('B', 0), ('C', -2)]
+minus|5|[('A', 3), ('C', 1)]
+subtract|5|[('A', 3), ('B', 0), ('C', 1)]

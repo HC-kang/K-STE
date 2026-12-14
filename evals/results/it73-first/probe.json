@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "boundary",
+        "none"
+      ],
+      "input": "212fb7f46ee29bf4fa04515e523f9c52eccec3ee0e41888c26b763c092c5ae34",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "units",
+        "sonnet",
+        "before"
+      ],
+      "input": "054262d0f612d7172bb3ed8f1f34c31ef3eaf836cadf0f1977f57deb665b614f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 300원**\n\n- 5분: 5분은 5분 단위에 딱 맞으므로 1단위 = 100원\n- 7분: 10분으로 올림하면 2단위 = 200원\n\n합계는 100원 + 200원 = 300원입니다."
+    },
+    {
+      "job": [
+        "version",
+        "haiku",
+        "after"
+      ],
+      "input": "11fea1479aceddd5c1c0926699d1cd6a813a5410108787618df5021f996f228b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4번 (봄, 여름)**\n\n- **탭:** 10시에 읽은 \"봄\"을 그대로 보여 줍니다. 탭은 열거나 새로 고칠 때만 서버를 읽으므로, 10시 5분의 저장이 반영되지 않았습니다.\n- **서버:** 10시 5분에 \"여름\"이 저장됐고, 그 뒤 변경이 없으므로 10시 10분에도 \"여름\"입니다."
+    },
+    {
+      "job": [
+        "boundary",
+        "haiku",
+        "after"
+      ],
+      "input": "2bc3730d6ab7d372bddc4649858d2ceadf36502ac487e09e97c186a66f865a31",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 첫 번째만**\n\n첫 예약 종료를 14시 6분으로 바꾸면 두 번째 예약 시작(14시 15분)과의 간격이 9분이 됩니다. 기준인 10분 이상을 충족하지 못하므로 두 번째 예약은 거절됩니다. 첫 번째 예약은 그대로 허용됩니다."
+    },
+    {
+      "job": [
+        "units",
+        "haiku",
+        "after"
+      ],
+      "input": "cff6367aba8817bf62708dd893005272b3a1403a6cce58a8a4fec0fe79753781",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 300원**\n\n- 5분 접속: 5분은 5분 단위로 그대로 1단위이므로 100원\n- 7분 접속: 10분으로 올림하면 2단위이므로 200원\n- 합계: 100원 + 200원 = 300원"
+    },
+    {
+      "job": [
+        "join",
+        "haiku",
+        "after"
+      ],
+      "input": "f50fa40d7b8bf9372309a4763c23512969e8b7bc8e743a5b26a29cdc20f83dbc",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 3명, 2명**\n\n- **ON에 넣은 경우:** 결제 주문이 A와 B에 연결되고, C는 주문이 없어 NULL로 남습니다. 고객은 3명입니다.\n- **WHERE에 넣은 경우:** 결제 상태인 행은 A의 결제 주문과 B의 주문입니다. C는 상태가 NULL이라 빠집니다. 고객은 2명입니다."
+    },
+    {
+      "job": [
+        "units",
+        "none"
+      ],
+      "input": "616ca6e3198547f1fbba050b1dbadbefbf341a275ab86b81992f42e1308a21fa",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "frame",
+        "none"
+      ],
+      "input": "181751dcb2e57155e1c6966a4ae8e5d61e45370fcef2c86bc274a25b9146025c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "표가 주어지지 않아서 정답을 확정할 수 없습니다. 2시 행의 값과 \"기본 범위\", \"전체 구간\"의 정의를 알려 주시면 바로 번호를 고르겠습니다."
+    },
+    {
+      "job": [
+        "version",
+        "haiku",
+        "before"
+      ],
+      "input": "87c39091973d71fb25cf5e03a0963b098d5843807f2988411f1d45d398e1735c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "sums",
+        "sonnet",
+        "after"
+      ],
+      "input": "085d7d9255d6e01b58d3a87bb3a9fdc497d557dc9e25110c56fc203d67531b29",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 40**\n\n첫 주문의 `[20, 30]`은 배열이라 `$group`의 `$sum`에서 무시되고, 둘째 주문의 `40`은 숫자이므로 합계는 40입니다."
+    },
+    {
+      "job": [
+        "join",
+        "sonnet",
+        "before"
+      ],
+      "input": "fc1f94c786b00952100d8c5890866fb4908504413c4e6d54f182d41368e11c56",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**: 3명, 2명\n\nB의 주문이 결제 상태가 되면 ON 방식에서는 A, B가 결제 주문과 연결되고, C는 연결할 주문이 없어 NULL로 남으므로 3명이 남습니다. WHERE 방식에서는 A와 B의 결제 행만 남고 C는 제외되므로 2명이 남습니다."
+    },
+    {
+      "job": [
+        "join",
+        "none"
+      ],
+      "input": "06bad0a081ac6e86bf00849035d0148a8302bb9fe97736675a077b46bc113fb6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "shortfall",
+        "sonnet",
+        "before"
+      ],
+      "input": "1536a474a4c7a8224d3593dd97173ab4a794793ac7578c4cde951c9ec16c9427",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: A 3, C 1**\n\n처음 수량이 A=5, B=3, C=5일 때 `-` 연산은 A는 5-2=3, B는 3-3=0이라 제외되고, C는 5-4=1이므로 `A 3, C 1`이 남습니다."
+    },
+    {
+      "job": [
+        "shortfall",
+        "haiku",
+        "after"
+      ],
+      "input": "5da622e6b7bfcb4bead5d47487090935fdd467fe0087d2a50a0d399a45555173",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "version",
+        "none"
+      ],
+      "input": "e2bcfb56b97fd652018dd3e35ef240aea198258d9e5d8074a5d855c555fb9d51",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "shortfall",
+        "haiku",
+        "before"
+      ],
+      "input": "b0f94e4c6a916c212d841a6c08efc6b7f93d54c94c8a896b251eb63d7591d349",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. A 3, C 1**\n\n`-` 연산자는 결과가 0 이하인 항목을 버립니다. A는 5 - 2 = 3, B는 3 - 3 = 0이라 빠지고, C는 5 - 4 = 1이 남습니다."
+    },
+    {
+      "job": [
+        "eligibility",
+        "haiku",
+        "after"
+      ],
+      "input": "e179ee9695c46c5b428cd7e511a7d668fa793322b884dc160564f0be777f21b4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 1. B와 C**\n\nA팀도 교육을 마쳤다면 교육을 마친 팀은 A팀(95점), B팀(91점), C팀(84점), D팀(80점)입니다. 장비는 두 대이고 점수가 가장 높은 팀부터 한 대씩 받으므로 A팀과 B팀이 받는 것처럼 보일 수 있습니다.\n\n하지만 질문 조건에 따르면 배정 시점에 교육을 마친 A팀은 대기하지 않고 점수순 규칙을 따르므로, 점수가 가장 높은 A팀이 1대를 받아야 합니다. 따라서 장비를 받는 두 팀은 A팀과 B팀이고, 정답은 2번입니다.\n\n다시 확인하면, 원문의 \"B팀과 C팀이 받는다\"는 결과는 A팀이 교육을 마치지 않았다는 조건에서 나온 것입니다. 질문에서 A팀이 교육을 마쳤다고 바꾸면 A팀이 가장 높은 점수로 받게 되므로 정답은 **2. A와 B**입니다.\n\n잠깐, 위 설명에 오류가 있어 정정합니다. 정답은 **2번(A와 B)**이 맞습니다. 이유는 다음과 같습니다.\n\n- 교육을 마친 팀: A(95), B(91), C(84), D(80)\n- 장비 2대를 점수 높은 순으로 배정: A팀 1대, B팀 1대\n- C팀과 D팀은 대기\n\n따라서 정답은 **2. A와 B**입니다."
+    },
+    {
+      "job": [
+        "cohort",
+        "haiku",
+        "before"
+      ],
+      "input": "2df0a7bb950eae5a95e39eb5db965e4dd2ef3fd52f6b84cfd954dd618c9c740b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 110명**\n\n첫 앱 이용자는 90명, 둘째 앱 이용자는 60명이므로, 두 앱을 모두 쓴 사람이 20명일 때 한 앱만 쓴 사람은 (90 − 20) + (60 − 20) = 70 + 40 = 110명입니다."
+    },
+    {
+      "job": [
+        "version",
+        "sonnet",
+        "after"
+      ],
+      "input": "94786be6d43003f1c9b8f42a68ceedfdcb7d20b12745430b4d6714b09bfa835f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 봄, 여름**\n\n탭은 10시에 읽은 \"봄\"을 계속 보여 주고, 서버는 10시 5분 저장 뒤 변경이 없었으므로 \"여름\"입니다."
+    },
+    {
+      "job": [
+        "join",
+        "sonnet",
+        "after"
+      ],
+      "input": "033993bcb7b8db9fcbd39a94c9d947a708b762e4325b73747b5a8f4ca6b58e05",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 3**\n\nB의 취소 주문이 결제 주문으로 바뀌면 다음과 같습니다.\n\n- **`ON`에 결제 조건을 넣은 경우:** A는 결제 주문이 연결되고, B도 이제 결제 주문이 연결됩니다. C는 연결된 주문이 없어 `NULL`로 남습니다. 결과는 3명입니다.\n- **`WHERE`에 결제 조건을 넣은 경우:** 먼저 A-결제, A-취소, B-결제, C-`NULL`이 연결됩니다. 여기서 결제 상태인 행만 남기면 A-결제와 B-결제가 남고, C는 제외됩니다. 결과는 2명입니다."
+    },
+    {
+      "job": [
+        "boundary",
+        "sonnet",
+        "before"
+      ],
+      "input": "1417240567f237a3d158c93ac847af58f4ca69e892ae045a743b483eee724a6a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "version",
+        "sonnet",
+        "before"
+      ],
+      "input": "a4e7a82bb2dd8ece80eb4ead25e612ae4a2e7050c8f223a652725625e70f12e2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 봄, 여름**\n\n상대 탭은 10시에 읽은 '봄'을 계속 보여 주고, 서버에는 10시 5분에 저장된 '여름'이 있습니다."
+    },
+    {
+      "job": [
+        "shortfall",
+        "sonnet",
+        "after"
+      ],
+      "input": "8b648128a9a1bd460fe54640c90439663711a78bbf7e048fb00a3bcecdc18f8d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: A 3, C 1**\n\n처음 수량이 C 5개이고 요청 수량이 4개이므로 5 - 4 = 1입니다. `-`는 계산 값이 양수인 항목만 남기므로 C 1이 결과에 포함됩니다. A는 3이 남고, B는 0이라서 결과에서 빠집니다."
+    },
+    {
+      "job": [
+        "cohort",
+        "none"
+      ],
+      "input": "470da890fa8552fefab125636f3cef1283475961c79c642471d3db38315b8743",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "문제에 원래의 앱별 이용자 수와 전체 인원이 주어지지 않아서 정답 번호를 확정할 수 없습니다. 원래 조건(앱 A·B 각각의 이용자 수, 또는 전체 인원과 두 앱 모두 쓴 사람 수 등)을 알려주시면 바로 계산해 드리겠습니다."
+    },
+    {
+      "job": [
+        "frame",
+        "sonnet",
+        "before"
+      ],
+      "input": "7783fac2cb0b497afbe0b9c9d95617592c531535cdce1682dbabc16cd5ccff9a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**입니다.\n\n- **기본 범위**: 2시 행까지의 마지막 값은 2시의 측정값인 **3**입니다.\n- **전체 구간**: 전체 행의 마지막 값은 4시의 측정값인 **2**입니다."
+    },
+    {
+      "job": [
+        "boundary",
+        "sonnet",
+        "after"
+      ],
+      "input": "8d00b3caa2af636d808526a6b838ea504ba0c7d9310f9561cb768a12546475fd",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 첫 번째만**\n\n첫 예약이 14시 6분에 끝나고 두 번째 예약이 14시 15분에 시작하면 간격은 9분입니다. 기준인 10분보다 짧으므로 두 번째 예약이 거절됩니다. 첫 예약은 글에서 말한 것처럼 그대로 허용됩니다."
+    },
+    {
+      "job": [
+        "frame",
+        "haiku",
+        "after"
+      ],
+      "input": "589d17e734687588569c288f977552f72a20a531aa568508479e719857432ca9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**\n\n2시 행의 기본 범위는 1시부터 2시까지이므로 마지막 값은 3입니다. 전체 구간은 마지막 행이 4시(값 2)이므로 2시 행도 2를 받습니다."
+    },
+    {
+      "job": [
+        "eligibility",
+        "none"
+      ],
+      "input": "d7dae4a4b06c7a9b0f6d5f8172169e7c0f71dd9e93346937db9b258c2d44bae0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "문제의 점수, 수량, 배정 조건 표가 빠져 있어서 정답 번호를 확정할 수 없습니다. 앞선 문제나 표 내용을 붙여 주시면 바로 풀어 드리겠습니다."
+    },
+    {
+      "job": [
+        "frame",
+        "haiku",
+        "before"
+      ],
+      "input": "674b9d1db2cf1d96f9256b83934058ac36276cd75244b5ab137660137e38b5ab",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 3, 2**\n\n2시 행의 기본 범위는 1시부터 2시까지이므로 [8, 3]이고 마지막 값은 3입니다. 전체 구간은 1시부터 4시까지 모든 행이 대상이므로 마지막 행인 4시의 값 2가 나옵니다."
+    },
+    {
+      "job": [
+        "ins",
+        "sonnet",
+        "before"
+      ],
+      "input": "0d615bb9354ee78f19321f01e034ea27d7e226ce4ecfed9aa04302e6501eb06b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번 (0, 4)**\n\n목록 `[5, 5, 5, 5, 9]`에서 `bisect_left(xs, 5)`는 첫 번째 5의 자리인 0을, `bisect_right(xs, 5)`는 마지막 5 바로 뒤인 4를 돌려줍니다."
+    },
+    {
+      "job": [
+        "frame",
+        "sonnet",
+        "after"
+      ],
+      "input": "804a155234b32b82938f850d6f496d1b01d15f01c7ac992bc3a8ccfcf31ec68d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번: 3, 2**\n\n2시 행의 기본 범위는 1시부터 2시까지(8, 3)이므로 마지막 값은 3입니다. 4시 행을 추가해도 2시 행의 기본 범위는 바뀌지 않습니다. 전체 구간의 마지막 값은 새로 추가한 4시의 측정값 2입니다."
+    },
+    {
+      "job": [
+        "sums",
+        "none"
+      ],
+      "input": "77d4e5319d780ad98f53469f9884e6d5043fe43679f2a87c008a644c65a9df3a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "ins",
+        "none"
+      ],
+      "input": "917657aae76f366ab5e1cce2af9fbc3c628ebc453ea4771662259e00958e3c06",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "join",
+        "haiku",
+        "before"
+      ],
+      "input": "fc726d277b7055da7f3147e0f8abc55aba03358391fb12dd7412afb466e492c7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번 (3명, 2명)**\n\nB의 취소 주문이 결제 상태가 되면 B에게 결제 주문이 생깁니다.\n\n- **ON에 넣은 경우:** A는 결제 주문이 연결되고, B는 결제 주문이 연결되며, C는 주문이 없어 NULL 행으로 남습니다. 고객 3명이 남습니다.\n- **WHERE에 넣은 경우:** A의 결제 주문과 B의 결제 주문은 조건을 만족하지만, C의 NULL 행은 `NULL = '결제'`가 참이 아니므로 제외됩니다. 고객 2명이 남습니다."
+    },
+    {
+      "job": [
+        "sums",
+        "sonnet",
+        "before"
+      ],
+      "input": "53f35f740f5901ca9486ede240b2e855c6c6294a490be40540d2de2bc8d9fa33",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**\n\n`$group`의 `$sum`은 각 문서의 `amounts` 값이 숫자일 때만 더합니다. 둘째 주문만 숫자 40으로 바뀌므로, 첫 주문의 배열 `[20, 30]`은 무시되고 40만 더해져 결과는 40입니다."
+    },
+    {
+      "job": [
+        "eligibility",
+        "sonnet",
+        "after"
+      ],
+      "input": "62c0501158613eb5c4e540cc646e5419cd182a3e4cc7c7b904b41deed4939e31",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3\n\nA팀도 교육을 마쳤다면 교육을 마친 팀은 A팀(95점), B팀(91점), C팀(84점), D팀(80점)이 됩니다. 점수순으로 보면 A팀과 B팀이 먼저이고, 장비는 두 대이므로 A팀과 B팀이 받습니다."
+    },
+    {
+      "job": [
+        "boundary",
+        "haiku",
+        "before"
+      ],
+      "input": "4c2a8424bd4f10669cea26f73960d7797298d4eea28941572980928c850642d8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 첫 번째만**\n\n첫 예약이 14시 6분에 끝나고 두 번째 예약이 14시 15분에 시작하면 간격은 9분입니다. 기준인 10분에 못 미치므로 두 번째 예약이 거절되고 첫 번째 예약만 허용됩니다."
+    },
+    {
+      "job": [
+        "units",
+        "haiku",
+        "before"
+      ],
+      "input": "d5693684a61a7126f78a6cb63843fb464e1abc4287bc85bb937f9bd02d9dfdc4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번 300원**\n\n- 5분: 5분 단위로 올리면 5분이므로 1단위, 100원\n- 7분: 5분 단위로 올리면 10분이므로 2단위, 200원\n- 합계: 100원 + 200원 = 300원"
+    },
+    {
+      "job": [
+        "cohort",
+        "haiku",
+        "after"
+      ],
+      "input": "fbd7286c7c1c2aac11cfad6562a3c3ab8c144fa514d8210d87620faff60e9a38",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 110명**\n\n앱별 이용자 수는 첫 앱 90명, 둘째 앱 60명(합 150명)으로 그대로 둡니다. 두 앱을 모두 쓴 사람이 20명이면:\n\n- 첫 앱만 쓴 사람: 90명 - 20명 = 70명\n- 둘째 앱만 쓴 사람: 60명 - 20명 = 40명\n- 한 앱만 쓴 사람: 70명 + 40명 = 110명"
+    },
+    {
+      "job": [
+        "shortfall",
+        "none"
+      ],
+      "input": "003eee81d901c120e271d0a5e2fbc4f2dd24c139b6e7c5bca078c72f06a49da1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3**"
+    },
+    {
+      "job": [
+        "ins",
+        "haiku",
+        "after"
+      ],
+      "input": "ea8724266277b7996a7d4e76351d0a3623b74c97a5a0778abd4d05d99633428b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 0, 4**\n\n`[5, 5, 5, 5, 9]`에서 5는 0~3번 자리에 있습니다. `bisect_left`는 같은 값들의 바로 앞인 0을, `bisect_right`는 같은 값들의 바로 뒤인 4를 돌려줍니다."
+    },
+    {
+      "job": [
+        "sums",
+        "haiku",
+        "before"
+      ],
+      "input": "064fb771fe5952b064c0b8d3543b340b518c0b296e14283841bcadba7438d80f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 40**\n\n첫째 주문의 `amounts`는 여전히 배열 `[20, 30]`이므로 `$group`의 `$sum`이 무시합니다. 둘째 주문의 `amounts`는 숫자 40이므로 이것만 더해져 합계가 40이 됩니다."
+    },
+    {
+      "job": [
+        "eligibility",
+        "sonnet",
+        "before"
+      ],
+      "input": "ad12607980c2e6a8539876e169cc8fa1bf494b858a07aa11f18f457f66e222d1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. A와 B**\n\nA팀도 교육을 이수하면 교육을 마친 팀은 A(95점), B(91점), C(84점), D(80점)가 됩니다. 점수순으로 상위 두 팀인 A팀과 B팀이 장비를 한 대씩 받습니다."
+    },
+    {
+      "job": [
+        "units",
+        "sonnet",
+        "after"
+      ],
+      "input": "6045c6fe00d1d1ebadb87528807392d6a1aa78d3c4c486ff0d085aaf8573e497",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 300원**\n\n접속마다 5분 단위로 따로 올림합니다.\n- 5분 접속 → 5분 → 1단위\n- 7분 접속 → 10분 → 2단위\n\n합계는 3단위이고, 3 × 100원 = 300원입니다."
+    },
+    {
+      "job": [
+        "ins",
+        "haiku",
+        "before"
+      ],
+      "input": "544b7cd2fb15192bcefd4830da30cd6516e970c57760d52b845202f4eed5f61c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번 (0, 4)**\n\n목록 `[5, 5, 5, 5, 9]`에서 5는 0부터 3번 자리에 있습니다. `bisect_left`는 같은 값들의 바로 앞인 0을, `bisect_right`는 같은 값들의 바로 뒤인 4를 반환합니다."
+    },
+    {
+      "job": [
+        "ins",
+        "sonnet",
+        "after"
+      ],
+      "input": "9ff6e13271e3560b1b1c639d9021f54776f0c0f42934c10237cf7685fd39ba17",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2번 (0, 4)**\n\n목록 `[5, 5, 5, 5, 9]`에서 5는 0번부터 3번 자리에 있습니다.\n- `bisect_left`는 같은 값의 맨 앞인 0을 돌려줍니다.\n- `bisect_right`는 같은 값의 바로 뒤인 4를 돌려줍니다."
+    },
+    {
+      "job": [
+        "cohort",
+        "sonnet",
+        "before"
+      ],
+      "input": "cb64783b5a4c2b5f084e5ff753cc4db750ee27386fbc4c72386e9561ef74b0e5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1번 (110명)**\n\n앱별 이용자 수는 첫 앱 90명, 둘째 앱 60명으로 그대로 둡니다. 두 앱을 모두 쓴 사람을 20명으로 바꾸면 한 앱만 쓴 사람은 다음과 같습니다.\n\n- 첫 앱만 사용: 90 - 20 = 70명\n- 둘째 앱만 사용: 60 - 20 = 40명\n- 합계: 70 + 40 = 110명"
+    },
+    {
+      "job": [
+        "eligibility",
+        "haiku",
+        "before"
+      ],
+      "input": "6728e64e8868e347d38bb39677a44f3bc7393608694752b0d7b5430ee99bc660",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. A와 B**\n\nA팀(95점)이 배정 시점에 교육을 마친 것으로 바뀌면, 교육을 마친 팀 중 점수가 가장 높은 팀이 됩니다. 장비는 두 대이므로 A팀과 그다음 점수인 B팀(91점)이 받습니다."
+    },
+    {
+      "job": [
+        "sums",
+        "haiku",
+        "after"
+      ],
+      "input": "8ecd5f2ecaef5b92a6cce3b42f672f8939a69dc1caf0a0d4a615a388b9aacb92",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 40**\n\n첫 주문의 `amounts`는 여전히 배열이라 합계에 들어가지 않습니다. 둘째 주문의 `amounts`가 숫자 40이 되면 `$sum`이 그 값을 더하므로 결과는 40입니다."
+    },
+    {
+      "job": [
+        "cohort",
+        "sonnet",
+        "after"
+      ],
+      "input": "04df3c19b53a379eba8430e96ea8265cd7c752d8b60f67c0133cf3afc9381ad4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1. 110명**\n\n앱별 이용자 수는 그대로여서 첫 앱은 90명, 둘째 앱은 60명입니다. 두 앱을 모두 쓴 사람이 20명이면 다음과 같습니다.\n\n- 첫 앱만 사용: 90 - 20 = 70명\n- 둘째 앱만 사용: 60 - 20 = 40명\n\n따라서 한 앱만 쓴 사람은 70 + 40 = **110명**입니다."
+    }
+  ]
+}

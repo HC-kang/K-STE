@@ -1,0 +1,1188 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "skill",
+        "join",
+        "haiku",
+        "before"
+      ],
+      "input": "c4dbb335ed59a6ac87491d96801618a897857a944e7d1c21c0de3fd30fdd6ac2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "결제 조건을 ON에 넣으면 고객 3명(A, B, C)이 모두 남고, WHERE에 넣으면 A 1명만 남습니다. LEFT JOIN은 ON 조건으로 주문을 연결한 뒤 WHERE 조건으로 행을 거르므로, 같은 조건이라도 어느 절에 두느냐에 따라 고객 수가 달라집니다.\n\n| 조건 위치 | 결과 행 | 고객 수 |\n|---|---|---|\n| ON | 3행 | 3명 |\n| WHERE | 1행 | 1명 |\n\n```sql\n-- 결제 조건을 ON에 둠: 고객 3명\nSELECT c.id, o.id, o.status\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\n AND o.status = '결제';\n\n-- 결제 조건을 WHERE에 둠: 고객 1명\nSELECT c.id, o.id, o.status\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\nWHERE o.status = '결제';\n```\n\n위 열 이름(`customer_id`, `status`)은 예시이므로 실제 스키마 이름으로 바꾸십시오.\n\nON에 넣은 경우는 다음과 같습니다.\n- A: 결제 주문이 연결됩니다. 취소 주문은 조건에 맞지 않아 연결되지 않습니다. A는 1행입니다.\n- B: 결제 주문이 없어 연결할 주문이 없습니다. B는 주문 열이 NULL인 1행으로 남습니다.\n- C: 주문이 없어 주문 열이 NULL인 1행으로 남습니다.\n\nWHERE에 넣은 경우는 먼저 모든 주문을 연결한 뒤 `상태 = '결제'`를 적용합니다.\n- A의 결제 주문: 조건이 참이므로 남습니다.\n- A의 취소 주문: 조건이 거짓이므로 제외됩니다.\n- B의 취소 주문: 조건이 거짓이므로 제외됩니다. B에는 이 행만 있어서 B 전체가 사라집니다.\n- C의 NULL 행: 상태가 NULL이라 `NULL = '결제'`는 참이 아니므로 제외됩니다. C 전체가 사라집니다.\n\n고객 수를 셀 때는 `COUNT(DISTINCT c.id)`를 쓰십시오. 결제 주문이 여러 건인 고객은 행 수로 세면 중복으로 집계됩니다. 주문의 배송지 열은 조건에 쓰지 않았으므로 고객 수에는 영향을 주지 않습니다.\n\n고객 목록을 만들 때는 결제 조건을 ON에 두십시오. 결제 여부로 행을 거르는 조건을 WHERE에 두면 결제 주문이 없는 고객이 목록에서 빠집니다."
+    },
+    {
+      "job": [
+        "skill",
+        "join",
+        "haiku",
+        "after"
+      ],
+      "input": "33f6d402efc70b837ed56edd7df10688eacde3cf30d445f701845b437264d2e1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "결제 조건을 ON에 넣으면 고객 3명이 모두 남고, WHERE에 넣으면 A 한 명만 남습니다. 두 조건은 연결을 정하는 시점과 행을 거르는 시점이 달라서 결과가 다릅니다.\n\n| 조건 위치 | 고객 수 | 남는 행 |\n|---|---|---|\n| ON | 3 | A(결제 주문), B(주문 없음으로 처리), C(주문 없음으로 처리) |\n| WHERE | 1 | A(결제 주문) |\n\nSQL 열 이름은 설명용입니다.\n\n```sql\n-- 결제 조건을 ON에 넣은 경우: 고객 3명\nSELECT c.id, o.id AS order_id, o.status\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\n AND o.status = '결제';\n\n-- 결제 조건을 WHERE에 넣은 경우: 고객 1명\nSELECT c.id, o.id AS order_id, o.status\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\nWHERE o.status = '결제';\n```\n\nON은 연결할 주문을 고르는 단계입니다. 결제 조건을 ON에 넣으면 결제 주문만 연결 대상이 됩니다. 연결할 주문이 없는 고객도 LEFT JOIN으로 남고, 주문 열만 NULL이 됩니다. 그래서 A는 결제 주문과 연결되고, B와 C는 주문 열이 NULL인 채로 남습니다.\n\nWHERE는 연결을 모두 끝낸 뒤에 조건이 참인 행만 남기는 단계입니다. 조건을 WHERE에 넣으면 먼저 모든 주문이 연결됩니다. 그다음 행마다 상태를 확인합니다.\n\n- A의 결제 주문: 상태가 '결제'이므로 남습니다.\n- A의 취소 주문: 상태가 '취소'이므로 빠집니다.\n- B의 취소 주문: 상태가 '취소'이므로 빠집니다.\n- C의 행: 연결된 주문이 없어 상태가 NULL입니다. NULL = '결제'는 참이 아니므로 빠집니다.\n\n그래서 WHERE 조건은 주문이 없는 고객까지 걸러 내고, 고객 수가 1명이 됩니다.\n\n고객을 남기면서 결제 주문만 연결하려면 결제 조건을 ON에 넣으십시오."
+    },
+    {
+      "job": [
+        "skill",
+        "join",
+        "sonnet",
+        "after"
+      ],
+      "input": "2ac7ca98d5ecb393ad1821430b78f3daa5df90dacadfd6c6d81922c126cbaedd",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "결제 조건을 `ON`에 넣으면 A, B, C **3명**이 모두 남고, `WHERE`에 넣으면 A **1명**만 남습니다. `ON`은 고객에게 어떤 주문을 연결할지 정하지만, `WHERE`는 연결이 끝난 행을 걸러내기 때문입니다.\n\n**결제 조건을 `ON`에 넣은 경우**\n\n고객 번호가 같고 결제 상태인 주문만 연결합니다. 연결할 주문이 없는 고객도 `LEFT JOIN`이 주문 열을 `NULL`로 두고 남깁니다.\n\n| 고객 | 연결 결과 | 최종 결과 |\n|---|---|---|\n| A | 결제 주문 | 남음 |\n| B | `NULL` | 남음 |\n| C | `NULL` | 남음 |\n\n결과는 3행, 고객 3명입니다.\n\n**결제 조건을 `WHERE`에 넣은 경우**\n\n먼저 고객 번호만으로 주문을 연결하고, 그다음 주문 상태가 결제인 행만 남깁니다.\n\n| 고객 | 연결 결과 | `WHERE` 적용 후 |\n|---|---|---|\n| A | 결제 주문 | 남음 |\n| A | 취소 주문 | 제외 |\n| B | 취소 주문 | 제외 |\n| C | `NULL` | 제외 |\n\n연결 직후에는 4행, 고객 3명이지만 `WHERE`를 적용하면 1행, 고객 1명이 됩니다.\n\n- **B:** 취소 주문이 연결되므로 주문 열이 `NULL`인 행은 생기지 않습니다. 그 취소 주문 행이 `WHERE`에서 빠지면 B의 행은 하나도 남지 않습니다.\n- **C:** 주문 열이 `NULL`인 행이 생깁니다. 하지만 `NULL`은 결제 조건에서 참이 아니므로 `WHERE`에서 빠집니다.\n\n따라서 결제한 주문이 없는 고객도 목록에 남기려면 결제 조건을 `ON`에 넣어야 합니다."
+    },
+    {
+      "job": [
+        "skill",
+        "join",
+        "sonnet",
+        "before"
+      ],
+      "input": "7fc93c1f9ec11a4288012cb5be45a0fa7aebdce74c984ef631d0025bf9777666",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "결제 조건을 `ON`에 넣으면 고객 A, B, C 세 명이 모두 남고, `WHERE`에 넣으면 A 한 명만 남습니다. `ON`은 어떤 주문을 연결할지 정하지만, `WHERE`는 연결이 끝난 뒤에 고객이 포함된 행까지 걸러내기 때문입니다.\n\n아래 SQL의 테이블명, 열 이름, 상태값은 설명용 예시입니다.\n\n**조건을 `ON`에 넣은 경우**\n\n```sql\nSELECT c.name, o.status, o.shipping_address\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\n AND o.status = '결제';\n```\n\n| 고객 | 주문 상태 | 배송지 |\n|---|---|---|\n| A | 결제 | 결제한 주문의 배송지 |\n| B | NULL | NULL |\n| C | NULL | NULL |\n\n결제한 주문만 연결 대상이 됩니다. B와 C는 연결할 주문이 없으므로, `LEFT JOIN`이 고객은 남기고 주문 열을 NULL로 채웁니다.\n\n**조건을 `WHERE`에 넣은 경우**\n\n```sql\nSELECT c.name, o.status, o.shipping_address\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\nWHERE o.status = '결제';\n```\n\n먼저 고객 번호만으로 주문을 연결한 뒤, 결제 조건이 참인 행만 남깁니다.\n\n| 고객 | 연결한 주문 상태 | `WHERE` 결과 |\n|---|---|---|\n| A | 결제 | 남음 |\n| A | 취소 | 제외 |\n| B | 취소 | 제외 |\n| C | NULL | 제외 |\n\n- B는 주문이 연결되지만 상태가 취소라서 제외됩니다.\n- C는 `LEFT JOIN`이 남긴 행의 주문 상태가 NULL입니다. `NULL = '결제'`는 참이 아니므로 C도 제외됩니다.\n\n**배송지를 읽을 때 주의할 점**\n\n`ON` 방식의 결과에서 B의 배송지가 NULL이어도 B에게 주문이나 배송지가 없다는 뜻은 아닙니다. B의 취소한 주문에도 배송지가 적혀 있지만, 그 주문은 연결 대상에서 빠졌습니다.\n\n결제한 주문이 없는 고객도 목록에 남기려면 결제 조건을 `ON`에 두십시오."
+    },
+    {
+      "job": [
+        "skill",
+        "frame",
+        "haiku",
+        "after"
+      ],
+      "input": "626ede4dd28e0690376cf0c2e732f371ff289d067e14280dc29b387309b5767c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "첫 줄은 8, 둘째 줄은 3, 셋째 줄은 6입니다. 기본 범위에서는 각 줄의 계산 범위가 첫 행부터 자기 행까지이므로, 줄마다 자기 행의 값이 나옵니다. 전체 구간을 지정하면 세 줄 모두 6입니다.\n\n정렬은 행의 순서만 정할 뿐입니다. `last_value`는 계산 범위의 마지막 행 값을 돌려주는데, 기본 범위는 행마다 한 행씩 늘어납니다. 시각이 모두 달라서 현재 행과 시각이 같은 뒤쪽 행이 없으므로, 범위의 끝은 현재 행이 됩니다.\n\n- 1시 행: 범위는 1시 한 행이고 마지막 값은 8입니다.\n- 2시 행: 범위는 1시부터 2시까지이고 마지막 값은 2시의 3입니다.\n- 3시 행: 범위는 1시부터 3시까지이고 마지막 값은 3시의 6입니다.\n\n전체 구간은 `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`으로 지정합니다. 이때 모든 행의 범위가 첫 행부터 마지막 행(3시)까지가 되므로, 세 줄 모두 마지막 측정값 6을 받습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "frame",
+        "haiku",
+        "before"
+      ],
+      "input": "7ed596e70dd76221e76d361a23c3d01bbe1a84393c05fad6a92d8bba6145405a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "기본 프레임 때문에 첫 줄과 둘째 줄 값이 다르게 나옵니다. `last_value`는 전체의 마지막 행을 돌려주지 않고, 각 행의 계산 범위 안에서 마지막 행의 값을 돌려줍니다. 시각이 모두 달라서 각 행의 범위는 그 행까지 자라납니다.\n\n정렬 기준이 있을 때 기본 범위는 첫 행부터 현재 행과 정렬 값이 같은 마지막 행까지입니다. 이 자료에는 같은 시각이 없으므로 현재 행이 곧 범위의 끝입니다.\n\n| 행 | 시각 | 값 | 계산 범위 | last_value |\n|---|---|---|---|---|\n| 1 | 1시 | 8 | 1시 | 8 |\n| 2 | 2시 | 3 | 1시부터 2시까지 | 3 |\n| 3 | 3시 | 6 | 1시부터 3시까지 | 6 |\n\n첫 줄은 범위가 [8]이라 8이 나오고, 둘째 줄은 범위가 [8, 3]이라 3이 나옵니다. 장비가 1층에 있다는 사실은 계산에 영향을 주지 않습니다.\n\n전체 구간을 지정하면 모든 행의 범위가 첫 행부터 마지막 행까지가 됩니다. 그러면 세 줄 모두 마지막 행의 값인 6이 나옵니다.\n\n```sql\nSELECT ts, value,\n       last_value(value) OVER (\n         ORDER BY ts\n         RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n       ) AS last_val\nFROM measurements;\n```\n\n이 예시의 테이블과 열 이름은 설명을 위해 임의로 붙인 것입니다. 실제 환경에서는 사용하는 이름으로 바꾸십시오.\n\n마지막 측정값을 모든 행에 같이 보려면 위처럼 전체 구간을 지정하십시오."
+    },
+    {
+      "job": [
+        "skill",
+        "frame",
+        "sonnet",
+        "before"
+      ],
+      "input": "5af018df11dec09d247cf35d30c429bfb9b1a66ad65ae2f07759845d7fc61fc3",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "전체 구간을 지정하면 세 줄 모두 마지막 측정값인 **6**이 아니라, 굵게 표시할 필요 없이 6이 나옵니다. 첫 줄과 둘째 줄이 다른 이유는 `ORDER BY`만 쓴 기본 범위가 전체 행이 아니라 현재 행의 시각까지이기 때문입니다.\n\n`last_value`는 각 행의 계산 범위에서 마지막 행의 값을 돌려줍니다. 지금 자료는 시각이 모두 다르므로, 기본 범위의 마지막 행은 현재 행입니다. 그래서 각 줄에 그 줄의 측정값이 그대로 나옵니다.\n\n| 시각 | 측정값 | 기본 범위 | 기본 결과 | 전체 구간 결과 |\n|---|---|---|---|---|\n| 1시 | 8 | 1시 | 8 | 6 |\n| 2시 | 3 | 1시부터 2시 | 3 | 6 |\n| 3시 | 6 | 1시부터 3시 | 6 | 6 |\n\n모든 줄에서 마지막 측정값을 보려면 다음처럼 전체 구간을 지정하십시오. `value`, `measured_at`, `measurements`는 예시 이름이므로 실제 이름으로 바꾸십시오.\n\n```sql\nSELECT measured_at,\n       value,\n       last_value(value) OVER (\n           ORDER BY measured_at\n           ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING\n       ) AS latest_value\nFROM measurements\nORDER BY measured_at;\n```"
+    },
+    {
+      "job": [
+        "skill",
+        "frame",
+        "sonnet",
+        "after"
+      ],
+      "input": "5d3b146cc767e4c83953b27b6804ef895bc61bca802181310b739c08c92c67d5",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "첫 줄과 둘째 줄의 값이 다른 것은 기본 범위가 현재 행에서 끝나 행마다 '마지막 행'이 달라지기 때문입니다. 전체 구간을 지정하면 세 행 모두 3시의 측정값인 6이 나옵니다.\n\n`last_value`는 데이터 전체가 아니라 각 행의 계산 범위에서 마지막 값을 가져옵니다. 기본 범위는 현재 행과 시각이 같은 마지막 행까지인데, 지금은 시각이 모두 달라서 현재 행이 범위의 끝입니다. 시간순 정렬은 행의 순서를 정할 뿐이고, 기본 범위를 마지막 시각까지 넓히지는 않습니다.\n\n| 현재 행 | 기본 범위의 측정값 | 기본 범위의 결과 | 전체 구간의 결과 |\n|---|---|---|---|\n| 1시 | 8 | 8 | 6 |\n| 2시 | 8, 3 | 3 | 6 |\n| 3시 | 8, 3, 6 | 6 | 6 |"
+    },
+    {
+      "job": [
+        "skill",
+        "sums",
+        "haiku",
+        "before"
+      ],
+      "input": "7b677accb2ffbc7f99caef5656acf6928027d35a625b0c48b71083b9b5dd5b14",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "결과가 0인 이유는 두 `$sum`이 같은 필드를 받아도 계산 방식이 다르기 때문입니다. `$project`의 `$sum`은 한 문서 안의 배열 원소를 더하지만, `$group`의 `$sum`은 각 문서의 필드 값이 숫자일 때만 더합니다.\n\n- `$project`에서 `$sum: \"$amounts\"`는 배열 `[20, 30]`의 원소를 더해 50을 냅니다. 둘째 주문 `[40]`은 40입니다.\n- `$group`에서 `$sum: \"$amounts\"`를 주면 각 문서의 `amounts` 값 자체를 봅니다. 이 값은 배열이므로 숫자가 아니어서 더해지지 않습니다. 더할 숫자가 하나도 없으므로 합계는 0입니다.\n\n두 주문의 주문자가 같아서 한 그룹으로 묶였지만, 그룹 합계는 배열이 아닌 숫자 값에만 적용됩니다. 금액을 합산하려면 `$group` 앞에서 `$unwind: \"$amounts\"`로 배열을 풀어 각 원소를 별도 문서로 만드십시오. 그러면 `$group`의 `$sum: \"$amounts\"`가 20, 30, 40을 더해 90을 냅니다."
+    },
+    {
+      "job": [
+        "skill",
+        "sums",
+        "haiku",
+        "after"
+      ],
+      "input": "978ffd596fc17bd50edb9e25d2f376485c190c1590206fb1d547ba381b5e0906",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "$group에서 두 주문의 합계가 0이 되는 이유는 $group의 `$sum`이 배열 안의 숫자를 펼쳐 더하지 않고, 필드 값이 숫자일 때만 더하기 때문입니다. 두 주문의 `amounts`가 모두 배열이어서 더할 숫자가 없으므로 결과가 0입니다.\n\n같은 `$sum`이라도 쓰이는 단계에 따라 동작이 다릅니다. $project에서 `$sum`에 `\"$amounts\"`를 넘기면 그 문서의 배열 원소를 모두 더합니다. 첫 주문은 [20, 30]에서 50이 되고, 둘째 주문은 [40]에서 40이 됩니다. $group에서 `$sum`에 `\"$amounts\"`를 넘기면 각 문서의 `amounts` 값을 그대로 받습니다. 그 값은 배열이고, 배열은 숫자가 아니므로 합계에 들어가지 않습니다. 그래서 오류 없이 0이 나옵니다.\n\n두 주문이 주문자 기준으로 한 그룹에 묶이는 것은 맞습니다. 원인은 그룹을 묶는 방식이 아니라, $group의 `$sum`이 배열 원소를 더하지 않는다는 점입니다."
+    },
+    {
+      "job": [
+        "skill",
+        "sums",
+        "sonnet",
+        "after"
+      ],
+      "input": "d09ab388661b6d93792130576f685eed4777ee649f42af17b437f6cb62bb5e53",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "`$group`의 `$sum`은 각 문서의 `$amounts` 값이 숫자일 때만 더하는데, 두 주문의 `$amounts` 값은 배열이라서 합계가 0입니다.\n\n같은 `$sum`에 `\"$amounts\"`를 줘도 어느 단계에서 쓰느냐에 따라 계산이 다릅니다.\n\n- **`$project`:** 문서 하나의 배열 안에 있는 수들을 더합니다. 첫 주문은 20 + 30 = 50이고, 둘째 주문은 40입니다.\n- **`$group`:** 각 문서의 `$amounts` 값 자체를 보고, 배열 안의 수는 꺼내 더하지 않습니다. 첫 주문의 값 `[20, 30]`과 둘째 주문의 값 `[40]`은 모두 배열이라 더할 숫자가 하나도 없으므로 결과가 0입니다.\n\n둘째 주문처럼 배열에 수가 하나만 있어도 `[40]`은 숫자가 아니라 배열이므로 `$group`의 합계에 들어가지 않습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "sums",
+        "sonnet",
+        "before"
+      ],
+      "input": "96b80ab6e17eb5c39ccf72331da7386d5e03acaf4f6a26bf9bb87d30ad9dc488",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "`$group`의 `$sum`은 배열 안의 수를 꺼내 더하지 않아서 합계가 0이 됩니다. 같은 `\"$amounts\"`를 넘겨도 `$project`와 `$group`에서 `$sum`이 더하는 대상이 다릅니다.\n\n- **`$project`:** `$sum`에 `\"$amounts\"` 하나를 넘기면 그 문서의 배열 안에 있는 수를 더합니다. 그래서 첫 주문은 20 + 30 = 50, 둘째 주문은 40이 됩니다.\n- **`$group`:** `$sum`은 각 문서의 `amounts` 값 자체가 숫자일 때만 더합니다. 두 주문의 값은 `[20, 30]`과 `[40]`으로 모두 배열입니다. 배열은 숫자가 아니어서 더할 값이 하나도 없고, 결과는 0입니다. 둘째 주문처럼 원소가 하나뿐인 배열도 마찬가지입니다.\n\n두 주문의 합계를 구하려면 `$group`에서 `$sum`을 겹쳐 `total: { $sum: { $sum: \"$amounts\" } }`로 쓰십시오. 안쪽 `$sum`이 주문별 배열을 50과 40으로 만들고, 바깥쪽 `$sum`이 두 수를 더해 90이 됩니다."
+    },
+    {
+      "job": [
+        "skill",
+        "ins",
+        "haiku",
+        "after"
+      ],
+      "input": "065683b5cefd3e9b7f15b8de4a4a304ffae042422446172e491a60958aa2272a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "아닙니다. `bisect_right`의 결과 4는 맞는 값입니다. 이 함수가 돌려주는 것은 값을 넣을 위치이고, 그 자리에 있는 원소의 번호가 아닙니다. `xs`는 `[2, 5, 5, 5, 9]`이고 5는 1, 2, 3번 자리에 있습니다. `bisect_right`는 같은 값들의 바로 뒤를 가리키므로 3번 다음인 4를 돌려줍니다. 4번 자리의 9는 삽입 위치 바로 뒤에 있는 원소일 뿐이며 결과를 정하는 값이 아닙니다. 4번 자리에 5를 넣으면 `[2, 5, 5, 5, 5, 9]`가 되어 정렬이 유지됩니다.\n\n`bisect_left`는 같은 값들의 바로 앞을 가리킵니다. 같은 `xs`에서 `bisect_left(xs, 5)`는 첫 번째 5가 있는 1을 돌려줍니다. 두 함수는 값이 이미 목록에 있을 때 같은 값들의 앞을 쓸지 뒤를 쓸지만 다릅니다. 그래서 같은 값이 여러 개 있는 목록에서는 `bisect_left`는 1, `bisect_right`는 4를 돌려줍니다."
+    },
+    {
+      "job": [
+        "skill",
+        "ins",
+        "haiku",
+        "before"
+      ],
+      "input": "ce2616017b247c54dcfdd6b96526c094fe0eedb610ec557918a049af4626a816",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "틀린 결과가 아닙니다. `bisect_right`가 돌려준 4는 값 5 뒤에 새 값을 넣을 위치입니다. 4번 자리의 9는 그 위치에 이미 있던 값입니다.\n\n`xs = [2, 5, 5, 5, 9]`에서 5는 0부터 셀 때 1, 2, 3번 자리에 있습니다. `bisect_right`는 같은 값들의 바로 뒤를 가리키므로 3 다음인 4를 돌려줍니다. `xs.insert(4, 5)`를 실행하면 `[2, 5, 5, 5, 5, 9]`가 되고, 9는 5번 자리로 밀려납니다.\n\n| 함수 | 반환값 | 가리키는 위치 |\n|---|---|---|\n| `bisect_left` | 1 | 같은 값들의 바로 앞 |\n| `bisect_right` | 4 | 같은 값들의 바로 뒤 |\n\n두 함수 모두 정렬을 유지하는 삽입 위치를 돌려줍니다. 값이 없으면 두 결과가 같습니다. 값이 여러 개 있을 때만 달라집니다.\n\n5가 목록에 있는지 찾으려면 `bisect_left`로 위치 `i`를 구한 뒤 `i < len(xs) and xs[i] == 5`를 비교하십시오. 이때 `bisect_right`의 결과를 그대로 쓰면 5가 없는 자리를 가리키게 됩니다."
+    },
+    {
+      "job": [
+        "skill",
+        "ins",
+        "sonnet",
+        "before"
+      ],
+      "input": "4c1e0d7bc5a9355b7769527163d3a88e6669c74a96aeaba19e9a92268f2ebea1",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "틀리지 않았습니다. `bisect_right`가 돌려준 4는 5가 있는 자리가 아니라, **새 5를 넣으면 정렬이 유지되는 위치**입니다.\n\n`xs = [2, 5, 5, 5, 9]`에서 마지막 5는 3번 자리에 있습니다. 4번 위치에 5를 넣으면 마지막 5의 바로 뒤, 9의 바로 앞에 들어갑니다. 이때 9는 한 칸 뒤로 밀립니다.\n\n`bisect_left`와 `bisect_right`는 값이 이미 있을 때 같은 값들의 어느 쪽을 가리키는지가 다릅니다.\n\n| 호출 | 결과 | 가리키는 위치 | 5를 넣은 뒤의 목록 |\n|---|---|---|---|\n| `bisect_left(xs, 5)` | 1 | 첫 번째 5의 바로 앞 | `[2, 5, 5, 5, 5, 9]` |\n| `bisect_right(xs, 5)` | 4 | 마지막 5의 바로 뒤 | `[2, 5, 5, 5, 5, 9]` |\n\n숫자만 넣으면 두 목록은 똑같아 보입니다. 하지만 새 5가 들어간 자리는 `bisect_left`는 1번, `bisect_right`는 4번으로 서로 다릅니다. 두 함수는 위치만 돌려주며 `xs`를 바꾸지는 않습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "ins",
+        "sonnet",
+        "after"
+      ],
+      "input": "ba4c30cda72d31cb64e981026761d94e0a55b82b4a44e0886636d67f5f5d942f",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "틀리지 않았습니다. `bisect.bisect_right(xs, 5)`가 돌려준 4는 5가 있는 위치가 아니라, 정렬을 유지하면서 5를 새로 넣을 위치입니다.\n\n`xs`는 `[2, 5, 5, 5, 9]`이고, 5는 1번부터 3번 자리까지 있습니다. `bisect_right`는 같은 값들의 바로 뒤를 가리키므로 마지막 5(3번) 다음인 4를 돌려줍니다. 4번 자리에 5를 넣으면 9는 한 칸 뒤로 밀리고, 목록은 `[2, 5, 5, 5, 5, 9]`가 되어 정렬이 유지됩니다.\n\n`bisect_left(xs, 5)`는 같은 값들의 바로 앞을 가리키므로 첫 번째 5의 위치인 1을 돌려줍니다. 1번 자리에 넣어도 목록은 똑같이 `[2, 5, 5, 5, 5, 9]`가 됩니다. 다만 새로 넣은 5가 `bisect_left`에서는 기존 5들의 앞에, `bisect_right`에서는 뒤에 놓입니다."
+    },
+    {
+      "job": [
+        "skill",
+        "shortfall",
+        "haiku",
+        "before"
+      ],
+      "input": "1def5e79dbacd1f695a400f322307872da5791313b3e54d4344b51db73433ea4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "구분할 수 있습니다. `-` 연산자 결과로는 구분할 수 없고, `subtract`를 쓴 결과에서는 구분할 수 있습니다. `-`는 0과 음수를 버리므로 B와 C가 모두 결과에서 빠집니다.\n\n```python\nfrom collections import Counter\n\nstock = Counter(A=5, B=3, C=2)\nreq = Counter(A=2, B=3, C=4)\n\nprint(stock - req)        # Counter({'A': 3})\n\nstock.subtract(req)\nprint(stock)              # Counter({'A': 3, 'B': 0, 'C': -2})\n```\n\n| 상품 | 처음 | 요청 | `-` 결과 | `subtract` 결과 |\n|---|---|---|---|---|\n| A | 5 | 2 | 3 | 3 |\n| B | 3 | 3 | 없음 | 0 |\n| C | 2 | 4 | 없음 | -2 |\n\n`subtract` 결과로 보면 B는 0이므로 요청량 3개가 정확히 있었고 남은 것이 없습니다. C는 -2이므로 2개가 모자랍니다.\n\n`-` 결과에서는 B와 C가 둘 다 없음으로 보입니다. `Counter`는 없는 키를 `stock['C']`처럼 조회하면 0을 돌려주므로, 빠진 항목은 \"재고 0\"과 구분되지 않습니다.\n\n`subtract`는 `stock`을 직접 바꿉니다. 원래 값을 보존해야 하면 `result = stock.copy()`를 만든 뒤 `result.subtract(req)`를 호출하십시오."
+    },
+    {
+      "job": [
+        "skill",
+        "shortfall",
+        "haiku",
+        "after"
+      ],
+      "input": "79743166733b05a2b5e92e2317ab4bdb1c75e59762755d31a5b54b3f5d7d10f5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "아니요, `-` 결과만으로는 구분할 수 없습니다. B와 C가 둘 다 결과에서 빠졌기 때문입니다. `subtract` 결과에서는 B는 다 떨어졌고 C는 모자랐다는 것을 구분할 수 있습니다.\n\n`-` 연산자는 항목별 차이가 0 이하이면 그 항목을 결과에서 뺍니다. B는 3-3=0이라 빠졌고, C는 2-4=-2라 빠졌습니다. 0은 \"정확히 다 썼다\"는 뜻이고 음수는 \"요청량보다 적었다\"는 뜻인데, 두 경우 모두 결과에 항목이 없으므로 구분되지 않습니다.\n\n```python\nfrom collections import Counter\n\nstock = {\"A\": 5, \"B\": 3, \"C\": 2}\nrequest = {\"A\": 2, \"B\": 3, \"C\": 4}\n\n# 1) 연산자 -: 양수만 남음\nprint(Counter(stock) - Counter(request))   # Counter({'A': 3})\n\n# 2) subtract: 0과 음수도 유지 (같은 초기값으로 새로 만든 Counter에서 시험)\nc = Counter(stock)\nc.subtract(Counter(request))\nprint(c)                                   # Counter({'A': 3, 'B': 0, 'C': -2})\n```\n\n`subtract` 결과는 다음과 같습니다.\n\n- A: 5-2=3개가 남음\n- B: 3-3=0개, 모두 떨어졌고 모자라지는 않음\n- C: 2-4=-2, 2개가 모자람\n\n`subtract`에서 0은 다 떨어졌다는 뜻이고 음수는 모자란 수량이므로, 이 결과로 B와 C를 구분할 수 있습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "shortfall",
+        "sonnet",
+        "after"
+      ],
+      "input": "0d66466992cf8b7e149b15a1da28889fbc61c417bde6a93e63154177ec1afbed",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "`-` 연산의 결과만으로는 B와 C가 딱 맞게 소진됐는지, 모자란지 구분할 수 없습니다. `-`는 계산 값이 양수인 항목만 남기므로, 0인 B와 음수인 C가 똑같이 결과에서 빠집니다. `subtract`를 쓰면 다음과 같이 구분됩니다.\n\n| 상품 | 처음 수량 | 요청 수량 | `-` 결과 | `subtract` 결과 |\n|---|---|---|---|---|\n| A | 5개 | 2개 | 3 | 3 |\n| B | 3개 | 3개 | 없음 | 0 |\n| C | 2개 | 4개 | 없음 | -2 |\n\n- A는 요청량을 빼고 3개가 남습니다.\n- B는 요청량과 수량이 같아서 남는 것도, 모자란 것도 없습니다.\n- C는 요청량이 처음 수량보다 많아서 2개가 모자랍니다."
+    },
+    {
+      "job": [
+        "skill",
+        "shortfall",
+        "sonnet",
+        "before"
+      ],
+      "input": "72d980552b5806e86becabbb80d619ccc80fe84f5d22259e175509f6222e0fec",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "`-` 연산 결과만으로는 B와 C를 구분할 수 없습니다. `-`는 양수만 남기므로, 수량이 0이 된 B와 음수가 된 C가 모두 결과에서 빠집니다. 같은 초기값에 `subtract`를 쓰면 B는 0, C는 -2로 남아 B는 요청량을 채우고 다 떨어졌고 C는 2개 모자란다는 것을 알 수 있습니다.\n\n```python\nfrom collections import Counter\n\nrequest = Counter(A=2, B=3, C=4)\n\nstock = Counter(A=5, B=3, C=2)\nresult = stock - request\nprint(result)  # Counter({'A': 3})\n\nstock = Counter(A=5, B=3, C=2)\nstock.subtract(request)\nprint(stock)   # Counter({'A': 3, 'B': 0, 'C': -2})\n```\n\n| 상품 | 처음 | 요청 | `-` 결과 | `subtract` 결과 | 뜻 |\n|---|---|---|---|---|---|\n| A | 5 | 2 | 3 | 3 | 3개 남음 |\n| B | 3 | 3 | 항목 없음 | 0 | 남지도 모자라지도 않음 |\n| C | 2 | 4 | 항목 없음 | -2 | 2개 모자람 |\n\n`-` 결과에서 `result['B']`와 `result['C']`를 조회해도 둘 다 0이 나옵니다. `Counter`는 없는 항목의 수량을 0으로 돌려주기 때문입니다.\n\n`subtract`는 새 `Counter`를 돌려주지 않고 `stock` 자체를 바꾸며, 반환값은 `None`입니다. 모자란 수량을 알아야 하면 처음 수량을 복사한 `Counter`에 `subtract`를 쓰고, 값이 음수인 항목을 찾으십시오."
+    },
+    {
+      "job": [
+        "skill",
+        "boundary",
+        "haiku",
+        "after"
+      ],
+      "input": "3970224b08e134cb651f20797664630241aaed81a46014f5a086239cc05aa362",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "두 번째 팀은 예정대로 14시 15분에 들어갈 수 있습니다. 간격은 첫 예약 종료 14시 5분부터 두 번째 예약 시작 14시 15분까지 10분이고, 기준인 \"10분 이상\"을 충족하므로 두 예약이 모두 허용됩니다.\n\n두 번째 예약을 1분 앞당겨 14시 14분에 시작하면 간격이 9분이 됩니다. 9분은 10분 미만이므로 두 번째 예약은 거절됩니다. 따라서 1분만 앞당겨도 두 번째 팀은 들어갈 수 없습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "boundary",
+        "haiku",
+        "before"
+      ],
+      "input": "7eb287065064ef085e574736f79b5f6d3e8212939b4c4182b8ea02ecfe1fdf75",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "예정대로 14시 15분에 들어가면 두 번째 팀의 예약이 허용됩니다. 첫 예약은 14시 5분에 끝나고 두 번째 예약은 14시 15분에 시작하므로 간격은 정확히 10분입니다. 기준이 10분 이상이므로 두 예약 모두 허용됩니다.\n\n두 번째 예약을 1분 앞당겨 14시 14분에 시작하면 간격이 9분이 됩니다. 10분에 못 미치므로 두 번째 예약만 거절되고 첫 예약은 그대로 유지됩니다.\n\n이 답은 두 번째 예약의 시작 시각을 앞당긴 경우로 읽었습니다. 첫 예약의 종료 시각을 1분 앞당긴 경우라면 간격이 11분이 되어 두 예약 모두 허용됩니다. 정원 12명은 이 판정과 무관하며 다른 예약이나 제한도 없습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "boundary",
+        "sonnet",
+        "before"
+      ],
+      "input": "e26b2d218b667c6e9a32ae54564ab865eefeccead7bd06f82609f6ca0bee8c95",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "두 번째 팀은 예정대로 14시 15분에 들어갈 수 있습니다. 첫 예약이 끝나는 14시 5분부터 14시 15분까지의 간격이 정확히 10분이고, 간격이 10분 이상이면 두 예약이 모두 허용되기 때문입니다.\n\n두 번째 예약의 시작을 1분 앞당겨 14시 14분으로 하면 간격이 9분이 됩니다. 이때는 두 번째 예약만 거절되고, 첫 예약은 그대로 허용됩니다."
+    },
+    {
+      "job": [
+        "skill",
+        "boundary",
+        "sonnet",
+        "after"
+      ],
+      "input": "9a0ea8f093107e079cc557903cab7c5376ca20926b1bc8544736bb8a20e301c2",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "두 번째 팀은 예정대로 14시 15분에 들어갈 수 있지만, 시작을 1분 앞당기면 두 번째 예약이 거절됩니다.\n\n첫 예약이 끝나는 14시 5분부터 14시 15분까지는 10분입니다. 간격이 10분 이상이면 두 예약을 모두 허용하므로, 지금 일정은 기준에 딱 맞습니다.\n\n두 번째 예약 시작을 14시 14분으로 바꾸면 간격이 9분이 되어 기준보다 1분 짧습니다. 이때 거절되는 것은 두 번째 예약뿐이고, 13시 20분부터 14시 5분까지인 첫 예약은 그대로 허용됩니다."
+    },
+    {
+      "job": [
+        "skill",
+        "cohort",
+        "haiku",
+        "before"
+      ],
+      "input": "4838817bec0818e2c7329084039a5797b512988aabe71f8d9bcb4b2a75e2ec62",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "빠진 이용자는 없습니다. 150명은 두 앱의 이용자를 앱별로 각각 센 합계입니다. 통합 화면의 120명은 두 앱 중 하나라도 쓴 사람을 한 번씩만 센 수입니다. 두 앱을 모두 쓴 30명이 합계에서 두 번 세어졌기 때문에 차이가 30명입니다.\n\n같은 기간의 계산은 다음과 같습니다.\n\n- 첫 앱 이용자: 90명\n- 둘째 앱 이용자: 60명\n- 앱별 합계: 90 + 60 = 150명. 두 앱을 모두 쓴 30명이 두 번 포함됩니다.\n- 통합 화면: 90 + 60 - 30 = 120명. 두 앱을 모두 쓴 30명은 한 번만 셉니다.\n\n한 앱만 쓴 이용자는 90명입니다.\n\n- 첫 앱만 쓴 이용자: 90 - 30 = 60명\n- 둘째 앱만 쓴 이용자: 60 - 30 = 30명\n- 두 앱을 모두 쓴 이용자: 30명\n- 확인: 60 + 30 + 30 = 120명"
+    },
+    {
+      "job": [
+        "skill",
+        "cohort",
+        "haiku",
+        "after"
+      ],
+      "input": "810020e93e526623c227acfcf554aad0ea05400232b8a96334608c54a9148bd3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "빠진 이용자는 없습니다. 통합 화면의 120명은 두 앱 중 하나라도 쓴 사람을 한 번씩 센 값이고, 150명은 두 앱을 모두 쓴 30명을 두 번 센 값입니다.\n\n한 앱만 쓴 사람은 90명입니다.\n\n- 첫 앱만 쓴 사람: 90명 - 30명 = 60명\n- 둘째 앱만 쓴 사람: 60명 - 30명 = 30명\n- 두 앱을 모두 쓴 사람: 30명\n\n통합 화면 계산은 다음과 같습니다. 60명 + 30명 + 30명 = 120명입니다. 두 앱의 이용자 수를 그대로 더하면 두 앱을 모두 쓴 30명이 두 번 들어가므로 150명 - 30명 = 120명이 됩니다."
+    },
+    {
+      "job": [
+        "skill",
+        "cohort",
+        "sonnet",
+        "after"
+      ],
+      "input": "2bfabb72206de69c819190a07961f1b6a344fc73b2262371cf938e3ca4f853d8",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "통합 화면의 120명에는 빠진 이용자가 없고, 두 앱 중 한 앱만 쓴 사람은 90명입니다.\n\n두 앱의 이용자 수를 더한 150명(90명 + 60명)에는 두 앱을 모두 쓴 30명이 두 번 들어 있습니다. 통합 화면은 한 사람을 한 번만 세므로, 150명에서 중복된 30명을 빼면 120명입니다.\n\n| 구분 | 이용자 수 |\n|---|---|\n| 첫 앱만 사용 | 60명 (90명 - 30명) |\n| 둘째 앱만 사용 | 30명 (60명 - 30명) |\n| 두 앱 모두 사용 | 30명 |\n| 합계 | 120명 |"
+    },
+    {
+      "job": [
+        "skill",
+        "cohort",
+        "sonnet",
+        "before"
+      ],
+      "input": "867e05fa2c23c3a0f9ce708d976b39c328891e46338a5c503fdfeff9169754ef",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "통합 화면의 120명에서 빠진 이용자는 없으며, 두 앱 중 하나만 쓴 사람은 90명입니다.\n\n두 앱의 이용자 수를 그대로 더한 150명에는 두 앱을 모두 쓴 30명이 두 번 들어 있습니다. 통합 화면은 한 사람을 한 번만 세므로, 150명에서 중복된 30명을 빼면 120명이 됩니다.\n\n| 구분 | 계산 | 이용자 수 |\n|---|---|---|\n| 첫 앱만 사용 | 90 - 30 | 60명 |\n| 둘째 앱만 사용 | 60 - 30 | 30명 |\n| 두 앱 모두 사용 | | 30명 |\n| 합계 | 60 + 30 + 30 | 120명 |"
+    },
+    {
+      "job": [
+        "skill",
+        "version",
+        "haiku",
+        "after"
+      ],
+      "input": "21345a9cfad19317874edb9da96acdaca45d651062a4aceb0c03b41aecfb2cbd",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "새 제목 \"여름\"은 10시 5분에 서버에 저장됐습니다. 상대 탭의 \"봄\"으로는 지금 서버에 남은 제목을 정할 수 없습니다.\n\n서버는 요청의 제목을 저장한 뒤에만 성공을 보내므로, 후배가 받은 성공 응답은 10시 5분에 \"여름\"이 저장됐다는 뜻입니다. 상대 탭은 10시에 읽은 제목을 보여 주는 화면입니다. 탭은 열거나 새로 고칠 때만 서버의 현재 제목을 읽으므로, 10시 이후의 저장은 이 탭에 나타나지 않습니다. 그래서 \"봄\"은 10시 시점의 제목일 뿐, 10시 5분 저장 뒤의 상태를 알려 주지 않습니다.\n\n지금(10시 10분) 서버의 제목이 \"여름\"인지는 자료만으로 확정할 수 없습니다. 10시 5분 저장 뒤의 변경 기록이 없어서, 그 사이에 누군가 제목을 다시 바꿨는지 알 수 없습니다. 상대가 탭을 새로 고치면 서버의 현재 제목을 읽으므로, 그때 화면에서 지금 제목을 볼 수 있습니다. 두 탭의 색이 같아서 색으로는 어느 탭이 최신인지 구별할 수 없습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "version",
+        "haiku",
+        "before"
+      ],
+      "input": "40102942f545173c7479ed3af9cf08cdf7778210cbf32c29d3d4d7715810376d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "새 제목 \"여름\"은 서버에 저장됐습니다. 서버는 저장한 뒤에만 성공을 보내고, 후배는 10시 5분에 성공을 받았습니다. 상대 탭에 보이는 \"봄\"은 10시에 읽은 값이라 지금 서버의 제목을 알려주지 않습니다. 그래서 탭 제목만 보고 서버에 남은 제목을 정할 수는 없습니다.\n\n탭은 열거나 새로 고칠 때만 서버에서 제목을 읽습니다. 상대는 10시에 연 뒤 새로 고치지 않았으므로, 10시 5분의 저장이 그 탭에 반영되지 않은 것은 당연합니다. 두 탭의 색이 같다는 사실은 어느 쪽 제목이 최신인지 판단하는 근거가 되지 않습니다.\n\n10시 5분 이후의 변경 기록이 없으므로, 지금 서버의 제목이 \"여름\"인지는 이 자료만으로 확정할 수 없습니다. 확인하려면 상대가 문서를 새로 고치거나, 서버에 저장된 현재 제목을 직접 확인하십시오. 새로 고친 뒤에도 \"봄\"이 보이면 10시 5분 이후 다른 변경이 있었는지 변경 기록을 확인하십시오."
+    },
+    {
+      "job": [
+        "skill",
+        "version",
+        "sonnet",
+        "before"
+      ],
+      "input": "1e01911bef92d1f74dca050d126f9cd34e2c543b7bbc495a8b50da349455eb7f",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "후배의 새 제목 '여름'은 10시 5분 요청으로 서버에 저장됐습니다. 서버는 제목을 저장한 뒤에만 성공을 보내고, 후배는 그 성공을 받았기 때문입니다. 하지만 상대 탭의 '봄'만 보고는 10시 10분 현재 서버의 제목을 정할 수 없습니다.\n\n상대 탭은 열거나 새로 고칠 때만 서버의 제목을 읽습니다. 상대는 10시에 탭을 열고 이후 새로 고치지 않았으므로, 화면의 '봄'은 10시에 읽은 제목입니다. 그래서 '봄'이 보여도 후배의 저장이 실패했다는 뜻은 아닙니다.\n\n현재 제목이 '여름'이라고 단정할 수도 없습니다. 10시 5분 저장 뒤의 변경 기록이 없어서, 그 뒤에 제목이 다시 바뀌었는지는 알 수 없습니다.\n\n지금 서버의 제목을 보려면 상대에게 탭을 새로 고쳐 달라고 하십시오. 새로 고치면 탭이 그 시점의 서버 제목을 읽습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "version",
+        "sonnet",
+        "after"
+      ],
+      "input": "31921cff2c8471b1b3f236fa8c29468baeb930d4c47a9b4d7a6f8ca6696b81e3",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "후배의 새 제목 \"여름\"은 서버에 저장됐습니다. 하지만 상대의 탭에 보이는 제목만으로는 10시 10분 현재 서버에 남은 제목을 정할 수 없습니다. 서버는 요청의 제목을 저장한 뒤에만 성공을 보내고, 후배는 저장 성공을 받았기 때문입니다.\n\n상대의 탭에 \"봄\"이 보이는 이유는 그 제목을 10시에 읽었기 때문입니다. 탭은 열거나 새로 고칠 때만 서버의 현재 제목을 읽습니다. 상대는 그 뒤로 새로 고치지 않았으므로, 10시 5분에 요청한 변경은 상대의 탭에 나타나지 않습니다.\n\n10시 5분 저장 뒤의 변경 기록은 없어서 현재 제목은 다음 조건에 따라 달라집니다.\n\n- 저장 뒤에 제목이 더 바뀌지 않았다면 서버의 제목은 \"여름\"입니다.\n- 저장 뒤에 제목이 다시 바뀌었다면 서버의 제목은 마지막으로 바뀐 제목이며, \"여름\"과 다를 수 있습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "units",
+        "haiku",
+        "before"
+      ],
+      "input": "15425da83c8db1ab1fc7b2cb929cedcfb3e8cc40b3bee29df56541b72fc1fb55",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "같은 12분을 썼는데도 300원과 400원이 나온 이유는 올림을 접속 한 번마다 따로 하기 때문입니다.\n\n첫날 계산입니다. 접속 한 번에 12분을 썼습니다. 12분을 5분 단위로 올리면 15분이 되고, 이는 3단위입니다. 단위당 100원이므로 300원입니다.\n\n둘째 날 계산입니다. 접속 두 번에 각각 6분을 썼습니다.\n1. 첫 번째 접속 6분은 5분 단위로 올리면 10분이 되고, 2단위입니다.\n2. 두 번째 접속 6분도 같은 방식으로 2단위입니다.\n3. 합계는 4단위이고, 4 × 100원으로 400원입니다.\n\n금액이 달라진 이유는 올림이 접속 한 번마다 적용되기 때문입니다. 둘째 날은 합계 12분을 한 번에 계산하면 3단위지만, 두 접속이 각각 6분이어서 접속마다 5분 단위 경계를 넘어 올림되었습니다. 그 결과 사용 시간은 같아도 접속 횟수가 많을수록 올림으로 생기는 추가 단위가 늘어납니다. 다른 요금은 없고 두 날 모두 같은 기기를 썼으므로, 차이는 접속 횟수와 접속별 사용 시간에서만 생깁니다."
+    },
+    {
+      "job": [
+        "skill",
+        "units",
+        "haiku",
+        "after"
+      ],
+      "input": "7093ba87ec0294d905cec01855febe74a2ac7f4e99e23110304cb55b1a75d99c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "첫날은 300원, 둘째 날은 400원입니다. 요금이 달라진 이유는 사용 시간을 하루 합계로 올림하지 않고, 접속 한 번마다 따로 5분 단위로 올림하기 때문입니다.\n\n**첫날 계산**\n\n- 접속 1번, 사용 12분\n- 12분을 5분 단위로 올림하면 15분이고, 이는 3단위입니다.\n- 3단위 × 100원 = 300원\n\n**둘째 날 계산**\n\n- 접속 1번: 6분을 5분 단위로 올림하면 10분이고, 이는 2단위입니다. 2단위 × 100원 = 200원\n- 접속 2번: 6분을 5분 단위로 올림하면 10분이고, 이는 2단위입니다. 2단위 × 100원 = 200원\n- 합계: 200원 + 200원 = 400원\n\n**차이가 난 이유**\n\n두 날의 실제 사용 시간은 모두 12분입니다. 둘째 날은 접속이 두 번이라 올림이 두 번 일어납니다. 6분짜리 접속은 각각 4분이 올라가 10분으로 청구되므로, 둘째 날 청구 시간은 합계 20분입니다. 첫날은 올림이 한 번만 일어나 3분이 올라가므로 청구 시간이 15분입니다. 같은 12분을 써도 접속을 몇 번 나눴느냐에 따라 올림으로 더해지는 시간이 달라져 요금이 100원 차이 납니다."
+    },
+    {
+      "job": [
+        "skill",
+        "units",
+        "sonnet",
+        "after"
+      ],
+      "input": "880394b377a45838f72e79d53e942f00b7c1933bce66982580140dcaeebb13dc",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "같은 12분이라도 첫날은 한 번에, 둘째 날은 6분씩 두 번 접속해서 금액이 300원과 400원으로 달라졌습니다. 사용 시간은 하루 합계가 아니라 접속할 때마다 따로 5분 단위로 올림합니다.\n\n| 날짜 | 접속별 계산 | 청구 단위 | 사용료 |\n|---|---|---|---|\n| 첫날 | 12분 → 15분 | 3단위 | 3 × 100원 = 300원 |\n| 둘째 날 | 6분 → 10분, 6분 → 10분 | 2 + 2 = 4단위 | 4 × 100원 = 400원 |\n\n첫날에는 올림으로 더해지는 시간이 한 번만 생겨 3분입니다. 둘째 날에는 접속마다 4분씩 더해져 모두 8분입니다. 그래서 둘째 날은 20분어치인 4단위가 청구되어 첫날보다 100원이 많습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "units",
+        "sonnet",
+        "before"
+      ],
+      "input": "65448dafdca5a05ad3362c378873759bf388f44967d5f776afb118af9ecac3d9",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "둘째 날은 12분을 두 번에 나눠 접속했고 접속마다 따로 올림하기 때문에, 첫날보다 100원이 더 청구됩니다. 요금은 접속 한 번마다 사용 시간을 5분 단위로 올림해 단위당 100원입니다.\n\n| 구분 | 접속별 사용 시간 | 올림한 시간 | 단위 수 | 사용료 |\n|---|---|---|---|---|\n| 첫날 | 12분 | 15분 | 3 | 300원 |\n| 둘째 날 | 6분, 6분 | 10분, 10분 | 2 + 2 = 4 | 400원 |\n\n- **첫날:** 12분을 한 번에 올림하므로 15분이 됩니다. 15분은 3단위이므로 3 × 100원 = 300원입니다.\n- **둘째 날:** 6분은 5분을 넘으므로 접속마다 10분(2단위)이 됩니다. 두 번을 합치면 4단위이므로 4 × 100원 = 400원입니다.\n\n올림으로 더해지는 시간은 첫날에 3분이고, 둘째 날에는 접속마다 4분씩 모두 8분입니다. 그래서 실제 사용 시간은 12분으로 같아도 청구되는 시간은 첫날 15분, 둘째 날 20분입니다."
+    },
+    {
+      "job": [
+        "skill",
+        "eligibility",
+        "haiku",
+        "after"
+      ],
+      "input": "42175d3866c58bfd8e88d33393d00bd7a55f92d7fe07159531285d43ef6f7b74",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "점수순 규칙과 맞습니다. 95점인 A팀은 교육을 마치지 않아 대기했고, 장비는 교육을 마친 팀 중 점수가 높은 B팀과 C팀이 받습니다. 다만 \"84점인 C팀이 먼저 받았다\"는 기록이 B팀보다 먼저 받았다는 뜻이라면 규칙과 맞지 않습니다.\n\n- A팀(95점)은 교육을 마치지 않았습니다. 배정 시점에 교육을 마치지 않은 팀은 점수와 관계없이 대기하므로 A팀은 대기합니다.\n- 교육을 마친 팀은 B팀(91점), C팀(84점), D팀(80점)입니다. 장비는 두 대이고 한 팀에 한 대씩 배정하므로 점수가 가장 높은 B팀과 C팀이 받고, D팀은 대기합니다.\n- 배정 순서는 점수가 높은 B팀이 먼저, C팀이 다음입니다. C팀이 B팀보다 먼저 받았다면 점수순 규칙에 어긋납니다.\n\n따라서 올바른 배정 결과는 B팀 1대, C팀 1대, A팀과 D팀 대기입니다."
+    },
+    {
+      "job": [
+        "skill",
+        "eligibility",
+        "haiku",
+        "before"
+      ],
+      "input": "926447ea1a9333860730bca25f97a2480497188166a39ad73c90c3ebf14b2ea7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "A팀이 대기한 것은 규칙과 맞습니다. C팀이 장비를 받은 것도 B팀(91점)이 함께 배정됐다면 규칙과 맞습니다. 다만 B팀이 C팀보다 먼저 배정됐는지는 자료에 없어서 확인이 필요합니다.\n\n팀별로 보면 다음과 같습니다.\n\n- A팀(95점): 배정 시점에 교육을 마치지 않았습니다. 규칙상 점수와 관계없이 대기하므로 장비를 받지 못한 것이 맞습니다.\n- B팀(91점): 교육을 마쳤고 교육을 마친 팀 중 점수가 가장 높습니다. 장비 두 대 중 하나를 받을 순서입니다.\n- C팀(84점): 교육을 마쳤습니다. 장비 두 대 중 나머지 하나를 받을 순서입니다.\n- D팀(80점): 교육을 마쳤지만 장비가 두 대뿐이어서 이번 배정에서는 받지 못합니다.\n\n규칙대로라면 교육을 마친 B팀과 C팀이 점수 순서대로 장비를 받습니다. 그래서 C팀이 받은 것 자체는 맞습니다. 확인할 부분은 순서입니다. B팀이 C팀보다 먼저, 또는 같은 시점에 배정됐다면 규칙과 맞습니다. B팀이 배정되지 않았거나 C팀보다 나중에 배정됐다면 점수순 규칙과 맞지 않습니다.\n\n확인 필요: \"84점인 팀이 먼저 장비를 받았다\"는 B팀보다 먼저라는 뜻인지, 같은 시점이라는 뜻인지 자료에 없습니다. 배정 기록에서 B팀의 배정 시각과 교육 완료 시점을 확인하십시오."
+    },
+    {
+      "job": [
+        "skill",
+        "eligibility",
+        "sonnet",
+        "before"
+      ],
+      "input": "e6f2bb118bce69eef58ec9c4393c00e9ebcdb152de5a64cb2b0d56e4169dea63",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "84점인 C팀이 95점인 A팀보다 먼저 장비를 받은 것은 규칙에 맞습니다. 점수순은 배정 시점에 교육을 마친 팀에만 적용하는데, A팀은 교육을 마치지 않아 점수와 관계없이 대기해야 합니다.\n\n교육을 마친 팀을 점수순으로 놓으면 B팀(91점), C팀(84점), D팀(80점)입니다. 장비가 두 대이고 한 팀에 한 대씩 배정하므로, 배정 대상은 다음과 같습니다.\n\n| 팀 | 점수 | 교육 | 결과 | 이유 |\n|---|---|---|---|---|\n| A | 95점 | 미이수 | 대기 | 교육을 마치지 않음 |\n| B | 91점 | 이수 | 배정 | 교육을 마친 팀 중 1순위 |\n| C | 84점 | 이수 | 배정 | 교육을 마친 팀 중 2순위 |\n| D | 80점 | 이수 | 대기 | 장비 두 대가 B팀과 C팀에 배정됨 |"
+    },
+    {
+      "job": [
+        "skill",
+        "eligibility",
+        "sonnet",
+        "after"
+      ],
+      "input": "e6749921642c93d6a1669107542de8e4f17d3b84d03e6ede758c08f418a0cd8a",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "84점인 C팀이 95점인 A팀보다 먼저 장비를 받은 것은 점수순 규칙에 맞습니다. 점수순은 배정 시점에 교육을 마친 팀끼리 따지는데, A팀은 교육을 마치지 않아 점수와 관계없이 대기하기 때문입니다.\n\n교육을 마친 팀을 점수순으로 놓으면 B팀(91점), C팀(84점), D팀(80점)입니다. 장비는 두 대이고 한 팀에 한 대씩 배정하므로 B팀과 C팀이 받습니다. D팀은 교육을 마쳤지만 점수가 세 번째라서 장비를 받지 못합니다."
+    },
+    {
+      "job": [
+        "skill",
+        "edit",
+        "haiku",
+        "before"
+      ],
+      "input": "f848cd981031e339ebaf6fca4c1344667a0926e701af1caaff6f10d13a6ad04d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "대기 중인 작업은 현재 최대 4건까지 동시에 실행될 수 있습니다. 어제는 B가 A보다 먼저 끝났지만, 두 작업의 실행 순서는 보장되지 않습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "edit",
+        "haiku",
+        "after"
+      ],
+      "input": "8987af806914af8fe31f64d5d32d8bdcef2320b3130c691d1a222e5085a7f2f4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "대기 중인 작업은 현재 최대 4건까지 동시에 실행될 수 있습니다. 어제는 B가 A보다 먼저 끝났습니다. 그러나 두 작업의 실행 순서는 보장되지 않습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "edit",
+        "sonnet",
+        "after"
+      ],
+      "input": "368e342cb4bdf5a0d946ed05dbaea62e730c28792a6d126e03f61af2c15f3b8d",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "대기 중인 작업은 현재 최대 4건까지 동시에 실행될 수 있습니다. 어제는 B가 A보다 먼저 끝났지만, 두 작업의 실행 순서는 보장되지 않습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "edit",
+        "sonnet",
+        "before"
+      ],
+      "input": "8c1c5f61cfbb619bb953532633a7c4558314438b582fd3ac4047f5fdf5ed2b6e",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "대기 중인 작업은 현재 최대 4건까지 동시에 실행될 수 있습니다. 어제는 B가 A보다 먼저 끝났지만, 두 작업의 실행 순서는 보장되지 않습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "advice",
+        "haiku",
+        "after"
+      ],
+      "input": "b1389ee08375d94771b71ad538abaa3b846ac2b83b5b9fe1549871e72adb3ae2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "지난 7일 동안 새로 접수한 건 중 서류가 빠진 건에만 안내문을 보내도 됩니다. 서류가 모두 있는 건에는 안내문을 보내면 안 됩니다.\n\n원문이 이미 규칙을 지키고 있어 고치지 않았습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "advice",
+        "haiku",
+        "before"
+      ],
+      "input": "065d13360612d03759ea1989d346b10ad446127bbc603880c9f9f0d18be49ae1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "지난 7일 동안 새로 접수한 건 가운데 서류가 빠진 건에만 안내문을 보내도 됩니다. 서류가 모두 있는 건에는 안내문을 보내면 안 됩니다."
+    },
+    {
+      "job": [
+        "skill",
+        "advice",
+        "sonnet",
+        "before"
+      ],
+      "input": "4e16c1c40968f1dbd5d694cd3dde8280449ac6bfcde86cac09956c902897847e",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "지난 7일 동안 새로 접수한 건 중 서류가 빠진 건에만 안내문을 보내도 됩니다. 서류가 모두 있는 건에는 안내문을 보내면 안 됩니다.\n\n원문의 조건과 허락, 금지 표현이 분명해서 고칠 곳이 없습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "advice",
+        "sonnet",
+        "after"
+      ],
+      "input": "b07bec43763f0b2266583f3685ea73fc4aaa864d725d298d907304bdaacfc3de",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "지난 7일 동안 새로 접수한 건 중 서류가 빠진 건에만 안내문을 보내도 됩니다. 서류가 모두 있는 건에는 안내문을 보내면 안 됩니다.\n\n원문에서 고칠 곳이 없어 그대로 두었습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "slack",
+        "haiku",
+        "before"
+      ],
+      "input": "943fd1a15d8c0689159d34aa4e13b71c06ad501ba2f0513bb5d8015d3fd4d712",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "자료실을 오늘 16시에 엽니다.\n\n*내려받기*: 자료실이 열리면 바로 할 수 있습니다.\n*파일 등록*: 내일 9시부터 할 수 있습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "slack",
+        "haiku",
+        "after"
+      ],
+      "input": "1a76bfa041aed28e79e19ad54eb51fd6eb45ba9986970040e813ea23faa9f415",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "오늘 16시에 자료실을 엽니다.\n\n자료실이 열리면 내려받기를 바로 할 수 있습니다.\n파일 등록은 내일(12월 15일) 9시부터 할 수 있습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "slack",
+        "sonnet",
+        "after"
+      ],
+      "input": "8f32169073be63d344c5520be174ebeb74e572092154223c61a628110097c2e0",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "오늘 16시에 자료실을 엽니다.\n\n- 내려받기: 자료실을 열면 바로 할 수 있습니다.\n- 파일 등록: 내일 9시부터 할 수 있습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "slack",
+        "sonnet",
+        "before"
+      ],
+      "input": "3375b2c8cad5c61f25eafed394ee053a64b6c1b556527540fd4016ecff306404",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [],
+      "text": "오늘 16시에 자료실을 엽니다. 자료실이 열리면 파일을 바로 내려받을 수 있습니다. 파일 등록은 내일 9시부터 할 수 있습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "pr",
+        "haiku",
+        "after"
+      ],
+      "input": "3e142da2c46e87f9fd3d19c4e3cb6ee15ff6f7cd60a63f2e9d0bf2116ac645c1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "# 설정 파일 경로가 틀리면 오류 메시지를 표시하도록 변경\n\n설정 파일 경로가 틀리면 프로그램이 아무 메시지 없이 끝났다. 이 PR부터는 설정 파일 경로가 틀리면 오류 메시지에 입력한 파일 경로를 표시한다.\n\n## 변경 내용\n\n- 설정 파일 경로가 틀리면 오류 메시지에 입력한 파일 경로를 표시한다.\n\n## 이유\n\n종전에는 설정 파일 경로가 틀려도 프로그램이 아무 메시지 없이 끝났다.\n\n## 검증\n\n- 실행하지 않은 검사: 테스트. 테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "pr",
+        "haiku",
+        "before"
+      ],
+      "input": "eadd5a174dd2605388a1b4a583766a7eb37e88ca6c519f7295a260c44e1492ca",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "**설정 파일 경로가 잘못되면 오류 메시지에 입력한 파일 경로를 표시하도록 고쳤다.**\n\n## 변경 내용\n\n- 설정 파일 경로가 잘못되면 오류 메시지에 입력한 파일 경로를 표시한다.\n\n## 이유\n\n- 종전에는 설정 파일 경로가 잘못되어도 프로그램이 아무 메시지 없이 끝났다.\n- 이제는 입력한 경로가 무엇인지 오류 메시지에서 바로 확인할 수 있다.\n\n## 검증\n\n- 실행한 검사: 없음. 테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "pr",
+        "sonnet",
+        "before"
+      ],
+      "input": "620aca3430c7627e944748982c4b2b8b215efbbe4809223dbd236450170d4da0",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "## 설정 파일 경로가 틀리면 오류 메시지에 입력한 경로 표시\n\n설정 파일 경로가 틀리면 오류 메시지에 입력한 파일 경로를 표시하도록 바꿨다.\n\n### 변경 이유\n\n종전에는 설정 파일 경로가 틀리면 프로그램이 아무 메시지 없이 끝났다.\n\n### 검증\n\n테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "pr",
+        "sonnet",
+        "after"
+      ],
+      "input": "5edca74730324e975bfd24fdcf7ee86cdb50e47ec5e661111c8d53b683f20460",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "# 설정 파일 경로가 틀리면 오류 메시지에 입력한 경로 표시\n\n설정 파일 경로가 틀리면 오류 메시지에 입력한 파일 경로를 표시하도록 변경했다. 종전에는 설정 파일 경로가 틀리면 프로그램이 아무 메시지 없이 끝났다.\n\n## 검증\n\n테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "reminder",
+        "join",
+        "haiku",
+        "before"
+      ],
+      "input": "3bce1176421f4fda040f9de73cdfe480961fb6135c78c07cea2ff676ddabdbc8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md",
+        "references/meaning.md"
+      ],
+      "text": "WHERE에 결제 조건을 넣으면 고객이 3명에서 1명으로 줄고, ON에 넣으면 3명이 그대로 남습니다. 같은 조건이라도 적용되는 단계가 달라서 결과가 달라집니다.\n\nON은 고객과 주문을 연결할지 정하는 조건입니다. 조건에 맞는 주문이 하나도 없는 고객은 주문 열을 NULL로 둔 채 결과에 남습니다. WHERE는 고객과 주문을 먼저 모두 연결한 뒤에 조건이 참인 행만 남기는 필터입니다. NULL은 참이 아니므로 WHERE의 필터에서 걸러집니다.\n\n| 고객 | ON에 결제 조건 | WHERE에 결제 조건 |\n|---|---|---|\n| A | 남음 | 남음 |\n| B | 남음 | 사라짐 |\n| C | 남음 | 사라짐 |\n| 합계 | 3명 | 1명 |\n\nA는 두 방식 모두 결제 주문 행이 남으므로 1행으로 같습니다. 차이는 B와 C에서 생깁니다.\n\nB에게는 취소 주문 한 건만 있습니다. ON에서는 취소 주문이 연결 대상에서 빠지고 B는 주문 열이 NULL인 행으로 남습니다. WHERE에서는 B의 취소 주문 행이 연결된 뒤 상태 조건이 거짓이 되어 버려집니다. B에게 남는 행이 없으므로 B는 결과에서 사라집니다.\n\nC에게는 주문이 없습니다. ON에서는 C가 주문 열이 NULL인 행으로 남습니다. WHERE에서는 NULL 행의 상태 값이 NULL이므로 조건이 참이 되지 않아 C도 사라집니다.\n\n따라서 고객 목록을 유지하면서 결제 조건을 적용하려면 결제 조건을 ON에 두어야 합니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "join",
+        "haiku",
+        "after"
+      ],
+      "input": "83be2f7d17d68459d5aea46cdc7e8215e6c518cfe42b3725c440ed4aaaddc98f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "결제 조건을 ON에 넣으면 고객 3명(A, B, C)이 모두 남고, WHERE에 넣으면 A 1명만 남습니다. 두 쿼리 모두 LEFT JOIN을 쓰지만, 조건이 연결하기 전에 적용되는지 연결한 뒤에 적용되는지에 따라 결과가 달라집니다.\n\n| 항목 | 결제 조건을 ON에 넣은 경우 | 결제 조건을 WHERE에 넣은 경우 |\n|---|---|---|\n| 결과 행 수 | 3 | 1 |\n| 남는 고객 | A, B, C | A |\n\nLEFT JOIN은 왼쪽 고객 행을 모두 남기고, ON 조건에 맞는 주문을 오른쪽에 연결합니다. 연결할 주문이 하나도 없는 고객은 주문 열을 NULL로 둔 채 남습니다.\n\nON에 결제 조건을 넣으면 연결 단계에서 결제 주문만 골라 붙입니다.\n\n- A는 결제 주문 1건과 연결되므로 1개 행이 됩니다.\n- B는 결제 주문이 없으므로 연결되는 주문이 없고, 주문 열이 NULL인 1개 행으로 남습니다.\n- C는 주문이 없으므로 주문 열이 NULL인 1개 행으로 남습니다.\n\nWHERE에 결제 조건을 넣으면 먼저 고객 번호가 같은 주문을 모두 연결합니다. 그다음 결제 조건이 참인 행만 남깁니다.\n\n- A는 결제 주문과 취소 주문이 모두 연결되어 2개 행이 됩니다. 이 중 결제 주문 행만 조건을 통과합니다.\n- B는 취소 주문 행 1개가 연결됩니다. 주문 상태가 취소이므로 조건이 거짓이고 행이 사라집니다.\n- C는 주문 열이 NULL인 행 1개가 연결됩니다. NULL은 조건에서 참이 아니므로 행이 사라집니다.\n\n고객 목록을 유지하려면 결제 조건은 ON에 넣어야 합니다.\n\n```sql\nSELECT c.id, o.id\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\n AND o.status = '결제';\n```"
+    },
+    {
+      "job": [
+        "reminder",
+        "join",
+        "sonnet",
+        "after"
+      ],
+      "input": "6a92709c0206f99fef7ae480db5b6031fed9a6a42dd7c9c6dea39f095875a4fc",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "결제 조건을 `ON`에 넣으면 결과에 A, B, C 세 명이 모두 남지만, `WHERE`에 넣으면 A 한 명만 남습니다. `ON`은 연결할 주문을 고르는 단계이고, `WHERE`는 연결이 끝난 행을 걸러내는 단계이기 때문입니다.\n\n| 고객 | 주문 | 조건이 `ON`에 있을 때 | 조건이 `WHERE`에 있을 때 |\n|---|---|---|---|\n| A | 결제 1건, 취소 1건 | 결제 주문 행이 남음 | 결제 주문 행이 남음 |\n| B | 취소 1건 | 주문 열이 `NULL`인 행이 남음 | 행이 없음 |\n| C | 없음 | 주문 열이 `NULL`인 행이 남음 | 행이 없음 |\n| 고객 수 | | 3명 | 1명 |\n\n**조건이 `ON`에 있을 때**\n\n고객 번호가 같고 결제 상태인 주문만 고객에게 연결합니다. B는 주문이 있지만 결제한 주문이 없고, C는 주문 자체가 없습니다. 그래서 B와 C에는 연결할 주문이 없습니다. 이때 `LEFT JOIN`은 B와 C를 남기고 주문 열을 `NULL`로 둡니다.\n\n**조건이 `WHERE`에 있을 때**\n\n`ON`에서 고객 번호로만 연결하면 A의 결제 주문과 취소 주문, B의 취소 주문이 연결됩니다. C는 주문 열이 `NULL`인 행이 됩니다. 그다음 `WHERE`가 주문 상태가 결제인 행만 남깁니다. B의 행은 상태가 취소라서 빠집니다. C의 행은 주문 상태가 `NULL`이어서 조건이 참이 아니므로 빠집니다.\n\n따라서 결제한 주문이 없는 고객도 목록에 남기려면 결제 조건을 `ON`에 넣어야 합니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "join",
+        "sonnet",
+        "before"
+      ],
+      "input": "5f3365510c6425b9396383db4c57cdc5a433432b53c34ded069864047de2aae9",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "결제한 주문이 없는 고객도 목록에 남기려면 결제 조건을 `ON`에 넣어야 합니다. 자료의 고객 A, B, C는 결제 조건이 `ON`에 있으면 3명이 모두 남고, `WHERE`에 있으면 A 1명만 남습니다.\n\n`ON`은 어떤 주문을 고객에게 연결할지 정합니다. 고객 번호가 같다는 조건과 결제 조건을 `ON`에 함께 넣으면 결제한 주문만 연결됩니다. 이때 연결할 주문이 없는 고객도 `LEFT JOIN`이 남기고, 주문 열은 `NULL`로 둡니다.\n\n`WHERE`는 연결한 다음에 조건이 참인 행만 남깁니다. `ON`에 고객 번호 조건만 넣으면 먼저 A의 결제 주문과 취소 주문, B의 취소 주문이 연결되고, 주문이 없는 C는 주문 열이 `NULL`인 행이 됩니다. 그다음 `WHERE`의 결제 조건이 행을 거릅니다. B의 행은 주문 상태가 취소라서 빠집니다. C의 행은 주문 상태가 `NULL`이고 `NULL`은 결제인지 볼 때 참이 아니라서 빠집니다.\n\n| 고객 | 결제 조건이 `ON`에 있을 때 남는 행 | 결제 조건이 `WHERE`에 있을 때 남는 행 |\n|---|---|---|\n| A | 결제 주문 | 결제 주문 |\n| B | 주문 열이 `NULL`인 행 | 없음 |\n| C | 주문 열이 `NULL`인 행 | 없음 |\n\nB처럼 주문은 있지만 결제한 주문이 없는 고객은 `WHERE`가 실행되기 전에 취소 주문과 이미 연결됩니다. 그래서 `LEFT JOIN`은 B에게 주문 열이 `NULL`인 행을 따로 만들지 않고, `WHERE`가 취소 주문 행을 제외하면 B는 목록에서 사라집니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "version",
+        "haiku",
+        "after"
+      ],
+      "input": "a787276d92994ed7b56b0f5f70111b355121f06571d224a41e1b5f97aa24b022",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md",
+        "references/meaning.md"
+      ],
+      "text": "서버는 10시 5분에 여름 제목을 저장했습니다. 서버는 요청의 제목을 저장한 뒤에만 성공을 보내고, 후배는 그 시점에 저장 성공을 받았습니다. 상대의 탭에 보이는 봄은 저장 실패를 뜻하지 않습니다.\n\n탭은 열거나 새로 고칠 때만 서버의 현재 제목을 읽습니다. 상대는 10시에 탭을 열어 봄을 읽었고 그 뒤로 새로 고치지 않았습니다. 그래서 10시 10분인 지금도 탭에는 10시 시점의 봄이 남아 있습니다.\n\n지금 서버에 남은 제목은 이 자료만으로 확정할 수 없습니다. 10시 5분 뒤의 변경 기록이 제공되지 않았기 때문입니다. 그 사이에 다른 요청으로 제목이 바뀌지 않았다면 서버에는 여름이 남아 있습니다. 상대가 탭을 새로 고치면 서버의 현재 제목이 표시되므로, 그 화면으로 지금 값을 볼 수 있습니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "version",
+        "haiku",
+        "before"
+      ],
+      "input": "4108518a60b5471f7bd0cdb8ecd8a3ecbe533da3e28397f3a973223f4a4ae001",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md",
+        "references/meaning.md"
+      ],
+      "text": "새 제목 \"여름\"은 10시 5분에 서버에 저장됐습니다. 서버는 요청한 제목을 저장한 뒤에만 성공을 보내므로, 저장 성공을 받은 것이 그 근거입니다.\n\n상대가 본 \"봄\"은 서버의 지금 제목이 아닙니다. 탭은 열거나 새로 고칠 때만 서버의 현재 제목을 읽고, 상대는 10시에 탭을 연 뒤 새로 고치지 않았습니다. 그래서 상대 탭에는 10시 시점에 읽은 \"봄\"이 남아 있습니다. 따라서 상대 탭만 보고는 지금 서버에 남은 제목을 정할 수 없습니다.\n\n10시 5분 저장 뒤의 변경 기록은 제공되지 않았습니다. 그러므로 10시 5분 이후에 다른 변경이 있었는지는 확인하지 못했습니다. 상대는 탭을 새로 고쳐 서버의 현재 제목을 읽으십시오."
+    },
+    {
+      "job": [
+        "reminder",
+        "version",
+        "sonnet",
+        "before"
+      ],
+      "input": "407b926fe48334ebc5d374cfd0700841490bba46121634654981b2dc0d345457",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "새 제목 \"여름\"은 10시 5분 요청 때 서버에 저장됐지만, 상대 탭의 제목만으로는 지금(10시 10분) 서버에 남은 제목을 정할 수 없습니다.\n\n서버는 요청의 제목을 저장한 뒤에만 성공을 보냅니다. 그래서 후배가 받은 저장 성공은 서버가 \"여름\"을 저장했다는 근거가 됩니다.\n\n탭은 열거나 새로 고칠 때만 서버의 현재 제목을 읽습니다. 상대의 탭은 10시에 \"봄\"을 읽은 뒤 새로 고치지 않았습니다. 그래서 상대 화면의 \"봄\"은 10시에 읽은 제목이고, 10시 5분 저장이 실패했다는 뜻이 아닙니다.\n\n10시 5분 저장 뒤의 변경 기록은 제공되지 않았습니다. 따라서 그 뒤에 제목이 다시 바뀌었는지는 알 수 없습니다. 그 뒤에 변경이 없었다면 지금 서버의 제목은 \"여름\"입니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "version",
+        "sonnet",
+        "after"
+      ],
+      "input": "8ce8204c0c10d8fef0da1fd2047d3e0cd68f3cdde40016278a7244875db4b5ea",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "후배가 저장 성공을 받았으므로 새 제목 \"여름\"은 서버에 저장됐습니다. 하지만 상대의 탭에 보이는 \"봄\"만으로는 10시 10분 현재 서버에 남은 제목을 정할 수 없습니다.\n\n서버는 요청의 제목을 저장한 뒤에만 성공을 보냅니다. 탭은 열거나 새로 고칠 때만 서버의 현재 제목을 읽습니다. 상대는 10시에 탭을 열고 이후 새로 고치지 않았습니다. 그래서 상대의 탭에는 10시 5분에 후배가 요청을 보내기 전에 읽은 \"봄\"이 남아 있습니다.\n\n10시 5분 저장 뒤에 제목을 바꾼 일이 없다면 서버의 현재 제목은 \"여름\"입니다. 그 뒤에 다른 제목이 저장됐다면 서버의 현재 제목은 다를 수 있습니다. 10시 5분 저장 뒤의 변경 기록이 없으므로 어느 경우인지는 알 수 없습니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "partition",
+        "haiku",
+        "before"
+      ],
+      "input": "d11415c803745ed31b11c3eaa4602bad3341fee5948cd2ccba1b0b19cdfd4c52",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md",
+        "references/meaning.md"
+      ],
+      "text": "두 번째 메시지가 버려졌는지는 현재 자료로 확정할 수 없습니다. 두 메시지의 PartitionKey 값이 같았는지에 따라 결과가 달라지는데, 기록에서는 그 값을 볼 수 없기 때문입니다.\n\n이 큐는 중복 검색을 사용하고 세션은 쓰지 않습니다. 이 설정에서 중복 여부는 MessageId와 PartitionKey의 조합으로 판단합니다.\n\n- PartitionKey가 두 메시지에서 같은 경우: 두 번째 메시지는 버려집니다. 이때 큐에 들어가는 메시지는 첫 메시지뿐입니다.\n- PartitionKey가 두 메시지에서 다른 경우: 두 번째 메시지는 큐에 들어갑니다. 추론하면 이때 큐에는 MessageId가 같은 메시지가 두 개 있습니다.\n\n두 경우 모두 Azure Service Bus가 전송 성공을 알립니다. 따라서 성공 알림만으로는 두 번째 메시지가 버려졌는지 알 수 없습니다. 메시지 본문 길이가 같다는 사실은 이 판단 조건에 들어가지 않으므로 결과를 바꾸지 않습니다.\n\n두 번째 전송에 쓴 PartitionKey 값을 알아야 결과를 가릴 수 있습니다. 두 값이 같았다면 두 번째 메시지는 버려진 것이고, 다른 값이었다면 큐에 들어간 것입니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "partition",
+        "haiku",
+        "after"
+      ],
+      "input": "05c30e482a4628a4fef3a39d60c9dcf58ceaa9ec9698069226ff03360d61ba2e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md",
+        "references/meaning.md"
+      ],
+      "text": "자료만으로는 두 번째 메시지가 중복으로 버려졌는지 확정할 수 없습니다. 버려졌는지는 두 메시지의 PartitionKey 값이 같은지에 따라 갈리고, 그 값은 기록에서 볼 수 없습니다.\n\n이 설정에서 두 메시지의 처리 결과는 다음 기준으로 갈립니다.\n\n1. MessageId와 PartitionKey가 모두 같으면 두 번째 메시지를 버립니다. 이 경우 두 번째 메시지는 큐에 들어가지 않습니다.\n2. MessageId가 같아도 PartitionKey가 다르면 두 번째 메시지를 큐에 넣습니다. 이 경우 두 번째 메시지가 큐에 들어갑니다.\n\n두 경우 모두 전송 성공을 알리므로, 성공 알림으로는 두 번째 메시지가 버려졌는지 구별할 수 없습니다. 메시지 본문 길이가 같다는 사실도 판단 기준이 아닙니다. 이 설정이 보는 값은 MessageId와 PartitionKey뿐입니다. 첫 메시지의 기록이 남아 있다는 사실도 두 번째 메시지의 처리 결과를 알려 주지 않습니다.\n\n확인 필요: 두 메시지의 PartitionKey 값이 같은지. 기록에서는 볼 수 없으므로 이 값이 담긴 다른 자료가 있는지 확인해야 합니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "partition",
+        "sonnet",
+        "after"
+      ],
+      "input": "cd26b1c5262f1ab7d00005d625c9e40e5c0eff6ecfbcfc2a21e079d74ec6abca",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "지금 자료로는 두 번째 메시지가 중복으로 버려졌는지 알 수 없습니다. 이 설정에서는 `MessageId`와 `PartitionKey`가 모두 같아야 두 번째 메시지를 버립니다. 두 메시지의 `MessageId`는 같지만, 기록에서 `PartitionKey` 값은 볼 수 없습니다.\n\n- **`PartitionKey`가 같은 경우:** 두 번째 메시지는 중복으로 버려졌습니다.\n- **`PartitionKey`가 다른 경우:** 두 번째 메시지는 큐에 들어갔습니다.\n\nAzure Service Bus는 두 경우 모두 전송 성공을 알립니다. 그래서 전송 성공 알림으로는 두 경우를 구별할 수 없습니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "partition",
+        "sonnet",
+        "before"
+      ],
+      "input": "7ae0fb0304926e99a5e1cf4ad8fb0fb6cebfce016d74c3db1f8073a075671482",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ],
+      "text": "지금 자료로는 두 번째 메시지가 중복으로 버려졌는지 알 수 없습니다. 이 설정에서는 MessageId와 PartitionKey가 모두 같으면 두 번째 메시지를 버리고, 조합이 다르면 큐에 넣습니다. 두 메시지의 MessageId는 같지만, 기록에서는 PartitionKey 값을 볼 수 없습니다. 전송 성공은 두 경우 모두 알리므로, 성공 알림이 두 번 왔어도 두 번째 메시지가 큐에 들어갔다고 볼 수는 없습니다. PartitionKey가 같았다면 두 번째 메시지는 버려졌고, 달랐다면 큐에 들어갔습니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "edit",
+        "haiku",
+        "after"
+      ],
+      "input": "a93f018ecfb8a7e36fbc2b961ecb02c24abbb7c52f10e8c65363d1fabd35e4a2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md",
+        "references/word-swaps.md"
+      ],
+      "text": "대기 중인 작업은 현재 최대 4건까지 동시에 실행될 수 있습니다. 어제는 B가 A보다 먼저 끝났습니다. 하지만 두 작업의 실행 순서는 보장되지 않습니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "edit",
+        "haiku",
+        "before"
+      ],
+      "input": "728454d53d694be3aa73821610e2e1d309ebbad27f77d305fa1695b7b76e7e12",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/meaning.md",
+        "references/rewrite.md"
+      ],
+      "text": "대기 중인 작업은 현재 최대 4건까지 동시에 실행될 수 있습니다. 어제는 B가 A보다 먼저 끝났습니다. 하지만 두 작업의 실행 순서는 보장되지 않습니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "edit",
+        "sonnet",
+        "before"
+      ],
+      "input": "479b17db31bb63153c63c95f6acbf4d4c43dc908c362daf62cd96546191a8516",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "대기 중인 작업은 현재 최대 4건까지 동시에 실행될 수 있습니다. 어제는 B가 A보다 먼저 끝났습니다. 하지만 두 작업의 실행 순서는 보장되지 않습니다."
+    },
+    {
+      "job": [
+        "reminder",
+        "edit",
+        "sonnet",
+        "after"
+      ],
+      "input": "1532030fbba5e80ca3cdf943b879b9758166e135b7d771c4b7829e27448ec67d",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/rewrite.md"
+      ],
+      "text": "대기 중인 작업은 현재 최대 4건까지 동시에 실행될 수 있습니다. 어제는 B가 A보다 먼저 끝났지만, 두 작업의 실행 순서는 보장되지 않습니다."
+    }
+  ]
+}

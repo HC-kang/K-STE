@@ -1,8 +1,10 @@
 """설명과 재작성 경로, 근거 판정, 바뀐 조건을 외부 호출 없이 검사한다."""
 
 import copy
+import io
 import runpy
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 STUDY = Path(__file__).resolve().parents[1] / "results/it70-explain"
@@ -91,6 +93,42 @@ class Reading(unittest.TestCase):
                 RUN["resolve"](rows, a, b, decisions)
         self.assertEqual(RUN["resolve"](rows, a, b, b), b)
 
+    def test_each_round_uses_its_own_texts_and_answers(self):
+        # 배포한 JSON만으로도 판정을 재현한다. 지침 해시는 Git에서 verify로 검사한다.
+        study = runpy.run_path(str(STUDY / "run.py"))
+        seen = set()
+        for number in range(70, 74):
+            with self.subTest(number=number):
+                (folder,) = STUDY.parent.glob(f"it{number}-*")
+                study["select_study"](number)
+                rows = study["load"](folder / "data.json")["rows"]
+                self.assertEqual(list(study["jobs"]()), [tuple(r["job"]) for r in rows])
+                self.assertEqual(len(rows), 72)
+                cases = study["load"](folder / "cases.json")
+                fresh = [
+                    c
+                    for c in cases.values()
+                    if "probe" in c and not c.get("reminder_only")
+                ]
+                self.assertEqual(len(fresh), 10)
+                for case in fresh:
+                    self.assertNotIn(case["question"], seen)
+                    seen.add(case["question"])
+                    self.assertEqual(len(case["need"]), 2)
+                    self.assertEqual(len(set(case["choices"])), 4)
+                    self.assertIn(case["answer"], range(1, 5))
+                with redirect_stdout(io.StringIO()) as out:
+                    study["report"](folder, rows, check=True)
+                self.assertIn("72 replies, 50 probes", out.getvalue())
+
+    def test_first_choice_does_not_count_as_a_number_only_response(self):
+        records = RUN["load"](STUDY / "probe.json")["rows"]
+        rows = RUN["load"](STUDY / "data.json")["rows"]
+        strict = RUN["quiz_results"](STUDY, rows)
+        invalid = {tuple(r["job"]) for r in records if len(r["text"].strip()) > 1}
+        self.assertTrue(invalid)
+        self.assertTrue(all(not strict[key] for key in invalid))
+
     def test_loading_a_file_is_not_an_explanation_gain(self):
         baseline = {
             "explain": 1,
@@ -131,6 +169,7 @@ class Reading(unittest.TestCase):
             (STUDY, "ru"),
             (STUDY.parent / "it71-conditions", "ledger"),
             (STUDY.parent / "it72-routing", "median"),
+            (STUDY.parent / "it73-first", "join"),
         ]:
             rows = RUN["load"](study / "data.json")["rows"]
             result = (study / "RESULTS.md").read_text()
@@ -143,7 +182,7 @@ class Reading(unittest.TestCase):
 
     def test_repeat_cases_are_not_new_questions(self):
         alternate = runpy.run_path(str(STUDY / "run.py"))
-        alternate["use_conditions"]()
+        alternate["select_study"](71)
         rows = [{"job": list(j), "text": "본문"} for j in alternate["jobs"]()]
         self.assertEqual(len(rows), 72)
         self.assertTrue(

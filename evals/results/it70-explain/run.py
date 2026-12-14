@@ -1,4 +1,4 @@
-"""70-72차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-73차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -37,19 +37,19 @@ CASES = load(HERE / "cases.json")
 SALT = "k-ste-70"
 
 
-def use_conditions(routing=False):
+def select_study(number):
     """시험별 후보판, 자료, 가린 번호를 선택한다."""
     global HERE, CASES, SALT, REMINDER
-    if routing:
-        HERE = HERE.parent / "it72-routing"
-        REVS["after"] = "8b3efa6b"
-        SALT = "k-ste-72"
-        REMINDER = ("median", "rate", "partition", "edit")
-    else:
-        HERE = HERE.parent / "it71-conditions"
-        REVS["after"] = "bc0b4be9"
-        SALT = "k-ste-71"
-        REMINDER = ("ledger", "loss", "partition", "edit")
+    folder, rev, topics = {
+        70: ("it70-explain", "20b1f7d5", ("ru", "binding")),
+        71: ("it71-conditions", "bc0b4be9", ("ledger", "loss")),
+        72: ("it72-routing", "8b3efa6b", ("median", "rate")),
+        73: ("it73-first", "bc240ffd", ("join", "version")),
+    }[number]
+    HERE = HERE.parent / folder
+    REVS["after"] = rev
+    SALT = f"k-ste-{number}"
+    REMINDER = (*topics, "partition", "edit")
     CASES = load(HERE / "cases.json")
 
 
@@ -101,7 +101,7 @@ def inputs(job):
 
 
 def trace(events, root, files):
-    """도구의 성공 응답과 실제 내용이 모두 있을 때만 읽었다고 센다."""
+    """설치한 파일의 첫 제목이 도구의 성공 응답에 있을 때만 읽었다고 센다."""
     init = result = None
     calls, returned = {}, {}
     body = files["SKILL.md"].split("---", 2)[2].strip()
@@ -467,18 +467,19 @@ def main():
         "action", choices=("collect", "sheet", "compare", "probe", "verify", "report")
     )
     options = parser.add_mutually_exclusive_group()
-    options.add_argument(
-        "--routing", action="store_true", help="72차의 후보와 문제 사용"
-    )
-    options.add_argument(
-        "--conditions", action="store_true", help="71차의 후보와 문제 사용"
-    )
+    for number, name in [(71, "conditions"), (72, "routing"), (73, "first")]:
+        options.add_argument(
+            "--" + name,
+            action="store_const",
+            const=number,
+            dest="study",
+            help=f"{number}차의 후보와 문제 사용",
+        )
     parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--ratings", type=Path, nargs=2, metavar=("FIRST", "SECOND"))
     args = parser.parse_args()
-    if args.conditions or args.routing:
-        use_conditions(args.routing)
+    select_study(args.study or 70)
     if args.dir is None:
         if args.action in ("collect", "probe"):
             parser.error("외부 실행은 --dir로 실험 폴더를 지정한다.")
