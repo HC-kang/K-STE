@@ -1,0 +1,245 @@
+{
+  "disputes": [
+    "05",
+    "13",
+    "14",
+    "17",
+    "21",
+    "22",
+    "27",
+    "29",
+    "41",
+    "43",
+    "48",
+    "55",
+    "64"
+  ],
+  "none": 4,
+  "exploratory": {
+    "after": {
+      "invalid": 15,
+      "correct": 17,
+      "misses": [
+        [
+          "tickets",
+          "sonnet",
+          "after"
+        ],
+        [
+          "excess",
+          "haiku",
+          "after"
+        ],
+        [
+          "returning",
+          "haiku",
+          "after"
+        ]
+      ]
+    },
+    "before": {
+      "invalid": 14,
+      "correct": 20,
+      "misses": []
+    },
+    "none": {
+      "invalid": 4,
+      "correct": 6,
+      "misses": [
+        [
+          "rounds",
+          "none"
+        ],
+        [
+          "spaces",
+          "none"
+        ],
+        [
+          "overlap",
+          "none"
+        ],
+        [
+          "excess",
+          "none"
+        ]
+      ]
+    }
+  },
+  "first": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 2,
+      "X": 8,
+      "D": 36,
+      "I": 4,
+      "M": 0,
+      "pass": 9,
+      "R": 0,
+      "quiz": 6
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 19,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 4,
+      "X": 4,
+      "D": 38,
+      "I": 2,
+      "M": 0,
+      "pass": 13,
+      "R": 0,
+      "quiz": 5
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 5,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 0,
+      "X": 2,
+      "D": 11,
+      "I": 1,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 1,
+      "D": 10,
+      "I": 2,
+      "M": 0,
+      "pass": 4,
+      "R": 0
+    },
+    "route": true,
+    "stable": false,
+    "gain": true
+  },
+  "second": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 2,
+      "X": 7,
+      "D": 33,
+      "I": 7,
+      "M": 0,
+      "pass": 10,
+      "R": 0,
+      "quiz": 6
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 19,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 1,
+      "X": 4,
+      "D": 37,
+      "I": 3,
+      "M": 0,
+      "pass": 14,
+      "R": 0,
+      "quiz": 5
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 5,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 2,
+      "D": 9,
+      "I": 3,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 1,
+      "D": 9,
+      "I": 3,
+      "M": 0,
+      "pass": 4,
+      "R": 0
+    },
+    "route": true,
+    "stable": true,
+    "gain": true
+  },
+  "resolved": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 3,
+      "X": 8,
+      "D": 33,
+      "I": 7,
+      "M": 0,
+      "pass": 9,
+      "R": 0,
+      "quiz": 6
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 19,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 4,
+      "X": 4,
+      "D": 37,
+      "I": 3,
+      "M": 0,
+      "pass": 13,
+      "R": 0,
+      "quiz": 5
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 5,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 0,
+      "X": 2,
+      "D": 9,
+      "I": 3,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 1,
+      "D": 9,
+      "I": 3,
+      "M": 0,
+      "pass": 4,
+      "R": 0
+    },
+    "route": true,
+    "stable": false,
+    "gain": true
+  }
+}

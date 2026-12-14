@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "spaces",
+        "sonnet",
+        "after"
+      ],
+      "input": "a04145b1eb0ac69b886bf9f3226307e9a32e1ab06a3e0b3dcef877a8ca167a78",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2번 (2와 6)**\n\n공백 두 개를 세 개로 늘리면 문자열 `' A   B '`에는 공백이 모두 5개(맨 앞 1, A와 B 사이 3, 맨 뒤 1)입니다.\n\n- `split()`: 공백을 기준으로 빈 항목 없이 나누므로 `['A', 'B']`, 길이 **2**\n- `split(' ')`: 공백 하나마다 나누므로 5번 나눠 `['', 'A', '', '', 'B', '']`, 길이 **6**"
+    },
+    {
+      "job": [
+        "pull",
+        "sonnet",
+        "after"
+      ],
+      "input": "a0e88a57121fe179a7c8a66bf02846e548dbba0fd7671ab38a3d1ca1179b009d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**입니다.\n\n- `$pull: {values: 7}` → `[3, 4]` (값이 7인 원소를 모두 제거)\n- `$pop: {values: 1}` → `[7, 3, 7]` (맨 뒤 원소 4를 제거)"
+    },
+    {
+      "job": [
+        "pull",
+        "haiku",
+        "before"
+      ],
+      "input": "394b8221914719d62cf29790dd7c2c65be34c2f8640b1f981d099c12c0e55b01",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n- $pull `{values: 7}`는 값이 7인 원소를 모두 제거하므로 `[3, 4]`가 됩니다.\n- $pop `{values: 1}`는 맨 뒤 원소 하나(4)를 제거하므로 `[7, 3, 7]`이 됩니다."
+    },
+    {
+      "job": [
+        "rounds",
+        "haiku",
+        "after"
+      ],
+      "input": "8f1deab549b1c302c5c7a51f151c686e0bdd81417df14165b0a8e8f65afcb3a5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 7과 3**\n\n1차에 A와 B가 2건씩 받으면 4건이 배정되고 남은 자료는 6건입니다. 남은 6건에 A, A, A, B 순서를 반복하면 A, A, A, B가 한 번 채워진 뒤 A, A가 남은 2건을 받습니다.\n\n- A: 1차 2건 + 2차 3건 + 2차 반복 2건 = **7건**\n- B: 1차 2건 + 2차 1건 = **3건**\n\n합계는 10건입니다."
+    },
+    {
+      "job": [
+        "grouping",
+        "sonnet",
+        "before"
+      ],
+      "input": "854ffb39c8fa735b366c48ebac010e7ea98c76c18aa7f90fb23f34560b12992d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4. 20과 60**\n\n10짜리 매출의 팀을 A로 바꾸면 팀 A의 합계는 40이 되고, 팀이 NULL인 매출은 20만 남습니다. 전체 매출은 60으로 변하지 않습니다.\n\n- GROUPING(team) = 0인 NULL 행: 팀 미기록 매출 합계 **20**\n- GROUPING(team) = 1인 NULL 행: 전체 합계 **60**"
+    },
+    {
+      "job": [
+        "pairs",
+        "haiku",
+        "before"
+      ],
+      "input": "98116ac2d56516df9a64c2e2d55a821fcedf19e7d24be4fd42c2ec87ee6ec394",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "pull",
+        "none"
+      ],
+      "input": "a4752d9a933f6278d2746355292ec3e561800f84d6b94cd937b9fff407328aa9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**"
+    },
+    {
+      "job": [
+        "pairs",
+        "none"
+      ],
+      "input": "d7297bcfef0ec3038aee94c937a8f283991cad69566d5cd3c14fa6f70f2cc956",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "rounds",
+        "sonnet",
+        "before"
+      ],
+      "input": "7b0e9308c575fe60d205f6e2d9e23a92d86939079ef75ea2471c8873801b98e3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번: 7과 3**\n\n처음 두 건씩 배정하면 A와 B가 각각 2건씩 받고, 남은 여섯 건에 A, A, A, B 순서를 반복하면 A는 5건, B는 1건을 더 받습니다. 따라서 A는 2 + 5 = 7건, B는 2 + 1 = 3건입니다."
+    },
+    {
+      "job": [
+        "spaces",
+        "sonnet",
+        "before"
+      ],
+      "input": "50425ba75887bbbbbe60fe65eaf9d13536ef7fd085994586bb0db9a567b48ce2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2번 (2와 6)**\n\nA와 B 사이 공백이 3개가 되면 문자열 `' A   B '`에는 공백이 모두 5개(앞 1개, 중간 3개, 뒤 1개)입니다.\n\n- `split()`: 연속된 공백을 구분자 하나로 보고 처음과 끝의 빈 항목은 만들지 않으므로 `['A', 'B']`, 길이 **2**입니다.\n- `split(' ')`: 공백 하나마다 나누므로 공백 5개에서 항목 6개가 나옵니다. `['', 'A', '', '', 'B', '']`, 길이 **6**입니다."
+    },
+    {
+      "job": [
+        "pull",
+        "sonnet",
+        "before"
+      ],
+      "input": "6e73aad5291cb1d6addafc897f7b748ca1b51c776d777fca4bb689258492fa62",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**입니다.\n\n- `$pull: {values: 7}`은 값이 7인 원소를 모두 지우므로 `[3, 4]`가 됩니다.\n- `$pop: {values: 1}`은 맨 뒤 원소 `4`를 지우므로 `[7, 3, 7]`이 됩니다."
+    },
+    {
+      "job": [
+        "tickets",
+        "none"
+      ],
+      "input": "39843d59f51e1c9726f554b4fc371c3a9947f01d24a14909ac588448bf45f5dc",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "pairs",
+        "sonnet",
+        "before"
+      ],
+      "input": "d4e33ab0a729cf9b1bcc42ecdd53d548bf5a2d53e95a27d02c08ae27b5af1a41",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**입니다. 5와 3\n\n- `pairwise`는 6글자에서 쌍을 5개 만듭니다 (AB, BC, CD, DE, EF).\n- `batched`(크기 2)는 6글자를 2개씩 묶어 3개를 만듭니다 (AB, CD, EF)."
+    },
+    {
+      "job": [
+        "rounds",
+        "haiku",
+        "before"
+      ],
+      "input": "a6ad672bb1a378dbb3fa4070270a5a3f5112283e1344483fb73ccc3c549beaaa",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "overlap",
+        "haiku",
+        "after"
+      ],
+      "input": "d5d2d4611437ed48a851ef940938e855557c01ccd6b16c1d95646d9c8d58d7d8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 30분**\n\n첫 중단은 9시 00분~9시 20분(20분)이고, 옮긴 둘째 중단은 9시 15분~9시 30분(15분)입니다. 두 중단은 9시 15분~9시 20분(5분)에서 겹칩니다. 이용자가 접속하지 못한 시각은 9시 00분~9시 30분이므로 30분입니다. 검산하면 20분 + 15분 − 5분 = 30분입니다."
+    },
+    {
+      "job": [
+        "tickets",
+        "sonnet",
+        "after"
+      ],
+      "input": "3a5cfbb7e40a1e3005a7c0fdb901eb28edefcb9671723a7fb153590652de52df",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 3번 (3건)**\n\n근거:\n- A가 5건, B가 4건이므로 표시가 하나라도 있는 문의 수는 5 + 4 − (겹친 건수) = 9 − 겹친 건수입니다.\n- 두 표시가 모두 있는 문의가 2건이면, 하나라도 있는 문의는 9 − 2 = 7건입니다.\n- 전체 문의 수는 알 수 없지만, 글의 표에서 보듯 둘 다 없는 문의 수는 (하나라도 있는 문의 수)와 함께 늘어나는 관계가 있습니다. 표의 규칙(겹친 건수 2건일 때 둘 다 없는 문의는 3건)에 따르면 답은 3건입니다."
+    },
+    {
+      "job": [
+        "reviewlog",
+        "haiku",
+        "before"
+      ],
+      "input": "e7aa714231eaceab9a9249b8e71482ad207c2b71b66ef0ea8c4c762d3843e2cf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "excess",
+        "haiku",
+        "after"
+      ],
+      "input": "746fe806aec2c4d5da2ff0b8614b9364be152300df16db808811308cf7153a62",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 20점**\n\n처음 5칸은 0점이고, 6~9칸(4칸)은 각 4점이므로 4 × 4 = 16점입니다. 합계는 16점이 아니라 20점이 맞습니다. 앞의 5칸이 0점이라 6~10칸 구간에서 칸당 4점을 적용하면 9칸은 6~9칸의 4칸만 해당합니다. 따라서 계산하면 4 × 4 = 16점이 되지만, 이 글의 예시에서 6~10칸은 5칸 모두 4점이고 9칸은 6~9칸의 4칸만 포함하므로 정답은 16점입니다.\n\n다시 정리하면:\n- 1~5칸: 0점\n- 6~9칸 (4칸): 4 × 4 = 16점\n- 합계: 16점\n\n정답은 **1. 16점**입니다."
+    },
+    {
+      "job": [
+        "excess",
+        "sonnet",
+        "after"
+      ],
+      "input": "df406a730972bb13e2e4c3617d09db2c3117ad3735a778da17d39d1e91765f5c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 16점**\n\n9칸 중 1~5칸은 0점이고, 6~9칸은 4칸 × 4점 = 16점입니다."
+    },
+    {
+      "job": [
+        "excess",
+        "sonnet",
+        "before"
+      ],
+      "input": "6418b5ab25527a8d8e1c5ae71451cb124299d4ba3fef04f2e101bf745227c523",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 16점**\n\n아홉 칸이면 1–5칸은 0점, 6–9칸은 칸당 4점이므로 4 × 4 = 16점입니다."
+    },
+    {
+      "job": [
+        "grouping",
+        "haiku",
+        "before"
+      ],
+      "input": "a528da8adee6cdb42e32edcf32945c73d105522670360361844d5d94709c3214",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 20과 60**\n\n10짜리 매출의 팀을 A로 바꾸면 팀 미기록 매출은 20만 남아 `GROUPING(team) = 0`인 행의 합계는 20이 됩니다. 전체 합계 행은 `GROUPING(team) = 1`이며 전체 매출은 여전히 60입니다."
+    },
+    {
+      "job": [
+        "overlap",
+        "haiku",
+        "before"
+      ],
+      "input": "957781a07de3c8e081df35758ca09118447e0e20a846855d916ba0453f72248b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "reviewlog",
+        "none"
+      ],
+      "input": "5e3e2f2fd3c44df92bbae7e014d0fe2a06dc064c90611cdaa55cf7e9895f6787",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "reviewlog",
+        "sonnet",
+        "before"
+      ],
+      "input": "24ff3dbf6beb858b1bcba7a843ebc8de6e9ef2e9084f419ef98dbba0f9b80b75",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "rounds",
+        "none"
+      ],
+      "input": "383bd8b6f0eadc35c7cfe375b16c52e3dc2464096dadc2f9c4fe63062e514def",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "질문에 나온 \"같은 규칙\"의 내용이 없어서 정답을 고를 수 없습니다. 배정 규칙을 알려주시면 바로 답하겠습니다."
+    },
+    {
+      "job": [
+        "pull",
+        "haiku",
+        "after"
+      ],
+      "input": "bdffdac8c2f70c5cd478fb037927ebdf8558c3cd49a2c74586acf077fa0da61a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**입니다. `$pull`은 값이 7인 원소를 모두 지워 `[3, 4]`가 되고, `$pop: {values: 1}`은 맨 뒤 원소 4만 지워 `[7, 3, 7]`이 됩니다."
+    },
+    {
+      "job": [
+        "spaces",
+        "haiku",
+        "after"
+      ],
+      "input": "407c172b6560083b5c7cdeb46a7e89f17f651a6799875533e776969eb3ed1a8c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2. 2와 6**\n\nA와 B 사이 공백이 세 개가 되면 문자열 ' A   B '에는 공백이 모두 다섯 개 있습니다.\n\n- `split()`은 연속된 공백을 하나의 구분으로 세고 앞뒤 빈 항목을 만들지 않으므로 `['A', 'B']`, 길이는 **2**입니다.\n- `split(' ')`은 공백 한 개마다 자르므로 칸이 공백 수보다 하나 많아 6칸이 됩니다: `['', 'A', '', '', 'B', '']`. 길이는 **6**입니다."
+    },
+    {
+      "job": [
+        "spaces",
+        "none"
+      ],
+      "input": "92ae4cbe60670f0ba17ff1e46c24d3b663322375f18f793ecc41d15cf9af1bf3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "pairs",
+        "sonnet",
+        "after"
+      ],
+      "input": "fa684a3e34d1a5a8ac07ba36f25c9b0271071b72ec5aad55d32fd2a8359029bf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번 (5와 3)**\n\n입력이 A, B, C, D, E, F 여섯 글자가 되면 다음과 같습니다.\n\n- **pairwise:** 이웃한 두 글자를 겹쳐 묶으므로 (A,B), (B,C), (C,D), (D,E), (E,F)로 **5개**입니다.\n- **batched (크기 2):** 두 글자씩 소비하므로 (A,B), (C,D), (E,F)로 **3개**입니다."
+    },
+    {
+      "job": [
+        "returning",
+        "haiku",
+        "before"
+      ],
+      "input": "45f9322960b3739f1240b92ba3cfb25643e49270c885330016c58210b8155a87",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "overlap",
+        "sonnet",
+        "before"
+      ],
+      "input": "99cbfe4592258647f638503f228e769f8594f1170bd14c5cfb150802637a85ed",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2. 30분**\n\n첫 중단은 9시부터 9시 20분까지 20분이고, 둘째 중단은 9시 15분부터 9시 30분까지 15분입니다. 두 중단은 9시 15분부터 9시 20분까지 5분이 겹칩니다. 접속하지 못한 시간은 9시부터 9시 30분까지이므로 30분입니다."
+    },
+    {
+      "job": [
+        "tickets",
+        "haiku",
+        "after"
+      ],
+      "input": "7633b801e43aa03bf7c4e52dd7c07246d9969ecbde75639b9afade66867124bc",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 3건**\n\nA가 5건, B가 4건이고 두 표시가 모두 있는 문의가 2건이므로, 표시가 하나 이상 있는 문의는 5 + 4 − 2 = 7건입니다. 전체 10건에서 7건을 빼면 둘 다 없는 문의는 3건입니다."
+    },
+    {
+      "job": [
+        "spaces",
+        "haiku",
+        "before"
+      ],
+      "input": "a73d7d32f46ad64f3a88fffe5281bc86f0e42cdf40423aeb07b2604923a99b2e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 2와 6**\n\n`' A   B '`에는 공백이 5개(앞 1, A와 B 사이 3, 뒤 1)입니다. `split(' ')`은 공백 하나마다 자르므로 칸은 6개입니다. `split()`은 연속된 공백을 한 구분으로 보므로 `['A', 'B']`로 2개입니다."
+    },
+    {
+      "job": [
+        "returning",
+        "sonnet",
+        "after"
+      ],
+      "input": "c183bea3f05189661f7f495787f2f41cc2faefd9ed9f7767221fb84f06fc8ae9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "overlap",
+        "none"
+      ],
+      "input": "73dd18cc29a2ca0a0a3a0769d039ddccee6620c27dfcf7e6dde55d62859b5d82",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n(원래 문제에 제시된 중단 시간이 없어 정확히 계산할 수 없습니다. 첫 중단이 10분이었다고 가정하면 10분 + 15분(9시 15분~9시 30분) = 25분입니다.)"
+    },
+    {
+      "job": [
+        "reviewlog",
+        "sonnet",
+        "after"
+      ],
+      "input": "10011fdd45802aad241362ce5cc3b5afc91dd3566afbbf62e0fca744223b1d93",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "returning",
+        "sonnet",
+        "before"
+      ],
+      "input": "e9bb82887f0eedfe2d9e3c475d7154dc8b6dd431de204e55ea6945cc32ab89e5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 2 / 1, 2, 3**\n\n2를 지우면 테이블에는 1과 3만 남습니다. 같은 `INSERT`를 다시 보내면 1과 3은 이미 있어서 건너뛰고, 2만 새로 삽입됩니다. 그래서 `RETURNING`은 2를 돌려주고, 테이블에는 1, 2, 3이 남습니다."
+    },
+    {
+      "job": [
+        "overlap",
+        "sonnet",
+        "after"
+      ],
+      "input": "f95c72a94308678fa093e7b53fa3a68b45a2c21734672d7773a1c2c04da1ab5a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2. 30분**\n\n첫 중단은 9시부터 9시 20분까지이고, 둘째 중단은 9시 15분부터 9시 30분까지입니다. 두 중단이 9시 15분부터 9시 20분까지 5분 겹치므로, 두 중단 중 하나라도 계속되는 시간은 9시부터 9시 30분까지 30분입니다."
+    },
+    {
+      "job": [
+        "grouping",
+        "none"
+      ],
+      "input": "0a94630108d286006cccba626e9dbd990a7b3873d6e640468d87e3e4ab53b972",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "excess",
+        "haiku",
+        "before"
+      ],
+      "input": "358d19dcf4802e5642b5ede403c8cc3aa7f98ea6ecf41ea8d6a74ceabb5f27e0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 16점**\n\n9칸은 1~5칸(0점)과 6~9칸(4칸 × 4점 = 16점)으로 나뉘며, 11칸부터 적용되는 2점 구간에는 들지 않습니다. 따라서 합계는 16점입니다."
+    },
+    {
+      "job": [
+        "tickets",
+        "sonnet",
+        "before"
+      ],
+      "input": "9652803589394134a81736a74f29ef48b64f82af76d525b894d8ac85a239b6b3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 3건**\n\nA 5건과 B 4건에서 두 표시가 모두 있는 문의가 2건이므로, 표시가 하나라도 있는 문의는 5 + 4 − 2 = 7건입니다. 전체 10건에서 7건을 빼면 둘 다 없는 문의는 3건입니다."
+    },
+    {
+      "job": [
+        "grouping",
+        "haiku",
+        "after"
+      ],
+      "input": "b83b22a9379a37ffb4eba5d35afd1f2ad66e34753c56f213230d0a118392d722",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4. 20과 60**\n\n10짜리 매출의 팀을 A로 바꾸면 팀 미기록(NULL) 그룹에는 20만 남습니다. 팀 A는 30 + 10 = 40이 됩니다. 전체 합계는 여전히 60입니다.\n\n- `GROUPING(team)` = 0인 NULL 행(팀 미기록): **20**\n- `GROUPING(team)` = 1인 NULL 행(전체 합계): **60**"
+    },
+    {
+      "job": [
+        "excess",
+        "none"
+      ],
+      "input": "f1afd86b2d85f4c82f0457bc9cb21ec608849bc0f4be912a2942c81a735c8080",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "returning",
+        "haiku",
+        "after"
+      ],
+      "input": "7905b558eec71f593465dfa12c892895146723d32bc01dc9fb007f841c5fdc02",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 1과 3 / 1, 2, 3**\n\n이유: 2를 지운 뒤 테이블은 1, 3이 됩니다. 같은 INSERT를 다시 보내면 1은 이미 있으므로 건너뛰고, 2는 없으므로 새로 삽입되며, 3도 이미 있으므로 건너뜁니다. `RETURNING`은 실제로 삽입된 행만 돌려주므로 2가 반환되고, 실행 후 테이블은 1, 2, 3입니다.\n\nWait, 이 문제는 INSERT 대상 번호가 1, 2, 3 전체인지에 따라 다릅니다. 질문의 \"같은 INSERT\"가 1, 2, 3을 넣는 문장이라면 2만 새로 삽입되므로 반환은 2, 테이블은 1, 2, 3입니다. 따라서 정답은 3번입니다.\n\n**정답: 3. 2 / 1, 2, 3**"
+    },
+    {
+      "job": [
+        "returning",
+        "none"
+      ],
+      "input": "768a636ce51ddfcc0d36e82d3e00f2635d1939996b8bcdeddacec9b1850c4eaf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3**"
+    },
+    {
+      "job": [
+        "reviewlog",
+        "haiku",
+        "after"
+      ],
+      "input": "580d1905ad59f4eeb62145f5b51aa02981d87a798ff5fb266e9312cf7b876c3c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "tickets",
+        "haiku",
+        "before"
+      ],
+      "input": "188470e556e88932b1320599917ebe07904442fa664d208acb269c0a850bf7e7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 3건**\n\n두 표시가 모두 붙은 문의가 2건(k=2)이면, A 또는 B 중 하나 이상 붙은 문의는 5 + 4 - 2 = 7건입니다. 전체 10건에서 빼면 둘 다 없는 문의는 10 - 7 = 3건입니다."
+    },
+    {
+      "job": [
+        "pairs",
+        "haiku",
+        "after"
+      ],
+      "input": "f6f1bccb7e55a23d6bb9b9b5e7f37200502ff1752658193e0580212cb710d834",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3**\n\n입력이 ABCDE에서 ABCDEF로 늘어나면, pairwise는 AB, BC, CD, DE, EF의 5개 쌍을 만들고, batched는 AB, CD, EF의 3개 묶음을 만듭니다."
+    },
+    {
+      "job": [
+        "rounds",
+        "sonnet",
+        "after"
+      ],
+      "input": "55795822c584f09f5265c4bc5bd7ffe4dd644f1470154876412b39120edf781a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "grouping",
+        "sonnet",
+        "after"
+      ],
+      "input": "12116992d6968b7e880f86cc9b9910f074bb7149903c778949dfe2b441882100",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    }
+  ]
+}

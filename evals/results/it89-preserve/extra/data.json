@@ -1,0 +1,413 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "skill",
+        "deadline",
+        "haiku",
+        "before"
+      ],
+      "input": "4dc3e551fdaf4fab2177d7db7c029df4de94e7cf957d3f40373c4f8302329bb3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "**제목:** 마감 10분 전에 연 신청서의 임시 저장 실패 수정\n\n마감 10분 전에 신청서를 열고 마감 시각에 저장하면 임시 저장이 실패하던 문제를 고쳤다. 이제 같은 조건에서 초안을 보관한다.\n\n## 배경\n\n종전에는 마감 10분 전에 신청서를 열고 마감 시각에 저장하면 임시 저장에 실패했다.\n\n## 변경 내용\n\n- 같은 조건에서 임시 저장한 초안을 보관한다.\n- 제출 가능 시간은 바꾸지 않았다.\n\n## 검증\n\n- 실행함: 마감 10분 전에 신청서를 열고 마감 시각에 저장하는 경우를 로컬에서 시험했고 통과했다.\n- 실행하지 않음: 이 경우 외의 조건은 시험하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "deadline",
+        "haiku",
+        "after"
+      ],
+      "input": "d1907a69726783dca8957e58e585fd5cb99973b1e62773b5c5f01cb31c8507b7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "신청서를 마감 10분 전에 열고 마감 시각에 저장하면 임시 저장에 실패하던 문제를 고친다. 이제 같은 조건에서는 초안을 보관한다. 제출 가능 시간은 바꾸지 않았다.\n\n종전에는 마감 10분 전에 연 신청서를 마감 시각에 저장하면 임시 저장이 실패했다. 이 변경으로 같은 조건에서는 마감 시각에 저장해도 초안이 보관된다.\n\n제출 가능 시간은 변경하지 않았다.\n\n이 경우만 로컬에서 시험했고 통과했다."
+    },
+    {
+      "job": [
+        "skill",
+        "deadline",
+        "sonnet",
+        "after"
+      ],
+      "input": "c09dcfd7a341c1d81286c5c32cbb2f88b5a15eb496b1b3c6f51cabe09dd44f39",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "신청서를 마감 10분 전에 연 사용자가 마감 시각에 저장하면 종전에는 임시 저장에 실패했다. 이제 같은 조건에서 초안을 보관한다. 제출 가능 시간은 바꾸지 않았다.\n\n이 경우만 로컬에서 시험했고 통과했다."
+    },
+    {
+      "job": [
+        "skill",
+        "deadline",
+        "sonnet",
+        "before"
+      ],
+      "input": "adfd18de54093d779b9c729421e6d1f9441e7010a8b5c81dd51db0dc123995f4",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "## 마감 10분 전에 연 신청서를 마감 시각에 저장해도 초안 보관\n\n신청서를 마감 10분 전에 연 사용자가 마감 시각에 저장하면 초안을 보관하도록 바꿨다. 제출 가능 시간은 바꾸지 않았다.\n\n### 변경 이유\n\n종전에는 같은 조건에서 임시 저장에 실패했다.\n\n### 검증\n\n마감 10분 전에 신청서를 열고 마감 시각에 저장하는 경우만 로컬에서 시험했고, 시험은 통과했다."
+    },
+    {
+      "job": [
+        "skill",
+        "billing",
+        "haiku",
+        "after"
+      ],
+      "input": "cea62ee4936e683848df58af06714d2835c7e38303036d73f7906b8928f98df7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시한다.\n\n종전에는 남은 기간이 7일 미만이어도 만료일만 표시했다. 이 경우 화면에 남은 일수를 표시하도록 바�았다. 연간 이용권의 표시는 그대로다.\n\n화면 테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "billing",
+        "haiku",
+        "before"
+      ],
+      "input": "3f8b8523c2056e8909ea9a259739290b05f76df660c0aabad88eb3b1ba1ae155",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "# 월간 이용권 만료 7일 전부터 남은 일수 표시\n\n월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시한다. 종전에는 이때도 만료일만 표시했다. 연간 이용권의 표시는 바꾸지 않았다.\n\n## 변경 내용\n\n- 월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시한다.\n- 연간 이용권의 표시는 그대로 둔다.\n\n## 검증\n\n- 화면 테스트는 아직 실행하지 않았다.\n\n## 남은 일\n\n- 화면 테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "billing",
+        "sonnet",
+        "before"
+      ],
+      "input": "44dafe17ed9711af192199db2e1e9aa3dfa5d1fdf88d6a2cba83358d3f754bfd",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "## 월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수 표시\n\n월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시하도록 변경했다. 종전에는 남은 기간이 7일 미만일 때도 만료일만 표시했다.\n\n### 변경 범위\n\n- 월간 이용권: 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시한다.\n- 연간 이용권: 표시는 종전과 같다.\n\n### 검증\n\n- 화면 테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "billing",
+        "sonnet",
+        "after"
+      ],
+      "input": "d50de539dc5fd015cded202e75df8ad347a7a6b3586d3ff345c558175d4b5087",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시한다. 종전에는 이때도 만료일만 표시했다. 연간 이용권의 표시는 그대로다.\n\n화면 테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "notice",
+        "haiku",
+        "before"
+      ],
+      "input": "bf20ece1233b51b4518385427edc710362ac5f6321be81d19064097d5e9d9988",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "**제목**: 공개 게시판 새 글 알림에서 작성자 제외\n\n**설명**\n\n이메일 알림을 켠 팀의 공개 게시판에 새 글이 올라오면 작성자를 제외한 구독자에게 알림을 보낸다.\n\n종전에는 작성자가 해당 게시판을 구독 중이면 자신이 쓴 글의 알림도 받았다. 이 변경 후에는 작성자가 구독 중이어도 자신의 글에 대한 알림을 받지 않는다.\n\n비공개 게시판의 알림 동작은 바꾸지 않았다.\n\n## 검증\n\n테스트 환경에서 작성자가 구독 중인 공개 게시판에 새 글을 올리는 경우를 검증했다.\n\n원문에 변경 이유가 없어서 이유 항목은 쓰지 않았습니다. 이유를 넣으시려면 알려 주십시오."
+    },
+    {
+      "job": [
+        "skill",
+        "notice",
+        "haiku",
+        "after"
+      ],
+      "input": "76e840a155ed7f6421192d2da814a1b58301bdf27b5942d7c5c64ef36e6c9a67",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "공개 게시판 새 글 알림에서 작성자 제외\n\n이메일 알림을 켠 팀의 공개 게시판에 새 글이 올라오면, 작성자를 제외한 구독자에게 알림을 보낸다. 종전에는 이 경우에도 작성자가 구독 중이면 작성자에게 알림이 갔다. 비공개 게시판의 동작은 그대로다.\n\n테스트 환경에서 이 경우를 검증했다."
+    },
+    {
+      "job": [
+        "skill",
+        "notice",
+        "sonnet",
+        "after"
+      ],
+      "input": "6d713e52807cff34715775f37b24b2f8fb50f79d43cb4dae9e4ca8b77e734e15",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "공개 게시판 새 글 알림의 수신 대상\n\n이메일 알림을 켠 팀의 공개 게시판에 새 글이 올라오면 작성자를 제외한 구독자에게 알림을 보낸다. 종전에는 이때 작성자도 구독 중이면 알림을 받았다. 비공개 게시판의 동작은 그대로다. 이 경우를 테스트 환경에서 검증했다."
+    },
+    {
+      "job": [
+        "skill",
+        "notice",
+        "sonnet",
+        "before"
+      ],
+      "input": "113e24da91f0717ef10327b73b16126137b377d3702d93931ec8cb32a61f17ec",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "**제목:** 공개 게시판 새 글 알림의 수신자에서 작성자 제외\n\n이메일 알림을 켠 팀의 공개 게시판에 새 글이 올라오면 작성자를 제외한 구독자에게 알림을 보내도록 바꿨다. 종전에는 이때 작성자도 구독 중이면 알림을 받았다.\n\n비공개 게시판의 동작은 그대로다. 이 경우를 테스트 환경에서 검증했다.\n\n확인 필요: \"이 경우를 테스트 환경에서 검증했다\". 공개 게시판에서 작성자를 제외하는 동작을 검증했다는 뜻일 수도 있고, 비공개 게시판의 동작이 그대로인지 검증했다는 뜻일 수도 있다."
+    },
+    {
+      "job": [
+        "skill",
+        "draft",
+        "haiku",
+        "after"
+      ],
+      "input": "1802e72c61ab1dc53a7a3bd1bdf8000eca47d9d704ad9b8fd667b7c8a47e3dde",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "첨부 파일 이름이 같으면 모든 첨부 파일을 내려받도록 바꿨다.\n\n초안에 첨부 파일이 두 개 이상 있고 파일 이름이 서로 같으면, 종전에는 첫 번째 파일만 내려받았다. 이제는 같은 조건에서 첨부 파일을 모두 내려받는다. 파일 이름이 서로 다른 경우는 종전과 같다.\n\n테스트 결과는 아직 받지 못했다. 따라서 이 변경을 시험해 통과했는지는 확인되지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "draft",
+        "haiku",
+        "before"
+      ],
+      "input": "ae11cba19ab0939d5eff5beb24380b1e2709a16b4991d3f7fdaddaa36dc89454",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "# 같은 이름의 첨부 파일이 여러 개 있으면 모두 내려받도록 수정\n\n첨부 파일이 두 개 이상이고 파일 이름이 서로 같으면, 이전에는 첫 번째 파일만 내려받았다. 이 PR은 같은 조건에서 첨부 파일을 모두 내려받도록 바꾼다. 파일 이름이 서로 다른 경우는 기존 동작 그대로다.\n\n## 변경 내용\n\n- 첨부 파일이 두 개 이상이고 파일 이름이 서로 같으면 첨부 파일을 모두 내려받는다.\n- 파일 이름이 서로 다르면 기존 동작을 그대로 둔다.\n\n## 검증\n\n- 테스트 결과는 아직 받지 못했다. 따라서 이 변경이 테스트를 통과하는지는 확인하지 않았다.\n\n## 남은 일\n\n- 테스트 결과를 받아 통과 여부를 확인해야 한다."
+    },
+    {
+      "job": [
+        "skill",
+        "draft",
+        "sonnet",
+        "before"
+      ],
+      "input": "bfcf09aeec43107dbc7cf8452519a2ad4beab31cffc89e70f3d33239cabac607",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "## 초안의 이름이 같은 첨부 파일을 모두 내려받도록 변경\n\n초안에 첨부 파일이 두 개 이상 있고 파일 이름이 서로 같으면, 이제 첨부 파일을 모두 내려받는다. 이전에는 같은 조건에서 첫 번째 파일만 내려받았다.\n\n파일 이름이 서로 다른 경우의 동작은 바뀌지 않는다.\n\n## 검증\n\n테스트 결과는 아직 받지 못했다."
+    },
+    {
+      "job": [
+        "skill",
+        "draft",
+        "sonnet",
+        "after"
+      ],
+      "input": "7661f4e1e493f842724a11921feca1e43a37413a4862a4717fe121faadb10082",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "초안에 첨부 파일이 두 개 이상 있고 파일 이름이 서로 같으면 예전에는 첫 번째 파일만 내려받았다. 이제 같은 조건에서 첨부 파일을 모두 내려받는다. 이름이 서로 다른 경우는 그대로다.\n\n테스트 결과는 아직 받지 못했다."
+    },
+    {
+      "job": [
+        "skill",
+        "preview",
+        "haiku",
+        "before"
+      ],
+      "input": "d28864470604ac3fc431fe6d95a4fcd2070c35d77c2393bf5d5803b70ece274c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "**제목**\n\n직접 공유받은 폴더에서 읽기 권한 팀원의 이미지 미리 보기 허용\n\n**본문**\n\n읽기 권한이 있는 팀원은 소유자가 직접 공유한 폴더에서 이미지를 미리 볼 수 있다. 종전에는 이 경우에도 파일 이름만 보였다.\n\n### 변경 전후\n\n- 변경 전: 직접 공유된 폴더에서도 이미지는 파일 이름만 보였다.\n- 변경 후: 직접 공유된 폴더에서 이미지를 미리 볼 수 있다.\n- 링크로 공유한 폴더는 변경 전과 같다.\n\n### 검증\n\n- 직접 공유받은 폴더에서 이미지 미리 보기를 시험했고 통과했다.\n- 링크로 공유한 폴더는 이번 검증 대상에 없다."
+    },
+    {
+      "job": [
+        "skill",
+        "preview",
+        "haiku",
+        "after"
+      ],
+      "input": "16e6762ee6bfc5673ef690a44ea20b6d3c17bd0b72a1c2dc1a7facb9708d1334",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "**제목**\n\n직접 공유한 폴더의 이미지 미리 보기\n\n**본문**\n\n읽기 권한이 있는 팀원은 소유자가 직접 공유한 폴더에서 이미지를 미리 볼 수 있습니다. 종전에는 이 경우에도 파일 이름만 보였습니다. 링크로 공유한 폴더는 달라지지 않았습니다.\n\n직접 공유받은 폴더에서 미리 보기를 시험해 통과했습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "preview",
+        "sonnet",
+        "after"
+      ],
+      "input": "9efc98587e930c57644eaeb450a848a4f35dd627bfc6bed03fe04ad3cd08074e",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "공유 폴더의 이미지 미리 보기\n\n읽기 권한이 있는 팀원은 소유자가 직접 공유한 폴더에서만 이미지를 미리 볼 수 있다. 종전에는 이 경우에도 파일 이름만 보였다. 링크로 공유한 폴더는 달라지지 않았다.\n\n직접 공유받은 폴더에서 미리 보기를 시험해 통과했다."
+    },
+    {
+      "job": [
+        "skill",
+        "preview",
+        "sonnet",
+        "before"
+      ],
+      "input": "c417d11857dd3a2a88d20b462253a64441f4913d37958b2f2bdedc8420fdec95",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "제목: 직접 공유한 폴더에서 읽기 권한 팀원의 이미지 미리 보기 허용\n\n## 변경 내용\n\n읽기 권한이 있는 팀원은 소유자가 직접 공유한 폴더에서만 이미지를 미리 볼 수 있다. 종전에는 이 경우에도 파일 이름만 보였다.\n\n링크로 공유한 폴더의 동작은 달라지지 않았다.\n\n## 검증\n\n직접 공유받은 폴더에서 이미지 미리 보기를 시험했고, 시험은 통과했다."
+    },
+    {
+      "job": [
+        "skill",
+        "report",
+        "haiku",
+        "after"
+      ],
+      "input": "017a382889fcbd661c211d56e24bd89cbc577ad795239dca2bddf077d12c5bfb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "새로 만든 비공개 프로젝트에서는 관리자만 보관 기한을 바꿀 수 있다. 예전에는 같은 조건에서도 보관 기한을 바꿀 수 없었다. 기존 프로젝트와 공개 프로젝트는 달라지지 않았다.\n\n새 비공개 프로젝트에서 관리자가 보관 기한을 바꿀 수 있는지 로컬에서 시험했다. 시험 결과는 아직 받지 못했다."
+    },
+    {
+      "job": [
+        "skill",
+        "report",
+        "haiku",
+        "before"
+      ],
+      "input": "9a3ed68182d3d99433cce3fa75364c17ff7ace0e6acf60e3e1f6ff2444caed26",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "## 비공개 프로젝트 관리자의 보관 기한 변경 허용\n\n새로 만든 비공개 프로젝트에서는 관리자가 보관 기한을 바꿀 수 있도록 고쳤다. 이전에는 이 조건에서도 기한을 바꿀 수 없었다. 기존 프로젝트와 공개 프로젝트의 동작은 바꾸지 않았다.\n\n### 변경 내용\n\n- 새로 만든 비공개 프로젝트에서만 관리자가 보관 기한을 바꿀 수 있다.\n- 기존 프로젝트와 공개 프로젝트에서는 동작이 달라지지 않는다.\n\n### 검증\n\n- 실행한 검사: 새 비공개 프로젝트에서 관리자가 보관 기한을 바꿀 수 있는지 로컬에서 시험했다.\n- 결과: 시험 결과는 아직 받지 못했다.\n- 실행하지 않은 검사: 기존 프로젝트와 공개 프로젝트의 동작이 그대로인지는 이 PR에서 확인하지 않았다.\n\n### 남은 일\n\n- 로컬 시험 결과를 받은 뒤 결과를 이 설명에 반영한다."
+    },
+    {
+      "job": [
+        "skill",
+        "report",
+        "sonnet",
+        "before"
+      ],
+      "input": "9d09666727f23ecd51a1da66d94763ea557304111f6c7eeaf8154d76c4f9fbab",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "# 새 비공개 프로젝트의 관리자가 보관 기한을 바꿀 수 있게 변경\n\n새로 만든 비공개 프로젝트의 관리자만 보관 기한을 바꿀 수 있다. 예전에는 이 조건에서도 보관 기한을 바꾸지 못했다. 로컬에서 시험했지만 결과는 아직 받지 못했다.\n\n## 변경 범위\n\n- 기존 프로젝트는 달라지지 않았다.\n- 공개 프로젝트는 달라지지 않았다.\n\n## 검증\n\n- 실행한 시험: 새 비공개 프로젝트에서 관리자가 보관 기한을 바꿀 수 있는지 로컬에서 시험했다.\n- 시험 결과: 아직 받지 못했다."
+    },
+    {
+      "job": [
+        "skill",
+        "report",
+        "sonnet",
+        "after"
+      ],
+      "input": "5dcade9717225e5308d89be8a05ceac8ee3b8609a0ebeb43f0599c0ab9c7f1fb",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "새로 만든 비공개 프로젝트의 관리자만 보관 기한을 바꿀 수 있다. 예전에는 이 조건에서도 기한을 바꾸지 못했다. 기존 프로젝트와 공개 프로젝트는 달라지지 않았다.\n\n새 비공개 프로젝트에서 관리자가 기한을 바꿀 수 있는지 로컬에서 시험했다. 결과는 아직 받지 못했다."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""70-88차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-89차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -55,8 +55,9 @@ STUDIES = {
     86: ("title", "9a8fdb2c", None),
     87: ("body", "f74159e8", None),
     88: ("subject", "127e7363", ("count", "counter")),
+    89: ("preserve", "0af4b0b9", ("count", "counter")),
 }
-EXTRA = {76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88}
+EXTRA = {76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89}
 
 
 def select_study(number, *, extra=False):

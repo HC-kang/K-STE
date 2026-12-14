@@ -118,7 +118,7 @@ class Reading(unittest.TestCase):
         # 배포한 JSON만으로도 판정을 재현한다. 지침 해시는 Git에서 verify로 검사한다.
         study = runpy.run_path(str(STUDY / "run.py"))
         seen = set()
-        for number in (*range(70, 77), 78, 88):
+        for number in (*range(70, 77), 78, 88, 89):
             with self.subTest(number=number):
                 (folder,) = STUDY.parent.glob(f"it{number}-*")
                 study["select_study"](number)
@@ -144,7 +144,7 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24, 83: 24, 84: 24, 85: 24, 86: 24, 87: 24, 88: 24}
+        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24, 83: 24, 84: 24, 85: 24, 86: 24, 87: 24, 88: 24, 89: 24}
         for number, size in sample_sizes.items():
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
@@ -270,6 +270,7 @@ class Reading(unittest.TestCase):
             (STUDY.parent / "it76-pr", "tags"),
             (STUDY.parent / "it78-target", "range"),
             (STUDY.parent / "it88-subject", "update"),
+            (STUDY.parent / "it89-preserve", "returning"),
         ]:
             rows = RUN["load"](study / "data.json")["rows"]
             result = (study / "RESULTS.md").read_text()
