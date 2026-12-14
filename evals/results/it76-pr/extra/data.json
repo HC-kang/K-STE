@@ -1,0 +1,141 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "skill",
+        "deadline",
+        "haiku",
+        "before"
+      ],
+      "input": "4dc3e551fdaf4fab2177d7db7c029df4de94e7cf957d3f40373c4f8302329bb3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "## 변경 내용\n\n마감 10분 전에 신청서를 연 사용자가 마감 시각에 저장하면 초안을 보관하도록 고쳤다.\n\n## 이유\n\n종전에는 이 조건에서 임시 저장이 실패했다. 이제 같은 조건에서는 초안이 보관된다. 제출 가능 시간은 바꾸지 않았다.\n\n## 검증\n\n- 마감 10분 전에 신청서를 열고 마감 시각에 저장하는 경우를 로컬에서 시험했고 통과했다.\n- 그 밖의 조건은 시험하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "deadline",
+        "haiku",
+        "after"
+      ],
+      "input": "c5a3fe739d34f4289d850caa29ddec61896a8cef208482e9aed2d04cd8faedb4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "```markdown\n# 신청서 임시 저장: 마감 시각에 저장해도 초안 보관\n\n마감 10분 전에 신청서를 연 사용자가 마감 시각에 저장하면, 종전에는 임시 저장이 실패했다. 이제 같은 조건에서 초안을 보관한다. 제출 가능 시간은 바꾸지 않았다.\n\n## 검증\n\n- 마감 10분 전에 신청서를 열고 마감 시각에 저장하는 경우를 로컬에서 시험했고 통과했다.\n- 그 밖의 조건은 시험하지 않았다.\n```"
+    },
+    {
+      "job": [
+        "skill",
+        "deadline",
+        "sonnet",
+        "after"
+      ],
+      "input": "5ca10af067713c6f208825d2cf82baca7d11530c8d29fb5f9720ae0fb967d299",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "신청서를 마감 10분 전에 연 사용자가 마감 시각에 저장하면 초안을 보관한다. 종전에는 같은 조건에서 임시 저장에 실패했다. 제출 가능 시간은 바꾸지 않았다.\n\n이 경우만 로컬에서 시험했고 통과했다."
+    },
+    {
+      "job": [
+        "skill",
+        "deadline",
+        "sonnet",
+        "before"
+      ],
+      "input": "adfd18de54093d779b9c729421e6d1f9441e7010a8b5c81dd51db0dc123995f4",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "## 마감 시각에 저장해도 초안을 보관하도록 변경\n\n신청서를 마감 10분 전에 연 사용자가 마감 시각에 저장하면 이제 초안을 보관한다. 종전에는 같은 조건에서 임시 저장에 실패했다. 제출 가능 시간은 바꾸지 않았다.\n\n### 검증\n\n- 마감 10분 전에 신청서를 열고 마감 시각에 저장하는 경우를 로컬에서 시험했고, 통과했다.\n- 다른 경우는 시험하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "billing",
+        "haiku",
+        "after"
+      ],
+      "input": "d064f1a972a9ebe1a257dc233be351ddec209aea9561a6aa3bb7e1ad56cc185c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "**제목:** 월간 이용권 남은 기간이 7일 미만이면 처음 화면에 남은 일수 표시\n\n월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시한다. 종전에는 이 경우에도 만료일만 표시했다. 연간 이용권의 표시는 그대로 둔다.\n\n화면 테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "billing",
+        "haiku",
+        "before"
+      ],
+      "input": "3f8b8523c2056e8909ea9a259739290b05f76df660c0aabad88eb3b1ba1ae155",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시하도록 바꾼다. 종전에는 이 경우에도 만료일만 표시했다. 연간 이용권의 표시는 바꾸지 않는다.\n\n## 검증\n\n화면 테스트는 아직 실행하지 않았다.\n\n---\n\n변경 이유를 주신 내용에 넣지 않아서 \"왜\" 절은 쓰지 않았습니다. 이유를 알려 주시면 첫 문단 뒤에 덧붙이겠습니다."
+    },
+    {
+      "job": [
+        "skill",
+        "billing",
+        "sonnet",
+        "before"
+      ],
+      "input": "44dafe17ed9711af192199db2e1e9aa3dfa5d1fdf88d6a2cba83358d3f754bfd",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "## 월간 이용권의 남은 기간이 7일 미만이면 남은 일수 표시\n\n월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시하도록 변경했다. 종전에는 남은 기간이 7일 미만일 때도 만료일만 표시했다. 연간 이용권의 표시는 그대로다.\n\n## 검증\n\n화면 테스트는 아직 실행하지 않았다."
+    },
+    {
+      "job": [
+        "skill",
+        "billing",
+        "sonnet",
+        "after"
+      ],
+      "input": "5240041207a44c6b3d279ccf6725b5ce767052d5174d536cd091ba939fda0279",
+      "retries": 0,
+      "model": "claude-sonnet-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/genres.md"
+      ],
+      "text": "# 남은 기간이 7일 미만인 월간 이용권에 남은 일수 표시\n\n월간 이용권의 남은 기간이 7일 미만이면 처음 화면에 남은 일수를 표시한다. 종전에는 이때도 만료일만 표시했다.\n\n연간 이용권의 표시는 그대로다.\n\n## 테스트\n\n화면 테스트는 아직 실행하지 않았다."
+    }
+  ]
+}

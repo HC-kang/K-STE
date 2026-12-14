@@ -118,7 +118,7 @@ class Reading(unittest.TestCase):
         # 배포한 JSON만으로도 판정을 재현한다. 지침 해시는 Git에서 verify로 검사한다.
         study = runpy.run_path(str(STUDY / "run.py"))
         seen = set()
-        for number in range(70, 76):
+        for number in range(70, 77):
             with self.subTest(number=number):
                 (folder,) = STUDY.parent.glob(f"it{number}-*")
                 study["select_study"](number)
@@ -141,6 +141,23 @@ class Reading(unittest.TestCase):
                 with redirect_stdout(io.StringIO()) as out:
                     study["report"](folder, rows, check=True)
                 self.assertIn("72 replies, 50 probes", out.getvalue())
+
+    def test_extra_prs_are_scored_without_reader_trials(self):
+        for number, size in [(76, 8), (77, 16)]:
+            with self.subTest(number=number):
+                study = runpy.run_path(str(STUDY / "run.py"))
+                study["select_study"](number, extra=True)
+                (folder,) = STUDY.parent.glob(f"it{number}-*/extra")
+                rows = study["load"](folder / "data.json")["rows"]
+                self.assertEqual(len(rows), size)
+                self.assertEqual(list(study["jobs"]()), [tuple(r["job"]) for r in rows])
+                self.assertEqual(list(study["questions"](rows)), [])
+                handout = study["sheet"](rows)
+                self.assertEqual(len(handout["rubrics"]), size // 4)
+                self.assertTrue(all(row["active"] and row["body"] for row in rows))
+                with redirect_stdout(io.StringIO()) as out:
+                    study["report"](folder, rows, check=True)
+                self.assertIn(f"{size} replies, 0 probes", out.getvalue())
 
     def test_first_choice_does_not_count_as_a_number_only_response(self):
         records = RUN["load"](STUDY / "probe.json")["rows"]
@@ -193,6 +210,7 @@ class Reading(unittest.TestCase):
             (STUDY.parent / "it73-first", "join"),
             (STUDY.parent / "it74-scope", "array"),
             (STUDY.parent / "it75-state", "copy"),
+            (STUDY.parent / "it76-pr", "tags"),
         ]:
             rows = RUN["load"](study / "data.json")["rows"]
             result = (study / "RESULTS.md").read_text()

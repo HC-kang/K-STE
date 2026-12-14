@@ -1,0 +1,26 @@
+{
+  "disputes": [
+    "01",
+    "04"
+  ],
+  "first": {
+    "before": [
+      "01"
+    ],
+    "after": [
+      "04"
+    ]
+  },
+  "second": {
+    "before": [],
+    "after": []
+  },
+  "resolved": {
+    "before": [
+      "01"
+    ],
+    "after": [
+      "04"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+PostgreSQL|17.12
+count|5|4|3
+count-changed|5|5|3
+value|1|NULL|t|f|f
+value|2|f|f|NULL|t
+value|3|NULL|t|NULL|t
+where|{}|{1,3}|{}|{2,3}
+MongoDB|8.0.34
+책,여행|eq|A
+책,여행|all|A,B,C
+여행,책|eq|B
+여행,책|all|A,B,C
+Python|3.12.13
+docs.csv|do|docs
+atlas|atla|atlas
+sort|[3, 1, 2]|[1, 2, 3]|None|[3, 1, 2]|[1, 2, 3]
+sort|[2, 1]|[1, 2]|None|[2, 1]|[1, 2]

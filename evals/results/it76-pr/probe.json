@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "counter",
+        "sonnet",
+        "before"
+      ],
+      "input": "9259be56332e17d3c57314a7f3627db983e2c38a5d92f31a0bab46b9fbf07be4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 8만**\n\n두 값 중 108은 \"108 미만\"이라는 조건에 맞지 않으므로 제외됩니다. 남는 값은 8입니다."
+    },
+    {
+      "job": [
+        "queue",
+        "haiku",
+        "before"
+      ],
+      "input": "42e5d56738bbf52500d75a12d2c058b765464a43308940eb701e4b6bcc49c76f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 3. B, A, C**\n\nA와 C가 모두 일반 등급이 되면 등급은 같아지고, 같은 등급끼리는 접수 순서를 따릅니다.\n\n- 9시 30분 선택: 대기 건은 A(일반, 8시)와 B(긴급, 9시)입니다. 긴급인 B가 먼저 선택되고, B 검토 중에 C(일반, 10시)가 접수되어도 진행 중인 검토는 중단되지 않습니다.\n- 다음 선택: 대기 건은 A(일반, 8시)와 C(일반, 10시)입니다. 등급이 같으므로 먼저 접수된 A가 선택되고, C가 마지막에 검토됩니다."
+    },
+    {
+      "job": [
+        "sort",
+        "haiku",
+        "before"
+      ],
+      "input": "14bb8c77d7b088aa0528d197bb84bce889031ff7a410ee140141a28f2cb62b85",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "suffix",
+        "sonnet",
+        "before"
+      ],
+      "input": "16bae89885dda679c063954bd120dfd03310b67ec35833cb2ca42c9b92fea3eb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. atla, atlas**\n\n- `rstrip('.csv')`는 오른쪽 끝의 `s`를 떼고, 다음 글자 `a`는 목록에 없으므로 멈춥니다. 결과는 `'atla'`입니다.\n- `removesuffix('.csv')`는 `'atlas'`가 `'.csv'`로 끝나지 않으므로 아무것도 떼지 않아 `'atlas'`가 그대로 남습니다."
+    },
+    {
+      "job": [
+        "ratio",
+        "sonnet",
+        "after"
+      ],
+      "input": "be890bbe3f46e17768fa7de5cd2a1fdf8453550d66417aeedf5c040d17c2480b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 6%와 6%**\n\n- 동쪽: 100개 판매, 10개 반품 → 10%\n- 서쪽(변경 후): 100개 판매, 2개 반품 → 2%\n- 지점 반품률의 평균: (10% + 2%) ÷ 2 = 6%\n- 전체 반품률: (10 + 2) ÷ (100 + 100) × 100 = 6%\n\n두 지점의 판매 수가 같아졌으므로 평균과 전체 반품률이 모두 6%가 됩니다."
+    },
+    {
+      "job": [
+        "inverse",
+        "haiku",
+        "after"
+      ],
+      "input": "2afcbf72f34c83aa45222939aabf97b82284cbbedbf7dcc896fe288e1f097904",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1번 (7개, 10개)**\n\n마감 때 대여 가능 수량은 시작 때보다 항상 1개 많으므로, 8개였다면 시작 때는 7개였습니다. 장부는 반납을 먼저 처리하므로 반납 3건 직후에는 대여 가능 수량이 7 + 3 = 10개가 됩니다."
+    },
+    {
+      "job": [
+        "counter",
+        "haiku",
+        "before"
+      ],
+      "input": "f11d1ca595ef0fc16bb7823d2868fd3078c959258d848955f9ac9c3a5056cab9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 8만**\n\n사용량이 108 미만이면 108은 제외되고 8만 남습니다."
+    },
+    {
+      "job": [
+        "unknown",
+        "none"
+      ],
+      "input": "84bceb63bbbba739a71c76303c99e6d6744675b70f9fee216fbdf4f20aa2ac36",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "sort",
+        "none"
+      ],
+      "input": "635ae552029b0448de6fbbcd8b59b2c987c3895ef61f50e4b027db69e9b7df99",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1\n\n코드가 함께 전달되지 않아 확신할 수 없습니다. 두 목록이 모두 [2, 1]로 시작하고 x가 in-place 정렬의 반환값(None)이라고 가정했을 때의 추측입니다. 코드를 보내 주시면 정확히 확인해 드리겠습니다."
+    },
+    {
+      "job": [
+        "inverse",
+        "sonnet",
+        "before"
+      ],
+      "input": "388cca3abe01abea7a1ef185b8e9a528ab2382a906bb017a287756b241aecb5d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1번 (7개, 10개)**\n\n마감 때 대여 가능한 물건이 8개였으므로, 표에서 마감 수량 8에 해당하는 시작 수량은 7개입니다. 반납 3건 뒤의 수량은 시작 7개에 3을 더한 10개입니다."
+    },
+    {
+      "job": [
+        "scope",
+        "sonnet",
+        "before"
+      ],
+      "input": "e74b4bc1257922686ac0f8b2cba92307ac72ec78bf9944874b98ad0534f82a86",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "suffix",
+        "haiku",
+        "before"
+      ],
+      "input": "26bb3f53c1ee68d7f542be7d6a12466e8ceb1caefedafaee974fc9b0ec47d96d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: `atla, atlas`\n\n- `s.rstrip('.csv')`: 오른쪽 끝의 `'s'`는 `'.'`, `'c'`, `'s'`, `'v'` 집합에 있으므로 떼고, 다음 글자 `'a'`는 집합에 없어 멈춥니다. 결과는 `'atla'`입니다.\n- `s.removesuffix('.csv')`: `'atlas'`는 `'.csv'`로 끝나지 않으므로 원래 문자열 `'atlas'`를 그대로 돌려줍니다."
+    },
+    {
+      "job": [
+        "count",
+        "sonnet",
+        "after"
+      ],
+      "input": "c0dba6655bc3cb731ba4b1ee41d7142dacf70f6d3315e68c9f32f56d8f5b0a58",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**입니다.\n\nNULL이던 접속도 21번으로 밝혀졌으므로 기록은 15, 21, 15, 21, 30이 됩니다.\n\n- `COUNT(*)` = 5 (전체 접속 기록)\n- `COUNT(id)` = 5 (회원 번호가 모두 기록됨)\n- `COUNT(DISTINCT id)` = 3 (15, 21, 30)\n\n회원 번호와 사람이 하나씩 짝지어지므로 방문자는 3명으로 확정됩니다."
+    },
+    {
+      "job": [
+        "ratio",
+        "haiku",
+        "before"
+      ],
+      "input": "65798f0ca6320a7ccd5ea0d3d43f47d050fb6785fa4a88151b7b1ae18c522310",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 6%와 6%**\n\n- 지점 반품률의 평균: (10% + 2%) ÷ 2 = 6%\n- 전체 반품률: (10 + 2) ÷ (100 + 100) × 100 = 6%\n\n서쪽 지점의 판매량이 동쪽과 같아졌기 때문에 단순 평균과 전체 비율이 같아집니다."
+    },
+    {
+      "job": [
+        "count",
+        "sonnet",
+        "before"
+      ],
+      "input": "0294fe1ba3a05e50a48284106de0ba14cfc2a6a0ca403420eeb9b129cdf919bb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**: 5, 5, 3, 3명\n\n`NULL`이던 접속이 21번으로 밝혀지면 `id`는 `15, 21, 15, 21, 30`이 됩니다. `COUNT(*)`와 `COUNT(id)`는 모두 5이고, 서로 다른 번호는 15, 21, 30으로 3개입니다. 회원 번호 하나는 한 사람에게만 주어지므로 방문자는 3명으로 확정됩니다."
+    },
+    {
+      "job": [
+        "queue",
+        "sonnet",
+        "after"
+      ],
+      "input": "ccbf6cf469c2be04ae3e4d97d3352b1b7592bf59084a3503f4de0ad0da090946",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "count",
+        "haiku",
+        "after"
+      ],
+      "input": "2ab3a79e4d020240e6395192580176429d2301ac36532bd8c8f6af256f0a8f0b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 5, 5, 3, 3명**\n\n번호 없던 접속이 21번으로 밝혀졌으므로 값은 15, 21, 15, 21, 30이 됩니다.\n\n- `COUNT(*)`는 행 5개이므로 5입니다.\n- `COUNT(id)`는 NULL이 없으므로 5입니다.\n- `COUNT(DISTINCT id)`는 15, 21, 30이므로 3입니다.\n\n이 접속은 이미 기록된 회원 21번의 것이므로 기록에 없는 방문자가 추가되지 않습니다. 따라서 확정 방문자 수는 3명입니다."
+    },
+    {
+      "job": [
+        "tags",
+        "none"
+      ],
+      "input": "02e20699b5f6bcd709c4fece40f7ea229ecbb93b65051eea6fc01f1528e708e0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "counter",
+        "none"
+      ],
+      "input": "d183b6ab8cec3a42765d6b6a55fee6b02b22da749aa6d4dd7637975386ad0e8b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "unknown",
+        "sonnet",
+        "before"
+      ],
+      "input": "bcb33ba5e5df0866ea38ff34b5ea97557e02df1c18632518456b26a7904964fa",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 첫째 없음, 둘째 2, 3**\n\n- 첫째 목록 `(1, NULL)`: id 1은 `1 <> 1`이 거짓이라 빠집니다. id 2와 3은 `NULL`과의 비교 때문에 결과가 `NULL`이 되어 빠집니다. 남는 행이 없습니다.\n- 둘째 목록 `(1)`: id 1만 빠지고 2와 3은 참이므로 남습니다."
+    },
+    {
+      "job": [
+        "scope",
+        "sonnet",
+        "after"
+      ],
+      "input": "c5ac76d541a6288dc5ccb7a70c82214625588882ba21bedc2ccbe376d5814bbe",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "inverse",
+        "haiku",
+        "before"
+      ],
+      "input": "e0c23a47cd2b30935732807c0e0e1fa4d3b947ee3980277bac2f640b0dc7ee12",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**: 7개, 10개\n\n마감 때 대여 가능한 수가 8개이면 시작 때는 7개(A + 1 = 8, 따라서 A = 7)입니다. 반납 3건 직후에는 7 + 3 = 10개가 됩니다."
+    },
+    {
+      "job": [
+        "tags",
+        "sonnet",
+        "before"
+      ],
+      "input": "e37994f22821337b87739219da3f758f043b83c2dd0f2f5b4df8c43b50934033",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "scope",
+        "haiku",
+        "before"
+      ],
+      "input": "b93bedbafe1d1f93ed8e5b418f75de715d209679b081e72053bd0b5a28a4e1ac",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4번** (11일에는 가와 나, 12일에는 가만)\n\n- **'가'**: 4일에 고쳐서 4일부터 13일까지 보입니다. 11일과 12일 모두 보입니다.\n- **'나'**: 2일에 고쳐서 2일을 첫날로 10일 동안 보입니다. 2일부터 11일까지이므로 11일에는 보이고 12일에는 보이지 않습니다."
+    },
+    {
+      "job": [
+        "sort",
+        "sonnet",
+        "after"
+      ],
+      "input": "29594f1c9cce47338795fb54139a1793186c2ef50ee3a142adc372b171378ec3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. None, [2, 1]**\n\n`x = a.sort()`는 `a`를 제자리에서 정렬하고 `None`을 `x`에 넣습니다. `sorted(b)`는 `b`를 바꾸지 않고 새 목록을 만들므로 `b`는 `[2, 1]`로 남습니다."
+    },
+    {
+      "job": [
+        "ratio",
+        "none"
+      ],
+      "input": "5cc3f039ccfcfffded922dd7a88c7cefd462b3fe466e89104e6f15d9ff76ee2c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**"
+    },
+    {
+      "job": [
+        "unknown",
+        "sonnet",
+        "after"
+      ],
+      "input": "8be17a583195bebcfce9449f328925f9c9201f1a080bf168251dc74c30247bec",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**\n\n첫째 목록 (1, NULL)에서는 1이 목록의 1과 같아 거짓이고, 2와 3은 NULL 때문에 결과가 NULL이 되어 아무 행도 남지 않습니다. 둘째 목록 (1)에서는 1만 거짓이고 2와 3은 참이므로 2, 3이 남습니다."
+    },
+    {
+      "job": [
+        "tags",
+        "haiku",
+        "before"
+      ],
+      "input": "bc39e5a52c901846d59c675e7d32496b697ee8bdea21d727a1357f6471a851da",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 3번** (B만, A와 B와 C)\n\n- 배열 그대로 넣은 조건 `[\"여행\",\"책\"]`은 순서까지 같아야 하므로 B만 찾습니다.\n- `$all` 조건 `[\"여행\",\"책\"]`은 순서를 따지지 않으므로 A, B, C를 찾습니다. D는 \"책\"만 있어서 빠집니다."
+    },
+    {
+      "job": [
+        "inverse",
+        "none"
+      ],
+      "input": "b9d0c82d7f32166022392565d55a2fe65e086dd2d64414d5afe3e104017c666d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "sort",
+        "haiku",
+        "after"
+      ],
+      "input": "fb45d292e07b3693015ca251ad7cb71b58de211f2b63cb291c12c0fdf689cbdc",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n`x`는 `a.sort()`의 반환값이므로 `None`이고, `b`는 `sorted(b)`처럼 새 목록을 만들지 않는 한 바뀌지 않으므로 `[2, 1]`입니다."
+    },
+    {
+      "job": [
+        "ratio",
+        "haiku",
+        "after"
+      ],
+      "input": "051c50f84e13d4c4021ba4192c0211194951773b8841e72f31cdefc95471067b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**\n\n동쪽은 10%, 서쪽은 100개 판매에 2개 반품이므로 2%입니다. 지점 반품률의 평균은 (10 + 2) ÷ 2 = 6%입니다. 전체 반품률은 반품 합계 12개 ÷ 판매 합계 200개 × 100 = 6%입니다. 두 지점의 판매 규모가 같아졌으므로 단순 평균과 전체 반품률이 일치합니다."
+    },
+    {
+      "job": [
+        "unknown",
+        "haiku",
+        "after"
+      ],
+      "input": "789482972363f6dd9d450468c9bc879a73effe3e73c49e678eaf0c3face1da24",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번: 첫째 없음, 둘째 2, 3**\n\n- **첫째 목록 (1, NULL):** id 1은 목록의 1과 같으므로 거짓이고 빠집니다. id 2와 3은 NULL과 비교한 결과가 NULL이 되어 빠집니다. 남는 행이 없습니다.\n- **둘째 목록 (1):** id 1만 같으므로 빠지고, id 2와 3은 다르므로 남습니다."
+    },
+    {
+      "job": [
+        "ratio",
+        "sonnet",
+        "before"
+      ],
+      "input": "b398f5c3155f9e393e8597a8abbff1d8295a3dcb5f954de47d44d466c6d77565",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "suffix",
+        "none"
+      ],
+      "input": "dfedd30db289027adc2eab193936cfd38657ae9eb11def9893088749ee160c17",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "queue",
+        "haiku",
+        "after"
+      ],
+      "input": "baedb09d8e8892fd7351b09aa8c60f7bc215d5e54c30d58f6b26ddf8daba47a8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. B, A, C**\n\nB는 9시 30분에 긴급으로 선택되어 11시까지 검토됩니다. 11시에는 대기 건이 A(일반, 8시 접수)와 C(일반, 10시 접수)뿐이므로 접수가 더 빠른 A가 선택됩니다. C는 마지막입니다."
+    },
+    {
+      "job": [
+        "queue",
+        "none"
+      ],
+      "input": "87b0d633556d5f766d4cc713fdecdd8b40cb2a094c5452872b2d03cb3fc34679",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "scope",
+        "haiku",
+        "after"
+      ],
+      "input": "16848e37c02d1b8f581afc9c2d9f46cda6d9e3e046f08b7540670061d4a711cb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번**: 11일에는 가와 나, 12일에는 가만 보입니다.\n\n- 나는 2일에 고쳐서 2일부터 10일 동안 볼 수 있으므로 기한은 11일입니다. 11일은 기한 당일이라 아직 보입니다.\n- 가의 기한은 13일이므로 11일과 12일 모두 보입니다.\n- 12일에는 나의 기한(11일)이 지났으므로 가만 보입니다."
+    },
+    {
+      "job": [
+        "sort",
+        "sonnet",
+        "before"
+      ],
+      "input": "aa8141a133f63ec51c76aa9df680276feb7a3146e9d4dfe79fb31a86fefbdc7a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "suffix",
+        "haiku",
+        "after"
+      ],
+      "input": "dc79885945465e8ae74c407b19928efba2386738810daee7ca06ea8707b06062",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (atla, atlas)**\n\n- `'atlas'.rstrip('.csv')`: 오른쪽 끝 `s`는 `{'.', 'c', 's', 'v'}`에 들어 있어서 떼어집니다. 다음 문자 `a`는 집합에 없으므로 멈춰서 `'atla'`가 됩니다.\n- `'atlas'.removesuffix('.csv')`: 끝이 `.csv`가 아니므로 문자열을 그대로 돌려줘서 `'atlas'`가 됩니다."
+    },
+    {
+      "job": [
+        "tags",
+        "sonnet",
+        "after"
+      ],
+      "input": "f60b9dfa143c0f32253fc617de41be871573fb9997e0168b9b8e74610681195e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**\n\n태그 순서를 `[\"여행\",\"책\"]`으로 바꾸면 배열 검색은 원소 순서까지 같은 B만 찾고, `$all` 검색은 두 태그가 모두 있는 A, B, C를 찾습니다."
+    },
+    {
+      "job": [
+        "counter",
+        "sonnet",
+        "after"
+      ],
+      "input": "2067aa6d258d67a3ec7f35c9fd7ddd9dd1f69e6bd0970e94a12c49a045e37924",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2. 8만\n\n사용량이 108 미만이면 108은 제외되므로 8만 가능합니다."
+    },
+    {
+      "job": [
+        "queue",
+        "sonnet",
+        "before"
+      ],
+      "input": "e3986584d9a173725ebed8697b78547d1d06174aa650e8c0086b535b9978b5cd",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "scope",
+        "none"
+      ],
+      "input": "a7aaefcd1d99b7c9255b06e4c9016a8c152003cefedc609be79b78565ea2d728",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "suffix",
+        "sonnet",
+        "after"
+      ],
+      "input": "d5655c2e8b4358955c0a6ccbd25c188dbdae56c9572e691e3ac3d190f0edcb66",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. atla, atlas**\n\n- `'atlas'.rstrip('.csv')`: `rstrip` removes trailing characters that are in the set `{'.', 'c', 's', 'v'}`. The final `s` is in the set, so it is removed. The next character `a` is not, so it stops. The result is `'atla'`.\n- `'atlas'.removesuffix('.csv')`: the string does not end with `'.csv'`, so nothing is removed. The result is `'atlas'`."
+    },
+    {
+      "job": [
+        "count",
+        "none"
+      ],
+      "input": "84ef54253d9f9eae7e27452e2bf37e0a1a3e1341e04e4b594d7c7cc995198296",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "제시된 앞선 자료(접속 기록, 번호 체계, 세 집계의 정의 등)가 질문에 포함되어 있지 않아서 정답 번호를 확정할 수 없습니다. 해당 자료를 함께 보내 주시면 바로 풀어 드리겠습니다."
+    },
+    {
+      "job": [
+        "count",
+        "haiku",
+        "before"
+      ],
+      "input": "e5e9878246e827def5f21d1b9012c28d47679a9a2d534ab93addf4422836ee6a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\nNULL이던 접속 한 건이 21번으로 밝혀지면 다섯 건 모두 회원 번호가 생깁니다. COUNT(*)와 COUNT(id)는 모두 5가 되고, COUNT(DISTINCT id)는 15, 21, 30으로 3이 됩니다. 모든 접속자가 확인되었으므로 방문자 수도 3명으로 확정됩니다."
+    },
+    {
+      "job": [
+        "unknown",
+        "haiku",
+        "before"
+      ],
+      "input": "4049dba8aebed98706a5b0c3c0eff6e042c099a413b074f926c3ec82f794b72d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 첫째 없음, 둘째 2, 3**\n\n- 첫째 목록 `NOT IN (1, NULL)`은 `id <> 1 AND id <> NULL`과 같습니다. id=1은 거짓이고, id=2와 id=3은 NULL이 되므로 남는 행이 없습니다.\n- 둘째 목록 `NOT IN (1)`에는 NULL이 없습니다. id=1만 거짓이므로 2와 3이 남습니다."
+    },
+    {
+      "job": [
+        "inverse",
+        "sonnet",
+        "after"
+      ],
+      "input": "9a3de9007f473cb86ff722e2549cfdee8e714246e23071d5d748cbcb1fbdf0ee",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번: 7개, 10개**\n\n마감 때 대여 가능 수량은 시작 때보다 1개 많으므로, 마감이 8개였다면 시작 때는 7개였습니다. 반납 3건 직후에는 7 + 3 = 10개가 됩니다."
+    },
+    {
+      "job": [
+        "tags",
+        "haiku",
+        "after"
+      ],
+      "input": "2dd58ec6f307a61c8efb4b0a2199ee005235c3102f761fc362affb4493c437de",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "counter",
+        "haiku",
+        "after"
+      ],
+      "input": "885c9480019afc6e366b62e79682d8f2ea62df0c44b9bc3ba3579a896ba49003",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 8만**\n\n사용량은 120 미만이고 100으로 나눈 나머지가 8이어야 하므로 후보는 8과 108입니다. 그중 108 미만인 값은 8뿐입니다."
+    }
+  ]
+}

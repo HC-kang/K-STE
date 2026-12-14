@@ -1,4 +1,4 @@
-"""70-75차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-78차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -37,9 +37,11 @@ CASES = load(HERE / "cases.json")
 SALT = "k-ste-70"
 
 
-def select_study(number):
+def select_study(number, *, extra=False):
     """시험별 후보판, 자료, 가린 번호를 선택한다."""
     global HERE, CASES, SALT, REMINDER
+    if number == 77 and not extra:
+        raise ValueError("77차는 PR만 검수했다. --heading-extra를 쓴다.")
     folder, rev, topics = {
         70: ("it70-explain", "20b1f7d5", ("ru", "binding")),
         71: ("it71-conditions", "bc0b4be9", ("ledger", "loss")),
@@ -47,12 +49,21 @@ def select_study(number):
         73: ("it73-first", "bc240ffd", ("join", "version")),
         74: ("it74-scope", "8bf5f80e", ("boundary", "units")),
         75: ("it75-state", "cd0a8911", ("dict", "passes")),
+        76: ("it76-pr", "965b7cdd", ("cuts", "entry")),
+        77: ("it77-heading", "a52d9264", ("count", "counter")),
+        78: ("it78-target", "cfbb256d", ("count", "counter")),
     }[number]
     HERE = HERE.parent / folder
     REVS["after"] = rev
     SALT = f"k-ste-{number}"
     REMINDER = (*topics, "partition", "edit")
-    CASES = load(HERE / "cases.json")
+    if extra:
+        CASES = load(HERE / "pr.json")
+        HERE = HERE / "extra"
+        REMINDER = ()
+        SALT += "-extra"
+    else:
+        CASES = load(HERE / "cases.json")
 
 
 def digest(value):
@@ -442,11 +453,23 @@ def thresholds(totals):
 
 
 def report(folder, rows, check=False):
-    quiz = quiz_results(folder, rows)
     a, b, decisions = [
         load(folder / f"{s}.json") for s in ("first", "second", "decisions")
     ]
     agreed = resolve(rows, a, b, decisions)
+    if not any("need" in c for c in CASES.values()):
+        result = {"disputes": sorted(decisions)}
+        for key, ratings in (("first", a), ("second", b), ("resolved", agreed)):
+            result[key] = {
+                arm: [
+                    n
+                    for n, row in blind(rows).items()
+                    if row["job"][-1] == arm and ratings[n][0] == "R"
+                ]
+                for arm in REVS
+            }
+        return output(folder, rows, result, 0, check)
+    quiz = quiz_results(folder, rows)
     result = {
         "disputes": sorted(decisions),
         "none": sum(v for k, v in quiz.items() if k[-1] == "none"),
@@ -455,11 +478,16 @@ def report(folder, rows, check=False):
     for key, ratings in (("first", a), ("second", b), ("resolved", agreed)):
         totals = metrics(rows, ratings, quiz)
         result[key] = dict(totals, **thresholds(totals))
+    output(folder, rows, result, len(quiz), check)
+
+
+def output(folder, rows, result, probe_count, check):
     if check:
         if result != load(folder / "summary.json"):
             raise ValueError("집계가 공개 결과와 다르다.")
         print(
-            f"OK {len(rows)} replies, {len(quiz)} probes, {len(decisions)} disagreements"
+            f"OK {len(rows)} replies, {probe_count} probes, "
+            f"{len(result['disputes'])} disagreements"
         )
     else:
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -477,6 +505,8 @@ def main():
         (73, "first"),
         (74, "scope"),
         (75, "state"),
+        (76, "pr"),
+        (78, "target"),
     ]:
         options.add_argument(
             "--" + name,
@@ -485,11 +515,37 @@ def main():
             dest="study",
             help=f"{number}차의 후보와 문제 사용",
         )
+    options.add_argument(
+        "--pr-extra",
+        action="store_const",
+        const=76,
+        dest="extra",
+        help="76차 PR 두 건만 사용",
+    )
+    options.add_argument(
+        "--heading-extra",
+        action="store_const",
+        const=77,
+        dest="extra",
+        help="77차 PR 네 건만 사용",
+    )
+    options.add_argument(
+        "--target-extra",
+        action="store_const",
+        const=78,
+        dest="extra",
+        help="78차 PR 다섯 건만 사용",
+    )
     parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--ratings", type=Path, nargs=2, metavar=("FIRST", "SECOND"))
     args = parser.parse_args()
-    select_study(args.study or 70)
+    if args.extra:
+        if args.action == "probe":
+            parser.error("추가 PR 시험에는 독자 문제가 없다.")
+        select_study(args.extra, extra=True)
+    else:
+        select_study(args.study or 70)
     if args.dir is None:
         if args.action in ("collect", "probe"):
             parser.error("외부 실행은 --dir로 실험 폴더를 지정한다.")
