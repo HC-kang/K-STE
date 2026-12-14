@@ -1,15 +1,20 @@
-"""64차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
+"""64차와 65차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
 
 import argparse
 import hashlib
 import json
 import runpy
 import subprocess
+import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SPLIT = __name__ == "__main__" and "--split" in sys.argv[1:]
+if SPLIT:
+    HERE = HERE.parent / "it65-record"
+REPEATS = 6 if SPLIT else 4
 PREVIOUS = HERE.parent / "it62-movies"
 collector = runpy.run_path(str(PREVIOUS / "collect.py"))
 MODELS = collector["MODELS"]
@@ -46,7 +51,7 @@ def inputs():
 
 def jobs(cli):
     guides, questions = inputs()
-    for i, case in enumerate(["movie"] * 3 + list(questions)):
+    for i, case in enumerate(["movie"] * (REPEATS - 1) + list(questions)):
         for j, alias in enumerate(MODELS):
             pair = []
             for arm in ARMS if (i + j) % 2 == 0 else ARMS[::-1]:
@@ -103,7 +108,7 @@ def blind(data):
     rows = data["answers"]
     validate(rows, data["cli"])
     # 같은 답변이 여러 번 나와도 각 글의 번호는 고유해야 한다.
-    order = sorted(range(len(rows)), key=lambda i: digest(f"it64/{i}"))
+    order = sorted(range(len(rows)), key=lambda i: digest(f"it{65 if SPLIT else 64}/{i}"))
     return {f"B{n:02}": rows[i] for n, i in enumerate(order, 1)}
 
 
@@ -140,6 +145,7 @@ def report(folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split", action="store_true", help="65차 기록 분리 지침을 쓴다.")
     parser.add_argument("command", choices=["collect", "sheet", "report"])
     parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
