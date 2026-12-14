@@ -216,6 +216,7 @@ class Publication(unittest.TestCase):
                 "docs/standard.md",
                 "docs/glossary.md",
                 "examples/ttl/README.md",
+                "examples/insert-many/README.md",
                 "prompts/system-prompt.md",
                 "prompts/explain-short.md",
                 "evals/README.md",

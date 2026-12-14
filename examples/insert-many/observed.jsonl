@@ -1,0 +1,3 @@
+{"server":"8.0.34","movies":[{"_id":13,"title":"Inception","year":2010},{"_id":13,"title":"The Dark Knight","year":2008},{"_id":14,"title":"Interstellar","year":2014}]}
+{"options":{},"code":11000,"failedTitles":["The Dark Knight"],"insertedCount":1,"stored":[{"_id":13,"title":"Inception","year":2010}]}
+{"options":{"ordered":false},"code":11000,"failedTitles":["The Dark Knight"],"insertedCount":2,"stored":[{"_id":13,"title":"Inception","year":2010},{"_id":14,"title":"Interstellar","year":2014}]}

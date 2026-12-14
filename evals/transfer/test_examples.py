@@ -20,24 +20,68 @@ class Examples(unittest.TestCase):
     def test_readme_inline_examples(self):
         readme = (REPO / "README.md").read_text()
         self.assertNotRegex(readme, r"\]\((?!https?://)[^)]*\.html(?:#|\))")
-        pairs = re.findall(
-            r"\*\*AS-IS\*\* \[[^\n]+?\]\((https://[^)]+#[^)]+)\)\n\n> (.+?)\n\n"
-            r"\*\*TO-BE\*\* K-STE\n\n> (.+)",
-            readme,
-        )
-        self.assertEqual(len(pairs), readme.count("**AS-IS**"))
-        self.assertEqual(len(pairs), readme.count("**TO-BE**"))
-        sources = {url.split("#")[0].rstrip("/").split("/")[-1]: (a, b) for url, a, b in pairs}
+        # 원문이 두 곳에 있거나 고친 글이 여러 문단이어도 각 절을 끝까지 검사한다.
+        sections = readme.split("\n## ")
+        pairs = {}
+        for section in sections:
+            if "**AS-IS**" not in section:
+                continue
+            before, after = section.split("**TO-BE** K-STE\n\n")
+            citations = before.split("**AS-IS** ")[1]
+            links = re.findall(r"\]\((https://[^)]+#[^)]+)\)", citations)
+            quotes = re.findall(r"^> (.+)$", citations, re.MULTILINE)
+            self.assertTrue(quotes)
+            self.assertEqual(len(links), len(quotes))
+            # 실행 결과, 출처와 각주는 개선문에 포함하지 않는다.
+            revision = re.split(r"\n\n(?=\[|\*\*|AS-IS)", after)[0]
+            self.assertNotRegex(revision, r"(?m)^>")
+            self.assertIn("\n\n", revision)
+            for url, original in zip(links, quotes):
+                slug = url.split("#")[0].rstrip("/").split("/")[-1]
+                self.assertNotIn(slug, pairs)
+                pairs[slug] = original, revision
+        self.assertEqual(readme.count("**AS-IS**"), readme.count("**TO-BE**"))
         for slug, terms in (
+            ("db.collection.insertmany", ("13",)),
+            ("insert", ("true", "false")),
             ("duplicate-detection", ("MessageId", "GUID")),
             ("retryable-writes", ("MongoDB 6.1", "NoWritesPerformed")),
             ("conceptual-resilient-sdk-applications", ("SDK", "알 수 없습니다")),
         ):
-            original, revision = sources[slug]
+            original, revision = pairs[slug]
             self.assertNotEqual(original, revision)
             for term in terms:
                 self.assertIn(term, original)
                 self.assertIn(term, revision)
+
+    def test_insert_many_example_evidence(self):
+        folder = REPO / "examples/insert-many"
+        readme = (REPO / "README.md").read_text()
+        lines = (folder / "observed.jsonl").read_text().splitlines()
+        info, default, unordered = map(json.loads, lines)
+        movies = info["movies"]
+        self.assertIn("MongoDB " + info["server"], readme)
+        self.assertEqual([m["_id"] for m in movies], [13, 13, 14])
+        for index, movie in enumerate(movies, 1):
+            self.assertIn(f"| {index} | {movie['title']} | {movie['_id']} |", readme)
+        self.assertEqual(default["options"], {})
+        self.assertEqual(unordered["options"], {"ordered": False})
+        self.assertEqual(default["stored"], movies[:1])
+        # ordered=false이면 같은 13번을 쓰는 두 영화 중 어느 쪽도 먼저 저장될 수 있다.
+        self.assertIn(unordered["stored"], [[movies[i], movies[2]] for i in (0, 1)])
+        self.assertIn("| 영화 | 기본 설정 | `ordered: false` |", readme)
+        rows = {m["title"]: [m["title"]] for m in movies}
+        for result in (default, unordered):
+            self.assertEqual(result["code"], 11000)
+            self.assertEqual(result["insertedCount"], len(result["stored"]))
+            failed = result["failedTitles"]
+            self.assertEqual(failed, [m["title"] for m in movies[:2] if m not in result["stored"]])
+            statuses = {m["title"]: "저장" for m in result["stored"]}
+            statuses.update({title: "중복 오류" for title in failed})
+            for title, row in rows.items():
+                row.append(statuses.get(title, "시도하지 않음"))
+        for row in rows.values():
+            self.assertIn("| " + " | ".join(row) + " |", readme)
 
     def test_mongo_example_evidence(self):
         folder = REPO / "examples/ttl"
