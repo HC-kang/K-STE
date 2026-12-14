@@ -28,22 +28,22 @@ MongoDB 8.0.34에서 [매뉴얼의 영화 세 편](https://www.mongodb.com/ko-kr
 
 이 실험에서는 같은 요청을 다시 보내지 않았다. 재시도 여부나 `NoWritesPerformed` 라벨을 시험한 결과로 해석하면 안 된다.
 
-## 같은 입력이면 같은 영화가 남을까?
+## 같은 입력, 두 가지 결과
 
 빈 컬렉션에 같은 세 편만 넣는다. 다른 작업이 컬렉션을 바꾸지 않고 중복 키 외에 다른 오류가 없다고 하자. 기본 설정에서는 입력 순서대로 저장하므로 Inception만 남는다. `ordered: false`에서는 두 편이 남지만, 두 편의 제목까지 매번 같다고 할 수는 없다.
 
-13번을 먼저 쓰는 영화가 바뀌면 무엇이 달라지는지 보자. 아래 두 경우 모두 앱이 MongoDB에 보낸 순서는 같다.
+`ordered: false`의 실행 기록과 같은 규칙으로 가능한 다른 경우를 비교한다. 앱이 보낸 순서는 그대로 두고, The Dark Knight가 13번을 먼저 쓴다고 가정했다.
 
-| `ordered: false` | 이번 기록 | 다른 경우 |
+| 구분 | 이번 기록 | 다른 경우 |
 |---|---|---|
-| 13번으로 저장 | Inception | The Dark Knight |
-| 중복 키 오류 | The Dark Knight | Inception |
-| 14번으로 저장 | Interstellar | Interstellar |
-| 저장 편수 | 두 편 | 두 편 |
+| 13번 | Inception | The Dark Knight |
+| 14번 | Interstellar | Interstellar |
+| 실패 | The Dark Knight | Inception |
+| 편수 | 두 편 | 두 편 |
 
 ‘다른 경우’는 [MongoDB가 저장 순서를 바꿀 수 있다](https://www.mongodb.com/docs/manual/reference/method/db.collection.insertmany/#execution-of-operations)는 규칙을 적용한 예다. The Dark Knight가 13번을 먼저 쓰면 Inception을 저장할 때 중복 키 오류가 난다. 오류가 나도 MongoDB는 나머지 문서의 저장을 계속 시도한다. 14번을 쓰는 영화는 Interstellar뿐이므로 어느 경우든 Interstellar는 남는다.
 
-이번 실행에서 관측한 결과는 ‘이번 기록’ 열에만 적었다. 두 경우가 같은 빈도로 일어난다는 근거도 없다.
+실제로 관측한 결과는 ‘이번 기록’ 열에만 적었다. 두 경우가 같은 빈도로 일어난다는 근거도 없다.
 
 ### Interstellar를 오류 뒤에 저장했을까?
 

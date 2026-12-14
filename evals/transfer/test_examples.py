@@ -276,9 +276,10 @@ class Examples(unittest.TestCase):
                 self.assertLessEqual(record["startMs"], record["endMs"])
                 if record["row"] is not None:
                     self.assertEqual(record["row"], record["doc"])
-                found = "보임" if record["row"] else "안 보임"
-                cells.append(f"{record['startMs'] / 1000:.3f}초에 {found}")
-            self.assertIn("| " + " | ".join(cells) + " |", page)
+                found = "조회됨" if record["row"] else "조회 안 됨"
+                cells.append(f"{record['startMs'] / 1000:.3f}초<br>{found}")
+            label = f"{target // 1000}초" if target else "직후"
+            self.assertIn("| " + " | ".join([label, *cells]) + " |", page)
         # 이 실행의 결과만 검증한다. 다음 실행에서도 두 결과가 갈려야 하는 것은 아니다.
         self.assertEqual([r["row"] is not None for r in records], [True] * 5 + [False])
 

@@ -103,9 +103,9 @@ MongoDB 8.0.34에서 두 번 모두 빈 컬렉션으로 시작했다. insertMany
 두 번 모두 The Dark Knight에서 오류가 났다. 조회 결과 true에서는 Inception만, false에서는 Inception과 Interstellar가 남았다.
 ```
 
-### 저장 편수는 같아도 영화는 달라질 수 있다
+### ‘두 편’과 ‘같은 두 편’의 차이
 
-[Claude Haiku의 답변](examples/insert-many/compare.md#1-haiku)은 중복 키 오류가 다시 난다는 사실에서 다음에도 같은 영화가 남는다는 결론을 끌어냈다. 아래에 답변의 첫 두 문단을 그대로 싣고 [실행 기록](examples/insert-many/README.md#실행-결과)과 저장 규칙에 맞게 고쳤다.
+[Claude Haiku](examples/insert-many/compare.md#1-haiku)는 위 요청을 받고 다음에도 같은 영화가 남는다고 답했다. 답변의 첫 두 문단을 그대로 옮기고 [실행 기록](examples/insert-many/README.md#실행-결과)과 저장 규칙에 맞게 고쳤다.
 
 **실제 답변에서 틀린 부분**
 
@@ -119,7 +119,7 @@ MongoDB 8.0.34에서 두 번 모두 빈 컬렉션으로 시작했다. insertMany
 >
 > **이유** 기본 설정에서는 입력 순서대로 저장하다가 The Dark Knight에서 첫 오류가 나면 멈춥니다. `ordered: false`에서는 오류가 나도 나머지 문서의 저장을 계속 시도하므로 14번을 혼자 쓰는 Interstellar가 남습니다. 이 설정에서는 입력 순서를 보장하지 않습니다. 이번에는 Inception이 13번을 먼저 썼지만, 다음에 The Dark Knight가 먼저 쓰면 Inception에서 중복 키 오류가 납니다.
 
-[처음 받은 AI 답변](examples/insert-many/response.md) / [같은 입력에서 가능한 두 결과](examples/insert-many/README.md#같은-입력이면-같은-영화가-남을까) / [기록만으로는 알 수 없는 저장 순서](examples/insert-many/README.md#interstellar를-오류-뒤에-저장했을까)
+[처음 받은 AI 답변](examples/insert-many/response.md) / [같은 입력에서 가능한 두 결과](examples/insert-many/README.md#같은-입력-두-가지-결과) / [기록만으로는 알 수 없는 저장 순서](examples/insert-many/README.md#interstellar를-오류-뒤에-저장했을까)
 
 자기 자료로 [새 설명을 쓸 때](skills/k-ste/references/explain.md)는 처음 다섯 줄을 그대로 두고 `독자와 질문`, `자료`만 바꾼다. 답변에서 “항상”, “다음에도”가 나온 문장은 이번 기록을 가리고 읽어 본다. [어떤 조건과 규칙이 그 결론을 뒷받침하는지](docs/standard.md#k6-이번-결과와-다음-실행) 설명할 수 있어야 한다.
 
