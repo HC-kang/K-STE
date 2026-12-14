@@ -215,16 +215,18 @@ class Publication(unittest.TestCase):
                 "CONTRIBUTING.md",
                 "docs/standard.md",
                 "docs/glossary.md",
+                "docs/install.md",
                 "examples/ttl/README.md",
                 "examples/insert-many/README.md",
                 "examples/insert-many/response.md",
+                "examples/insert-many/compare.md",
                 "prompts/system-prompt.md",
                 "prompts/explain-short.md",
                 "evals/README.md",
             )
         ]
         files.extend((REPO / "skills/k-ste/references").glob("*.md"))
-        for number in range(55, 62):
+        for number in range(55, 64):
             files.extend((ROOT.parent / "results").glob(f"it{number}-*/*.md"))
         files.extend(ROOT.glob("*.md"))
         for path in files:
@@ -242,6 +244,7 @@ class Publication(unittest.TestCase):
             ("it59-contrast", ["--omit", "D4"], r"short-new all 28 28 24 24 23 20 9 2"),
             ("it59-contrast", ["--scope"], r"full-new all 32 31 29 29 12 12 3 1"),
             ("it59-contrast", ["--install"], r"combined-new all 32 30 28 28 29 26 13 1"),
+            ("it63-discovery", [], r"excluded sonnet 0 0 2\nPASS"),
         ):
             run = ROOT.parent / "results" / folder / "run.py"
             output = subprocess.check_output([sys.executable, str(run), *options, "report"], text=True)

@@ -4,6 +4,8 @@
 
 | 확인할 내용 | 자료 |
 |---|---|
+| 같은 영화 예제에서 지침만 바꾸면 무엇이 달라지는가 | [실제 답변 여덟 편](../examples/insert-many/compare.md), [62차 검수](results/it62-movies/RESULTS.md) |
+| 설명을 바꾼 스킬을 어떤 요청에서 불렀는가 | [63차 자동 호출 시험](results/it63-discovery/RESULTS.md) |
 | 앞부분이나 소제목만 읽거나 중간을 건너뛰면 어떤 근거가 빠지는가 | [부분 읽기 재검토](reader/exp/X17-partial/README.md), [실제 오답과 원문 비교](reader/exp/X17-partial/review.html) |
 | 기술 설명용 짧은판을 기존 스킬과 함께 써도 되는가 | [조합을 비교한 61차](results/it61-install/RESULTS.md) |
 | 조건이나 질문을 바꾸면 답과 근거가 맞게 달라지는가 | [조건을 바꾼 59차](results/it59-contrast/RESULTS.md), [질문을 바꾼 60차](results/it60-scope/RESULTS.md) |

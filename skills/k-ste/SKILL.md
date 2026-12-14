@@ -1,6 +1,6 @@
 ---
 name: k-ste
-description: Use for any Korean work text a colleague will read or act on, both when writing new text and when rewriting. New text includes answers, Slack messages, announcements and notices (공지, 안내), emails (메일), status updates, incident reports, analysis write-ups, PR descriptions, commit messages, runbooks, policies, meeting notes, error messages, and prompts for another agent. Korean requests look like "써줘", "작성해줘", "정리해줘", "공지 써줘", "메일 써줘", "쉽게 바꿔줘", "다듬어줘", "고쳐줘", "줄여줘", "짧게", "읽기 쉽게", "검사해줘", "문제를 찾아줘", "어디가 문제야", "번역투", "AI 말투", "K-STE", "STE". Not for marketing copy or creative writing.
+description: 한국어 기술 문서와 업무 글을 쓰고 다듬거나 검수할 때 쓴다. 새 설명에서는 결과가 달라지는 조건과 이유를 밝히고, 재작성에서는 원문의 사실과 예외를 보존한다. Use for Korean technical writing and for any Korean work text a colleague will read or act on, both when writing new text and when rewriting. New text includes answers, Slack messages, announcements and notices (공지, 안내), emails (메일), status updates, incident reports, analysis write-ups, PR descriptions, commit messages, runbooks, policies, meeting notes, error messages, and prompts for another agent. Korean requests look like "써줘", "작성해줘", "정리해줘", "공지 써줘", "메일 써줘", "쉽게 바꿔줘", "다듬어줘", "고쳐줘", "줄여줘", "짧게", "읽기 쉽게", "검사해줘", "문제를 찾아줘", "어디가 문제야", "번역투", "AI 말투", "K-STE", "STE". Not for marketing copy or creative writing.
 ---
 
 # K-STE: 한국어 업무 글쓰기

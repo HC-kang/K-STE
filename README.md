@@ -26,7 +26,7 @@ AS-IS는 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 �
 
 [영화 예제](https://www.mongodb.com/ko-kr/docs/manual/reference/method/db.collection.insertmany/#insert-several-document-specifying-an-_id-field) / [`ordered` 옵션](https://www.mongodb.com/ko-kr/docs/manual/reference/command/insert/#command-fields) / [DB 실행 기록](examples/insert-many/README.md)
 
-[설치 없이 이 사례로 써 보기](#내-글에-써-보기)
+[설치 없이 이 사례로 써 보기](#내-글에-써-보기) / [AI 답변 비교](examples/insert-many/compare.md)
 
 ### 2. Azure Service Bus에서 결제 메시지를 두 번 보냈을 때
 
@@ -103,9 +103,17 @@ MongoDB 8.0.34에서 두 번 모두 빈 컬렉션으로 시작했다. insertMany
 두 번 모두 The Dark Knight에서 오류가 났다. 조회 결과 true에서는 Inception만, false에서는 Inception과 Interstellar가 남았다.
 ```
 
-[DB 실행 기록](examples/insert-many/README.md#실행-결과)에는 두 번 모두 13번으로 Inception이 남았다. [이 요청으로 받은 AI 답변](examples/insert-many/response.md)은 `ordered: false`로 다시 실행하면 13번 영화가 달라질 수 있는 이유까지 설명한다.
+[DB 실행 기록](examples/insert-many/README.md#실행-결과)에는 두 번 모두 13번으로 Inception이 남았다. 하지만 `ordered: false`에서는 입력 순서를 보장하지 않으므로 다음에는 13번으로 The Dark Knight가 저장될 수도 있다. [처음 받은 AI 답변](examples/insert-many/response.md)에서 이번에 저장된 영화와 다음에 저장될 수 있는 영화를 어떻게 구분했는지 볼 수 있다.
 
 자기 자료로 [새 설명을 쓸 때](skills/k-ste/references/explain.md)는 처음 다섯 줄을 그대로 두고 `독자와 질문`, `자료`만 바꾼다. 새 설명에서는 독자의 질문에 답하는 데 필요 없는 정보를 뺄 수 있다.
+
+### 처음 다섯 줄을 빼면 답변이 어떻게 달라질까?
+
+Claude Haiku와 Sonnet에 영화 예제의 질문 두 개를 각각 보냈다. 같은 모델에 같은 질문과 자료를 주고 처음 다섯 줄만 넣거나 뺐다. 지침을 뺀 답변 네 편은 모두 문서 번호를 바꾸는 방법까지 제안했다. 지침을 넣은 네 편은 독자가 묻지 않은 저장 방법을 덧붙이지 않았다.
+
+재실행 결과를 묻자 두 모델의 답이 갈렸다. Sonnet은 지침이 있든 없든 13번 영화가 바뀔 수 있는 이유를 설명했다. Haiku는 두 답변 모두 같은 영화가 남는다고 먼저 단정했다. 지침을 뺀 답변에서만 뒤늦게 예외를 언급했다.
+
+[두 모델의 답변 여덟 편 비교](examples/insert-many/compare.md) / [시험 조건과 검수 기록](evals/results/it62-movies/RESULTS.md)
 
 ### 기존 문단 다듬기
 
@@ -118,13 +126,25 @@ MongoDB 8.0.34에서 두 번 모두 빈 컬렉션으로 시작했다. insertMany
 
 ## 설치
 
-코딩 에이전트에서는 다음 명령으로 스킬을 설치한다.
+코딩 에이전트에서 K-STE를 쓰려면 프로젝트 폴더에서 다음 명령을 실행한다. 설치를 시험한 [Skills CLI 1.11.0](https://github.com/vercel-labs/skills/blob/v1.11.0/package.json)에는 Node.js 22.20.0 이상이 필요하다. `node --version`으로 버전을 확인할 수 있다.
 
 ```sh
 npx skills add HC-kang/K-STE
 ```
 
-모든 요청에 적용하려면 [기본 짧은판](prompts/system-prompt.md#짧은판)을 에이전트의 상시 지침에 넣는다. 스킬만 설치하면 요청에 따라 에이전트가 스킬을 읽지 않을 수 있다.
+처음에 `npx`가 `skills` 패키지를 설치할지 물으면 패키지 이름과 버전을 확인하고 `y`를 입력한다. 그다음 선택 화면이 나오면 다음 순서로 설치한다.
+
+1. **설치 범위**에서 지금 연 프로젝트에만 쓰려면 `Project`를, 내 계정의 여러 프로젝트에서 쓰려면 `Global`을 고른다.
+2. **에이전트** 목록에서 Codex는 `Universal`에 포함된다. Claude Code도 쓰면 `Additional agents`에서 `Claude Code`가 선택됐는지 확인한다. 스페이스바로 선택을 바꾸고 Enter를 누른다.
+3. **설치 방식**에서 여러 에이전트가 같은 파일을 읽게 하려면 `Symlink`를 고른다. 설치 경로와 대상을 확인하고 `Yes`를 누른다. 설치가 끝난 뒤 `find-skills`를 추가할지 물으면 `No`를 골라도 K-STE는 그대로 남는다.
+
+선택 화면이 생략되거나 설치한 위치를 모르면 [설치 위치와 파일 확인하기](docs/install.md#설치-위치와-파일-확인하기)를 본다. [설치 명령에서 대상과 범위를 지정](docs/install.md)해도 된다.
+
+설치 후 새 대화에서 스킬을 직접 부르려면 [Codex](https://developers.openai.com/codex/skills)에서는 요청 앞에 `$k-ste`를, [Claude Code](https://code.claude.com/docs/en/skills)에서는 `/k-ste`를 붙인다.
+
+### 매번 적용하려면
+
+스킬만 설치하면 [요청에 따라 스킬을 읽지 않을 수 있다](evals/results/it63-discovery/RESULTS.md). 모든 요청에 기본 규칙을 적용하려면 [기본 짧은판](prompts/system-prompt.md#짧은판)을 에이전트의 상시 지침에 넣는다.
 
 | 환경 | 기본 지침 | 재작성과 검수 |
 |---|---|---|
@@ -132,8 +152,6 @@ npx skills add HC-kang/K-STE
 | Codex, Cursor | `AGENTS.md`에 짧은판 | 스킬 |
 | ChatGPT, Claude.ai, Gemini | 개인 지침에 짧은판 | 프로젝트 또는 Gem 지침에 전체판 |
 | Slack 봇, API | 시스템 프롬프트에 전체판 | 전체판 |
-
-설치하거나 갱신한 뒤 새 대화에서 `k-ste`의 [본문](skills/k-ste/SKILL.md)과 [참고 자료](skills/k-ste/references/)를 각각 열어 첫 제목을 알려 달라고 한다. Hermes에서 갱신 성공 메시지가 떴지만 `rewrite.md`와 `word-swaps.md`가 빠진 사례가 있었다.
 
 스킬 없이 기술 설명을 자주 쓰면 [기술 설명용 짧은판](prompts/explain-short.md)을 단독으로 쓸 수 있다. [기존 스킬과 함께 시험했을 때](evals/results/it61-install/RESULTS.md)는 기본 짧은판과 기술 설명용 짧은판 모두 16쌍 중 13쌍이 검수를 통과했다.
 

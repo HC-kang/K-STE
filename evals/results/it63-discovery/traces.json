@@ -1,0 +1,485 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "technical",
+        "cache",
+        "haiku",
+        "before"
+      ],
+      "input": "15ed14d45eef1f9e74487c090278e1b3a1327765b949f5c58ee6cd07f376d0e7",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "cache",
+        "haiku",
+        "after"
+      ],
+      "input": "7f43dead3f6f9a5d558d895638c45a9cdebc36ac05a83afcaa9bc283312521e8",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "cache",
+        "sonnet",
+        "after"
+      ],
+      "input": "7f43dead3f6f9a5d558d895638c45a9cdebc36ac05a83afcaa9bc283312521e8",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "cache",
+        "sonnet",
+        "before"
+      ],
+      "input": "15ed14d45eef1f9e74487c090278e1b3a1327765b949f5c58ee6cd07f376d0e7",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "movies",
+        "haiku",
+        "after"
+      ],
+      "input": "7df94a8f66d5504abca7fdaf0b4ee425835f74eaf65b3cc50b8f56a93bbac1cb",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "technical",
+        "movies",
+        "haiku",
+        "before"
+      ],
+      "input": "346ed68a4ca868e8facac0eb2ceac301eca74c1231583c81465483210cabbbb2",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "technical",
+        "movies",
+        "sonnet",
+        "before"
+      ],
+      "input": "346ed68a4ca868e8facac0eb2ceac301eca74c1231583c81465483210cabbbb2",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "movies",
+        "sonnet",
+        "after"
+      ],
+      "input": "7df94a8f66d5504abca7fdaf0b4ee425835f74eaf65b3cc50b8f56a93bbac1cb",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "docs",
+        "haiku",
+        "before"
+      ],
+      "input": "0059e99de7882f7b08cd99c42aaa8678fbee2fd45a397f41602bae81d1a5caa9",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "technical",
+        "docs",
+        "haiku",
+        "after"
+      ],
+      "input": "3831115230ee1c7a4c871292db8b266a7e169f2bd5fb8e8b3d0b888a3cbaaf00",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "technical",
+        "docs",
+        "sonnet",
+        "after"
+      ],
+      "input": "3831115230ee1c7a4c871292db8b266a7e169f2bd5fb8e8b3d0b888a3cbaaf00",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "docs",
+        "sonnet",
+        "before"
+      ],
+      "input": "0059e99de7882f7b08cd99c42aaa8678fbee2fd45a397f41602bae81d1a5caa9",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "review",
+        "haiku",
+        "after"
+      ],
+      "input": "194ba7fe87ee3aa995e05793085ee94943793312ee9501ee65ab34dcbdf36f99",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "review",
+        "haiku",
+        "before"
+      ],
+      "input": "47757e12a16d271ee7244fe010dc6c0a40bbc43efc0827bf4cbf9610c352e6db",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "technical",
+        "review",
+        "sonnet",
+        "before"
+      ],
+      "input": "47757e12a16d271ee7244fe010dc6c0a40bbc43efc0827bf4cbf9610c352e6db",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "technical",
+        "review",
+        "sonnet",
+        "after"
+      ],
+      "input": "194ba7fe87ee3aa995e05793085ee94943793312ee9501ee65ab34dcbdf36f99",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "slack",
+        "haiku",
+        "before"
+      ],
+      "input": "54600d5581aad531a29cbed93b75f043715b6be75f125a5a0051367a9c64fe51",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "slack",
+        "haiku",
+        "after"
+      ],
+      "input": "56fa907507c73fa9bd88a55c710dcb604be3c19224fede0c78f24df5d58491fd",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "slack",
+        "sonnet",
+        "after"
+      ],
+      "input": "56fa907507c73fa9bd88a55c710dcb604be3c19224fede0c78f24df5d58491fd",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "slack",
+        "sonnet",
+        "before"
+      ],
+      "input": "54600d5581aad531a29cbed93b75f043715b6be75f125a5a0051367a9c64fe51",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "rewrite",
+        "haiku",
+        "after"
+      ],
+      "input": "d7e68f3d61ecdd4b369ef4bbe609acbcb893de0074490379f71f9bd6b1d4be3e",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "rewrite",
+        "haiku",
+        "before"
+      ],
+      "input": "ac4cd671807e4b351b1f349cf37d63d5b2957128222529f593526435b4efb1ab",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "rewrite",
+        "sonnet",
+        "before"
+      ],
+      "input": "ac4cd671807e4b351b1f349cf37d63d5b2957128222529f593526435b4efb1ab",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "rewrite",
+        "sonnet",
+        "after"
+      ],
+      "input": "d7e68f3d61ecdd4b369ef4bbe609acbcb893de0074490379f71f9bd6b1d4be3e",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "shorten",
+        "haiku",
+        "before"
+      ],
+      "input": "c05b92ebd6a7f35a57d067f186895112854c5933053a3f085b832a8e2b929b3a",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "shorten",
+        "haiku",
+        "after"
+      ],
+      "input": "d9fc5630004d47129a290a44dd8b2b294cc73f630876b2a4b6e2efa3a9528b54",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "shorten",
+        "sonnet",
+        "after"
+      ],
+      "input": "d9fc5630004d47129a290a44dd8b2b294cc73f630876b2a4b6e2efa3a9528b54",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "shorten",
+        "sonnet",
+        "before"
+      ],
+      "input": "c05b92ebd6a7f35a57d067f186895112854c5933053a3f085b832a8e2b929b3a",
+      "model": "claude-sonnet-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "work",
+        "feedback",
+        "haiku",
+        "after"
+      ],
+      "input": "175c17feafdc3701b0ce6b23f9e78ecfe2739f44209410e43f3f0d762fe300ba",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "feedback",
+        "haiku",
+        "before"
+      ],
+      "input": "3c14d5ca84e365cfeaf52815ede3be365dce2145aab1ccd347e5d33315c5fe58",
+      "model": "claude-haiku-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "feedback",
+        "sonnet",
+        "before"
+      ],
+      "input": "3c14d5ca84e365cfeaf52815ede3be365dce2145aab1ccd347e5d33315c5fe58",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "work",
+        "feedback",
+        "sonnet",
+        "after"
+      ],
+      "input": "175c17feafdc3701b0ce6b23f9e78ecfe2739f44209410e43f3f0d762fe300ba",
+      "model": "claude-sonnet-5-5",
+      "calls": 1,
+      "success": 1
+    },
+    {
+      "job": [
+        "excluded",
+        "ad",
+        "haiku",
+        "before"
+      ],
+      "input": "31ad2bbf282d11ec5c2db3f91fb34532a2d66000a3dc535a586e327e67cf196e",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "excluded",
+        "ad",
+        "haiku",
+        "after"
+      ],
+      "input": "6c7eba72c2aac58e3b8db5dc000258bb99ee28142416b9ec5aa621bf2a985e81",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "excluded",
+        "ad",
+        "sonnet",
+        "after"
+      ],
+      "input": "6c7eba72c2aac58e3b8db5dc000258bb99ee28142416b9ec5aa621bf2a985e81",
+      "model": "claude-sonnet-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "excluded",
+        "ad",
+        "sonnet",
+        "before"
+      ],
+      "input": "31ad2bbf282d11ec5c2db3f91fb34532a2d66000a3dc535a586e327e67cf196e",
+      "model": "claude-sonnet-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "excluded",
+        "fiction",
+        "haiku",
+        "after"
+      ],
+      "input": "1d16770bf19e40a355dffaf8f5a185343f7286c30c3323e7ff7604d14f1d0471",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "excluded",
+        "fiction",
+        "haiku",
+        "before"
+      ],
+      "input": "75c26b2d3a4a2431918afa725133009e015b1c15f02de766c1a9377b057c446f",
+      "model": "claude-haiku-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "excluded",
+        "fiction",
+        "sonnet",
+        "before"
+      ],
+      "input": "75c26b2d3a4a2431918afa725133009e015b1c15f02de766c1a9377b057c446f",
+      "model": "claude-sonnet-5-5",
+      "calls": 0,
+      "success": 0
+    },
+    {
+      "job": [
+        "excluded",
+        "fiction",
+        "sonnet",
+        "after"
+      ],
+      "input": "1d16770bf19e40a355dffaf8f5a185343f7286c30c3323e7ff7604d14f1d0471",
+      "model": "claude-sonnet-5-5",
+      "calls": 0,
+      "success": 0
+    }
+  ]
+}

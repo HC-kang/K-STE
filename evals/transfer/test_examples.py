@@ -1,9 +1,11 @@
 """사용자 점수와 무관한 설명의 논리, 계산, 조건 비교를 별도 구현으로 대조한다."""
 
+import hashlib
 import itertools
 import json
 import operator
 import re
+import runpy
 import shutil
 import subprocess
 import unittest
@@ -17,6 +19,20 @@ HTML = (REPO / "docs" / "try.html").read_text()
 
 
 class Examples(unittest.TestCase):
+    def test_discovery_requires_successful_call(self):
+        trace = runpy.run_path(str(HERE.parent / "results/it63-discovery/run.py"))["trace"]
+        init = {"type": "system", "subtype": "init", "skills": ["k-ste"], "model": "m", "mcp_servers": []}
+        result = {"type": "result", "result": "ok", "is_error": False}
+        call = {"type": "tool_use", "name": "Skill", "id": "one", "input": {"skill": "k-ste"}}
+        request = {"type": "assistant", "message": {"content": [call]}}
+        for call_id, error, expected in [("one", False, 1), ("other", False, 0), ("one", True, 0)]:
+            reply = {"type": "tool_result", "tool_use_id": call_id, "is_error": error}
+            event = {"type": "user", "message": {"content": [reply]}}
+            counts = trace([init, request, event, result])
+            self.assertEqual((counts["calls"], counts["success"]), (1, expected))
+        with self.assertRaises(ValueError):
+            trace([init, request])
+
     def test_readme_inline_examples(self):
         readme = (REPO / "README.md").read_text()
         self.assertNotRegex(readme, r"\]\((?!https?://)[^)]*\.html(?:#|\))")
@@ -84,6 +100,52 @@ class Examples(unittest.TestCase):
             self.assertIn(str(result["code"]), facts)
             option = str(result["options"].get("ordered", True)).lower()
             self.assertIn(f"ordered: {option}", facts)
+
+    def test_movie_answer_pairs(self):
+        folder = HERE.parent / "results/it62-movies"
+        data = json.loads((folder / "data.json").read_text())
+        guide = (folder.parent / "it57-focus/guide.txt").read_text().rstrip() + "\n\n"
+        self.assertEqual(data["guide"], guide)
+        first, second = data["questions"]
+        self.assertEqual(first.split("\n자료 =\n")[1], second.split("\n자료 =\n")[1])
+        self.assertNotEqual(first, second)
+        readme = (REPO / "README.md").read_text()
+        self.assertIn("```text\n" + guide + first + "\n```", readme)
+        answers = {(r["question"], r["alias"], r["arm"]): r for r in data["answers"]}
+        self.assertEqual(len(data["answers"]), 8)
+        self.assertEqual(len(answers), 8)
+        page = (REPO / "examples/insert-many/compare.md").read_text()
+        quotes = re.findall(r"(?m)(?:^>[^\n]*\n)+", page)
+        expected = []
+        for number, question in enumerate(data["questions"], 1):
+            for alias in ("haiku", "sonnet"):
+                plain, guided = (answers[number, alias, arm] for arm in ("plain", "guide"))
+                self.assertEqual(plain["model"], guided["model"])
+                for row, prompt in ((plain, question), (guided, guide + question)):
+                    signature = (data["cli"] + data["system"] + prompt).encode()
+                    self.assertEqual(row["input"], hashlib.sha256(signature).hexdigest())
+                    expected.append(row["text"])
+        def contents(text):
+            # 휴대전화용으로 표를 나눠도 같은 행과 열에 같은 값이 남아야 한다.
+            prose, cells = [], []
+            for paragraph in text.split("\n\n"):
+                if not paragraph.startswith("|"):
+                    prose.append(paragraph)
+                    continue
+                head, _, *rows = [
+                    [value.strip() for value in line.strip("|").split("|")]
+                    for line in paragraph.splitlines()
+                ]
+                for row in rows:
+                    self.assertEqual(len(head), len(row))
+                    for col, value in zip(head[1:], row[1:]):
+                        cells.append((head[0], row[0], col, value))
+            return prose, sorted(cells)
+
+        actual = ["\n".join(s[2:] for s in q.splitlines()) for q in quotes]
+        self.assertEqual(len(actual), len(expected))
+        for source, quote in zip(expected, actual):
+            self.assertEqual(contents(source), contents(quote))
 
     def test_insert_many_example_evidence(self):
         folder = REPO / "examples/insert-many"
