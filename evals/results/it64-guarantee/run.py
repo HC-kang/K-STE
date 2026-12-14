@@ -1,4 +1,4 @@
-"""64-66차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
+"""64-67차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
 
 import argparse
 import hashlib
@@ -12,12 +12,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FLAGS = sys.argv[1:] if __name__ == "__main__" else []
-STUDY = 66 if "--skill" in FLAGS else 65 if "--split" in FLAGS else 64
+STUDY = next((n for flag, n in [("--split", 65), ("--skill", 66), ("--review", 67)] if flag in FLAGS), 64)
 if STUDY == 65:
     HERE = HERE.parent / "it65-record"
 elif STUDY == 66:
     HERE = HERE.parent / "it66-k6"
-REPEATS = {64: 4, 65: 6, 66: 5}[STUDY]
+elif STUDY == 67:
+    HERE = HERE.parent / "it67-review"
+    REVIEW = runpy.run_path(str(HERE / "drafts.py"))
+REPEATS = {64: 4, 65: 6, 66: 5, 67: 1}[STUDY]
 PREVIOUS = HERE.parent / "it62-movies"
 collector = runpy.run_path(str(PREVIOUS / "collect.py"))
 MODELS = collector["MODELS"]
@@ -55,6 +58,9 @@ def inputs():
 
 
 def jobs(cli):
+    if STUDY == 67:
+        yield from REVIEW["jobs"](cli, SYSTEM, digest)
+        return
     guides, questions = inputs()
     for i, case in enumerate(["movie"] * (REPEATS - 1) + list(questions)):
         for j, alias in enumerate(MODELS):
@@ -95,7 +101,8 @@ def collect(folder):
     def run_pair(pair):
         answers = []
         for fields, prompt, system in pair:
-            path = folder / "{case}-{repeat}-{alias}-{arm}.json".format(**fields)
+            name = "{source}-{arm}" if STUDY == 67 else "{case}-{repeat}-{alias}-{arm}"
+            path = folder / (name.format(**fields) + ".json")
             if not path.exists():
                 answer = collector["ask"](fields["alias"], prompt, system)
                 save(path, {**fields, **answer})
@@ -188,6 +195,9 @@ def report(folder):
             counts[row["case"], row["alias"], row["arm"]] += 1
         else:
             print(key, row["case"], row["alias"], row["repeat"], row["arm"], issues)
+    if STUDY == 67:
+        print(REVIEW["decision"](rows, review["findings"]))
+        return counts
     for case in inputs()[1]:
         for model in MODELS:
             print(case, model, *(counts[case, model, arm] for arm in ARMS))
@@ -198,6 +208,7 @@ def report(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--review", action="store_true", help="67차의 초안 검수를 대조한다.")
     group.add_argument("--skill", action="store_true", help="66차의 짧은판과 스킬을 쓴다.")
     group.add_argument("--split", action="store_true", help="65차 기록 분리 지침을 쓴다.")
     parser.add_argument("command", choices=["collect", "sheet", "report"])
