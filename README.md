@@ -34,17 +34,17 @@ AS-IS에는 한국어 공식 문서의 문단이나 목록 항목을 그대로 �
 
 **직접 실행한 결과**
 
-MongoDB 8.0.34에서 빈 컬렉션 두 개에 같은 세 편을 넣었다. 두 번 모두 중복 키 오류 `11000`이 났다. 기본 설정에서는 한 편이 저장됐고, `ordered`만 `false`로 바꾼 쪽에서는 두 편이 저장됐다.
+MongoDB 8.0.34에서 빈 컬렉션 두 개에 같은 세 편을 넣었다. 두 번 모두 The Dark Knight를 저장할 때 중복 키 오류 `11000`이 났다. `ordered`가 기본값인 `true`일 때는 한 편이 저장됐고, `false`로 바꿨을 때는 두 편이 저장됐다.
 
-| 영화 | 기본 설정 | `ordered: false` |
+| 영화 | 기본값(`true`) | `false` |
 |---|---|---|
 | Inception | 저장 | 저장 |
-| The Dark Knight | 중복 오류 | 중복 오류 |
-| Interstellar | 시도하지 않음 | 저장 |
+| The Dark Knight | 실패 | 실패 |
+| Interstellar | 시도 안 함 | 저장 |
 
 [재현 명령](examples/insert-many/README.md) / [실행 기록](examples/insert-many/observed.jsonl) / [MongoDB의 실행 순서 설명](https://www.mongodb.com/docs/manual/reference/method/db.collection.insertmany/#execution-of-operations)
 
-## Azure Service Bus가 중복 메시지에도 성공 응답을 보내는 경우
+## Azure Service Bus가 중복 메시지에도 성공 응답을 보낼 때
 
 결제 메시지가 큐(메시지 대기열)에 들어가도 [전송 성공 응답이 앱에 도착하지 않을 수 있다](https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection). 이때 앱이 같은 메시지를 다시 보내면 큐에 두 건이 쌓일 수 있다. 중복 감지를 켜면 Service Bus는 앱이 메시지에 붙인 식별자(`MessageId`)로 중복을 가려낸다.
 

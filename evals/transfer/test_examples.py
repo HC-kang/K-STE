@@ -69,7 +69,7 @@ class Examples(unittest.TestCase):
         self.assertEqual(default["stored"], movies[:1])
         # ordered=false이면 같은 13번을 쓰는 두 영화 중 어느 쪽도 먼저 저장될 수 있다.
         self.assertIn(unordered["stored"], [[movies[i], movies[2]] for i in (0, 1)])
-        self.assertIn("| 영화 | 기본 설정 | `ordered: false` |", readme)
+        self.assertIn("| 영화 | 기본값(`true`) | `false` |", readme)
         rows = {m["title"]: [m["title"]] for m in movies}
         for result in (default, unordered):
             self.assertEqual(result["code"], 11000)
@@ -77,9 +77,9 @@ class Examples(unittest.TestCase):
             failed = result["failedTitles"]
             self.assertEqual(failed, [m["title"] for m in movies[:2] if m not in result["stored"]])
             statuses = {m["title"]: "저장" for m in result["stored"]}
-            statuses.update({title: "중복 오류" for title in failed})
+            statuses.update({title: "실패" for title in failed})
             for title, row in rows.items():
-                row.append(statuses.get(title, "시도하지 않음"))
+                row.append(statuses.get(title, "시도 안 함"))
         for row in rows.values():
             self.assertIn("| " + " | ".join(row) + " |", readme)
 
