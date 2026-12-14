@@ -1,0 +1,157 @@
+"""64차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
+
+import argparse
+import hashlib
+import json
+import runpy
+import subprocess
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PREVIOUS = HERE.parent / "it62-movies"
+collector = runpy.run_path(str(PREVIOUS / "collect.py"))
+MODELS = collector["MODELS"]
+SYSTEM = collector["SYSTEM"]
+ARMS = ("five", "six")
+
+
+def load(path):
+    return json.loads(path.read_text())
+
+
+def save(path, data):
+    with path.open("x") as out:
+        out.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def inputs():
+    old = load(PREVIOUS / "data.json")
+    five = (HERE.parent / "it57-focus/guide.txt").read_text()
+    extra = (HERE / "PREREG.md").read_text().split("```text\n", 1)[1].split("\n```", 1)[0]
+    if five + "\n" != old["guide"] or "\n" in extra:
+        raise ValueError("기존 지침이나 추가한 한 줄이 바뀌었다.")
+    guides = {"five": five + "\n", "six": five + extra + "\n\n"}
+    movie, why = old["questions"]
+    questions = {"movie": movie, "why": why}
+    for case in load(HERE / "cases.json"):
+        questions[case["id"]] = "독자와 질문 = " + case["question"] + "\n자료 =\n" + case["facts"]
+    return guides, questions
+
+
+def jobs(cli):
+    guides, questions = inputs()
+    for i, case in enumerate(["movie"] * 3 + list(questions)):
+        for j, alias in enumerate(MODELS):
+            pair = []
+            for arm in ARMS if (i + j) % 2 == 0 else ARMS[::-1]:
+                prompt = guides[arm] + questions[case]
+                row = {
+                    "case": case, "repeat": i + 1 if case == "movie" else 1,
+                    "alias": alias, "arm": arm, "input": digest(cli + SYSTEM + prompt),
+                }
+                pair.append((row, prompt))
+            yield pair
+
+
+def validate(rows, cli):
+    expected = [item for pair in jobs(cli) for item, _ in pair]
+    versions = {}
+    if len(rows) != len(expected):
+        raise ValueError("응답 수가 다르다.")
+    for row, fields in zip(rows, expected):
+        metadata = {k: v for k, v in row.items() if k not in ("text", "model")}
+        model = versions.setdefault(row["alias"], row["model"])
+        if metadata != fields or not row["text"].strip() or model != row["model"] or row["alias"] not in model:
+            raise ValueError(f"입력, 응답, 모델 버전을 확인한다. {fields}")
+
+
+def collect(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    if (folder / "data.json").exists():
+        raise FileExistsError("이미 수집을 마친 폴더다.")
+    cli = subprocess.check_output(["claude", "--version"], text=True).strip()
+
+    def run_pair(pair):
+        answers = []
+        for fields, prompt in pair:
+            path = folder / "{case}-{repeat}-{alias}-{arm}.json".format(**fields)
+            if not path.exists():
+                answer = collector["ask"](fields["alias"], prompt)
+                save(path, {**fields, **answer})
+            row = load(path)
+            if any(row[k] != v for k, v in fields.items()):
+                raise ValueError(f"다른 입력이 있는 폴더다. {path}")
+            answers.append(row)
+        print(fields["case"], fields["repeat"], fields["alias"], flush=True)
+        return answers
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        rows = [row for pair in pool.map(run_pair, jobs(cli)) for row in pair]
+    validate(rows, cli)
+    save(folder / "data.json", {"cli": cli, "system": SYSTEM, "answers": rows})
+
+
+def blind(data):
+    if data["system"] != SYSTEM:
+        raise ValueError("시스템 지침이 다르다.")
+    rows = data["answers"]
+    validate(rows, data["cli"])
+    # 같은 답변이 여러 번 나와도 각 글의 번호는 고유해야 한다.
+    order = sorted(range(len(rows)), key=lambda i: digest(f"it64/{i}"))
+    return {f"B{n:02}": rows[i] for n, i in enumerate(order, 1)}
+
+
+def sheet(rows):
+    return {
+        key: {"case": row["case"], "text": row["text"], "findings": None}
+        for key, row in rows.items()
+    }
+
+
+def report(folder):
+    path = folder / "data.json"
+    rows = blind(load(path))
+    review = load(folder / "review.json")
+    if review["sha256"] != digest(path.read_text()) or review["findings"].keys() != rows.keys():
+        raise ValueError("검수한 글과 응답이 다르다.")
+    counts = Counter()
+    for key, row in rows.items():
+        issues = review["findings"][key]
+        if issues != "통과" and (
+            not isinstance(issues, dict) or not issues or set(issues) - {"A", "G", "X"}
+            or not all(isinstance(value, str) and value.strip() for value in issues.values())
+        ):
+            raise ValueError(f"미검수 또는 근거 누락. {key}")
+        if issues == "통과":
+            counts[row["case"], row["alias"], row["arm"]] += 1
+        else:
+            print(key, row["case"], row["alias"], row["repeat"], row["arm"], issues)
+    for case in inputs()[1]:
+        for model in MODELS:
+            print(case, model, *(counts[case, model, arm] for arm in ARMS))
+    return counts
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["collect", "sheet", "report"])
+    parser.add_argument("--dir", type=Path)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    folder = args.dir or HERE
+    if args.command == "collect":
+        if not args.dir or folder.resolve() == HERE:
+            parser.error("수집할 별도 폴더를 --dir로 지정한다.")
+        collect(folder)
+    elif args.command == "sheet":
+        if not args.out:
+            parser.error("비어 있는 검수표를 쓸 경로를 --out으로 지정한다.")
+        save(args.out, sheet(blind(load(folder / "data.json"))))
+    else:
+        report(folder)
