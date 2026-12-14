@@ -226,7 +226,7 @@ class Publication(unittest.TestCase):
             )
         ]
         files.extend((REPO / "skills/k-ste/references").glob("*.md"))
-        for number in range(55, 68):
+        for number in range(55, 69):
             files.extend((ROOT.parent / "results").glob(f"it{number}-*/*.md"))
         files.extend(ROOT.glob("*.md"))
         for path in files:
@@ -247,6 +247,7 @@ class Publication(unittest.TestCase):
             ("it63-discovery", [], r"excluded sonnet 0 0 2\nPASS"),
             ("it64-guarantee", [], r"movie conclusions 5 8\nmovie all 5 6\nother 8 10\nHOLD"),
             ("it64-guarantee", ["--split"], r"movie conclusions 10 11\nmovie all 9 11\nother 9 12\nHOLD"),
+            ("it64-guarantee", ["--review"], r"simple 1 2 7\ndetail 1 4 9\nHOLD"),
         ):
             run = ROOT.parent / "results" / folder / "run.py"
             output = subprocess.check_output([sys.executable, str(run), *options, "report"], text=True)

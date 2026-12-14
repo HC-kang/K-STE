@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import shutil
 import subprocess
 import tempfile
 from collections import Counter
@@ -42,6 +41,20 @@ def fingerprint(cli, prompt, version):
     return hashlib.sha256((cli + prompt + version).encode()).hexdigest()
 
 
+def references():
+    """현재 스킬의 변경과 무관하게 두 판에 같은 기준 커밋의 자료를 제공한다."""
+    prefix = "skills/k-ste/references"
+    names = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", BASE, prefix], cwd=ROOT, text=True
+    ).splitlines()
+    if len(names) != 5:
+        raise ValueError("63차의 참고 자료 다섯 개를 복원할 수 없다.")
+    return {
+        Path(name).relative_to(prefix): subprocess.check_output(["git", "show", f"{BASE}:{name}"], cwd=ROOT)
+        for name in names
+    }
+
+
 def trace(events):
     """Skill 요청과 도구 실행 결과를 ID로 연결한다. 대화 내용과 개인 경로는 남기지 않는다."""
     calls, success = set(), set()
@@ -75,9 +88,7 @@ def collect(folder):
     folder.mkdir(parents=True, exist_ok=True)
     if (folder / "traces.json").exists():
         raise FileExistsError("완료된 실험이다. 새 폴더를 지정한다.")
-    subprocess.run(
-        ["git", "diff", "--exit-code", BASE, "--", "skills/k-ste/references"], cwd=ROOT, check=True
-    )
+    files = references()
     cli = subprocess.check_output(["claude", "--version"], text=True).strip()
     versions = {arm: skill(arm) for arm in ARMS}
 
@@ -89,7 +100,9 @@ def collect(folder):
         if not path.exists():
             with tempfile.TemporaryDirectory() as work:
                 dest = Path(work) / ".claude/skills/k-ste"
-                shutil.copytree(ROOT / "skills/k-ste", dest)
+                (dest / "references").mkdir(parents=True)
+                for relative, raw in files.items():
+                    (dest / "references" / relative).write_bytes(raw)
                 (dest / "SKILL.md").write_text(versions[arm])
                 stream = subprocess.check_output(
                     [

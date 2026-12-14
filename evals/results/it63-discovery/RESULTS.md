@@ -43,4 +43,6 @@ python3 evals/results/it63-discovery/run.py verify
 python3 evals/results/it63-discovery/run.py collect --dir /tmp/kste-63-new
 ```
 
+두 판에 공통으로 쓰는 참고 자료 다섯 개도 기준 커밋에서 읽는다. 이후에 수정한 기술 설명 참고 자료는 이 실험에 들어가지 않는다.
+
 설명을 되돌릴 때는 기준 커밋의 `skills/k-ste/SKILL.md`에서 `description`만 복원하고 [설치한 스킬](../../../docs/install.md)을 갱신한다.

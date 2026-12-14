@@ -25,6 +25,31 @@ def quoted(text):
 
 
 class Guarantees(unittest.TestCase):
+    def test_grouped_inputs_preserve_every_fact(self):
+        m = runpy.run_path(str(RESULTS / "it68-input/inputs.py"))
+        pairs = m["requests"]()
+        self.assertEqual(len(pairs), 11)
+        guide = (RESULTS / "it57-focus/guide.txt").read_text() + "\n"
+        for name, pair in pairs.items():
+            with self.subTest(name=name):
+                self.assertTrue(all(prompt.startswith(guide) for prompt in pair.values()))
+                original = pair["original"].split("\n자료 =\n")[1]
+                grouped = pair["grouped"].split("\n자료 =\n")[1]
+                # 영화 원자료는 한 줄에 문장이 여러 개다.
+                source = original.splitlines() if name == "movie" else re.split(r"(?<=\.) ", original)
+                facts = [line for line in grouped.splitlines() if line and line not in ("입력", "규칙", "실행 기록")]
+                self.assertCountEqual(source, facts)
+        for broken in [[[0], [], []], [[0], [1], [1]]]:
+            with self.assertRaises(ValueError):
+                m["group"]("질문", ["가", "나"], broken)
+
+    def test_review_pair(self):
+        folder = RESULTS / "it67-review"
+        rows = LOAD(folder / "data.json")["answers"][:2]
+        self.assertEqual([r["source"] for r in rows], ["62-haiku", "62-haiku"])
+        self.assertEqual([r["arm"] for r in rows], ["simple", "detail"])
+        self.assertEqual(quoted((folder / "RESULTS.md").read_text()), [r["text"] for r in rows])
+
     def test_selected_pairs(self):
         for folder in [STUDY, RESULTS / "it65-record"]:
             rows = LOAD(folder / "data.json")["answers"][:2]
