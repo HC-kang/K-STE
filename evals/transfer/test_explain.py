@@ -118,7 +118,7 @@ class Reading(unittest.TestCase):
         # 배포한 JSON만으로도 판정을 재현한다. 지침 해시는 Git에서 verify로 검사한다.
         study = runpy.run_path(str(STUDY / "run.py"))
         seen = set()
-        for number in (*range(70, 77), 78):
+        for number in (*range(70, 77), 78, 88):
             with self.subTest(number=number):
                 (folder,) = STUDY.parent.glob(f"it{number}-*")
                 study["select_study"](number)
@@ -144,7 +144,7 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24, 83: 24, 84: 24, 85: 24, 86: 24, 87: 24}
+        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24, 83: 24, 84: 24, 85: 24, 86: 24, 87: 24, 88: 24}
         for number, size in sample_sizes.items():
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
@@ -160,6 +160,27 @@ class Reading(unittest.TestCase):
                 with redirect_stdout(io.StringIO()) as out:
                     study["report"](folder, rows, check=True)
                 self.assertIn(f"{size} replies, 0 probes", out.getvalue())
+
+    def test_verifier_rejects_changed_grading_keys_even_when_prompts_match(self):
+        study = runpy.run_path(str(STUDY / "run.py"))
+        folder = STUDY.parent / "it78-target"
+        for extra in (False, True):
+            study["select_study"](78, extra=extra)
+            name = "pr.json" if extra else "cases.json"
+            cases = (folder / name).read_text()
+            altered = cases.replace('"key": "', '"key": "바뀐 판정 기준 ', 1)
+            self.assertNotEqual(altered, cases)
+            with (
+                self.subTest(extra=extra),
+                patch(
+                    "subprocess.check_output",
+                    side_effect=[(folder / "PREREG.md").read_text(), altered],
+                ) as command,
+                self.assertRaisesRegex(ValueError, name),
+            ):
+                study["verify_registration"]()
+            path = command.call_args.args[0][-1]
+            self.assertTrue(path.endswith(f"/it78-target/{name}"))
 
     def test_all_mode_never_collects_new_answers(self):
         for action in ("collect", "probe"):
@@ -248,6 +269,7 @@ class Reading(unittest.TestCase):
             (STUDY.parent / "it75-state", "copy"),
             (STUDY.parent / "it76-pr", "tags"),
             (STUDY.parent / "it78-target", "range"),
+            (STUDY.parent / "it88-subject", "update"),
         ]:
             rows = RUN["load"](study / "data.json")["rows"]
             result = (study / "RESULTS.md").read_text()

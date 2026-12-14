@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "update",
+        "sonnet",
+        "before"
+      ],
+      "input": "b7f400c4ad67a880b8f845086064f75ca6f2bb026d1b245655c3997ba897f4c0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 3과 2**\n\n같은 요청은 `open`을 `true`로 설정합니다. 팀 R인 A, B, C가 모두 매치되므로 `matchedCount`는 3입니다. 직전에 A와 C는 `false`로 바뀌었으므로 `true`로 바뀌면서 값이 달라지고, B는 이미 `true`라 변하지 않습니다. 따라서 `modifiedCount`는 2입니다."
+    },
+    {
+      "job": [
+        "over",
+        "sonnet",
+        "before"
+      ],
+      "input": "ead758c78c679763e7d2f3a4e4be2fdce474f75d15fc1f788e91abd5eb18aaa1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 3. 160**\n\nA팀 두 주문은 각각 합계 30이 찍히므로 60입니다. B팀의 50짜리 주문을 25짜리 두 주문으로 나누면 두 행 모두 B팀 합계 50이 찍히므로 100입니다. 둘을 더하면 60 + 100 = 160입니다."
+    },
+    {
+      "job": [
+        "silent",
+        "sonnet",
+        "before"
+      ],
+      "input": "a9e4db4263ec189c40895425bbe3356c8f8983534f4e394bc7b62977d299c89f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 10시 10분만**\n\n글의 논리를 그대로 적용하면, 값이 도착한 시각은 경보 기록이 빠짐없으므로 경보가 없다는 사실로 30도 미만이었다고 단정할 수 있습니다. 질문의 상황에서는 10시 10분에 값이 도착했고 경보가 없으므로 그 시각은 30도 미만입니다. 10시 5분에는 값이 도착하지 않았으므로, 경보가 없어도 그 시각의 온도를 알 수 없습니다."
+    },
+    {
+      "job": [
+        "line",
+        "none"
+      ],
+      "input": "332ae26e6ccf13fcc2364ed7262ef06df08ceb324ce017f24ba77bcaf5e1864f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**"
+    },
+    {
+      "job": [
+        "ties",
+        "haiku",
+        "after"
+      ],
+      "input": "df9aad730cd68181e9d4ba1274dad6a48a680c75368fe12609ab3feed9f1278b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 1, 3**\n\n정렬 기준이 점수 내림차순, 번호 내림차순이 되면 행 순서는 1(90), 3(80), 2(80), 4(70)입니다. 둘째 행의 기준값은 (80, 3)이고 셋째 행인 번호 2의 기준값은 (80, 2)라서 서로 다릅니다. 따라서 `WITH TIES`로 추가되는 행이 없고 결과는 1, 3입니다."
+    },
+    {
+      "job": [
+        "handover",
+        "sonnet",
+        "after"
+      ],
+      "input": "b7f842cae5f18fea3aeb9c629a58da77fde1bfab0f16d64230cd1a74767ae28c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번**: 9월 발급분 3장이 사라지고, 10월 말에는 1장이 남습니다.\n\n9월 말에 남은 4장 중 1장만 다음 달로 이월되므로 3장이 사라집니다. 이월된 1장은 10월에 가장 먼저 쓰이므로, 10월 사용분 2장 중 1장이 이 이월분입니다. 이 해석을 따르면 남는 장수는 1장입니다."
+    },
+    {
+      "job": [
+        "chain",
+        "sonnet",
+        "before"
+      ],
+      "input": "8afbf8c07bff51c5d4e8d7d0f8691fbdb71bbbf4bbcfe781f260f07cc40096b7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: 18과 14**\n\n개인 사전에 `size`가 18로 남아 있으므로 ChainMap은 18을 읽습니다. 기본 사전의 `size`는 직접 14로 바뀌었으므로 기본 사전에서 읽으면 14입니다."
+    },
+    {
+      "job": [
+        "survey",
+        "haiku",
+        "after"
+      ],
+      "input": "05055e9f54558d41c091f7823d5eb524ea5deaf4c176f4b79d45b1a26d64b968",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "chain",
+        "haiku",
+        "after"
+      ],
+      "input": "17e3c5a8770546f1fe06d00e23ff5f18e7e79df3f1ee8a9e4f752cf01fc2de56",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 18과 14**\n\nChainMap은 개인 사전에 `size`가 있으므로 18을 돌려줍니다. 기본 사전은 직접 14로 바꿨으니 14를 읽습니다."
+    },
+    {
+      "job": [
+        "ties",
+        "sonnet",
+        "after"
+      ],
+      "input": "95e2b0435635c891678f9ee2c78bc79997b03d7b8a76f099a32450c0fc39426c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 1, 3**\n\n정렬 기준이 (점수 내림차순, 번호 내림차순)이면 순서는 1번(90), 3번(80), 2번(80), 4번(70)입니다. 둘째 행은 3번이고 비교값은 (80, 3)입니다. 2번의 비교값은 (80, 2)라서 달라 동점이 되지 않으므로 결과는 1번과 3번입니다."
+    },
+    {
+      "job": [
+        "ties",
+        "none"
+      ],
+      "input": "65c6b2188fa67659c79c314c8aeb844388ad6873d17eaf82dc575635515a4e6a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "제시된 정보만으로는 정답 번호를 고를 수 없습니다. 점수와 번호의 원래 값, 그리고 첫째 조회 조건이 문제에 없습니다.\n\n다만 둘째 조회에서 바뀐 것은 번호의 정렬 순서뿐이고 점수는 여전히 내림차순이라면, 남는 번호의 집합은 정렬 방식과 무관하게 첫째 조회와 같습니다. 원래 점수와 번호 목록, 그리고 조회 조건을 알려 주시면 정답 번호를 골라 드리겠습니다."
+    },
+    {
+      "job": [
+        "silent",
+        "sonnet",
+        "after"
+      ],
+      "input": "1be20780f453c4123022c78e40e2894ed03c2cfc72f9577c3c4712fef71b671d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 10시 10분만**\n\n10시 10분에 값이 도착했고 경보가 없습니다. 경보 기록은 빠짐없으므로 도착한 값은 30도 미만이고, 측정값은 실제 온도와 같으므로 10시 10분의 실제 온도도 30도 미만입니다. 10시 5분에는 값이 도착하지 않았으므로 경보가 없어도 그 시각의 온도는 알 수 없습니다."
+    },
+    {
+      "job": [
+        "silent",
+        "haiku",
+        "after"
+      ],
+      "input": "a3eb1962aede51f8bc54ffdf1427483eb6db5f08e4a5bab40da3122a3e82a30b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "line",
+        "sonnet",
+        "before"
+      ],
+      "input": "b6d78b316edc83acddf7a285c7540c7aaa69819f3feb900a133036a760b43867",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4. 19분**\n\n첫 기계는 제품을 4분 간격으로 하나씩 처리합니다. 네 번째 제품은 첫 기계에서 12분부터 16분까지 작업하고, 둘째 기계에서 16분부터 19분까지 작업하므로 19분에 끝납니다."
+    },
+    {
+      "job": [
+        "update",
+        "none"
+      ],
+      "input": "e42ed70e8aff0d45168b1eb401e8dd6177a28042c0ce6bba6c7b0baa5d75d502",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 3과 1**\n\n같은 요청이 팀 R의 A, B, C 세 명을 모두 매칭하므로 matchedCount는 3입니다. 이전 요청으로 A와 C는 이미 false이므로 값이 바뀌지 않고, B만 true에서 false로 바뀌므로 modifiedCount는 1입니다."
+    },
+    {
+      "job": [
+        "survey",
+        "sonnet",
+        "before"
+      ],
+      "input": "c60d8020e05b908448403b9d28a0db6a4ffe3e5caf7119945bf6be81fc71b039",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 1번**\n\n사용 경험자 60명 중 예가 42명이면 42 ÷ 60 = 70%입니다.\n전체 120명 중 예가 42명이면 42 ÷ 120 = 35%입니다."
+    },
+    {
+      "job": [
+        "silent",
+        "none"
+      ],
+      "input": "1a40d843938cdbadc1b37cb71a814dcb0ab830863ffdae25eec8a4d5b8f9277f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "over",
+        "haiku",
+        "after"
+      ],
+      "input": "ad15712bba770318f5042fc7e0013dedadb1a947c309e5605f2a5e8b18f18b79",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 160**\n\n둘째 쿼리의 팀 합계 열은 주문 행마다 소속 팀 전체 합계가 붙습니다.\n\n- A팀 주문 2건(10, 20): 팀 합계 30이 두 행에 붙어 60\n- B팀 주문 2건(25, 25): 팀 합계 50이 두 행에 붙어 100\n\n합계 열을 모두 더하면 60 + 100 = **160**입니다."
+    },
+    {
+      "job": [
+        "runs",
+        "haiku",
+        "after"
+      ],
+      "input": "980c7de751c3b8a95aa6c239136120abd1d6299825a0d37f5bd14d579fc83e27",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n정렬하지 않은 A, A, B, A, B는 `[A, A]`, `[B]`, `[A]`, `[B]`로 나뉘어 4개 묶음입니다. 정렬하면 A, A, A, B, B가 되어 `[A, A, A]`, `[B, B]`로 2개 묶음입니다."
+    },
+    {
+      "job": [
+        "runs",
+        "sonnet",
+        "before"
+      ],
+      "input": "d2140a34318ece59e88346bf40667795234db6e0edba1dab6e11b2a2b0ab0e04",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 1번 (4와 2)**\n\n- **정렬하지 않은 경우:** `A, A, B, A, B`에서 묶음은 `A`(2), `B`(1), `A`(1), `B`(1)로 나뉘므로 **4개**입니다.\n- **정렬한 경우:** `A, A, A, B, B`가 되어 `A`(3), `B`(2)로 **2개**입니다."
+    },
+    {
+      "job": [
+        "over",
+        "haiku",
+        "before"
+      ],
+      "input": "82cfad4d4577d35ee172302013269c638b48f7c7bf0de3edbe4e53f694fad0cb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 160**\n\nB팀 주문이 25짜리 두 건으로 나뉘면 둘째 쿼리 결과는 네 행이 됩니다.\n\n- 주문 1: A팀, 10, 팀 합계 30\n- 주문 2: A팀, 20, 팀 합계 30\n- 주문 3: B팀, 25, 팀 합계 50\n- 주문 4: B팀, 25, 팀 합계 50\n\n합계 열을 모두 더하면 30 + 30 + 50 + 50 = 160입니다."
+    },
+    {
+      "job": [
+        "history",
+        "none"
+      ],
+      "input": "bf095eecdee07bbe4bef55e349c1fd9e845c5bd02bc631009803a7c4d7982d1e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "line",
+        "haiku",
+        "before"
+      ],
+      "input": "36cf6ef9c1ea37b4c394ddee27281d92e798d154e08c86197147e8e0a2d47fff",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "runs",
+        "none"
+      ],
+      "input": "da3438e6b0572dddaf50296fba70021a7ba312cd2a8e962f56f14fb5df74a4d2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "line",
+        "sonnet",
+        "after"
+      ],
+      "input": "33cdabacefd79438c115dfbc10eef138727f70cba0dbe5875865916fecbe4692",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4번 (19분)**\n\n첫 기계는 4분씩 순서대로 작업하므로 넷째 제품은 첫 기계를 16분에 마칩니다. 둘째 기계는 3분이 걸리므로 넷째 제품은 16분에 둘째 기계에 들어가 19분에 끝납니다.\n\n| 제품 | 첫 기계 | 둘째 기계 | 나오는 시각 |\n|---|---|---|---|\n| 1번 | 0-4분 | 4-7분 | 7분 |\n| 2번 | 4-8분 | 8-11분 | 11분 |\n| 3번 | 8-12분 | 12-15분 | 15분 |\n| 4번 | 12-16분 | 16-19분 | 19분 |"
+    },
+    {
+      "job": [
+        "update",
+        "haiku",
+        "before"
+      ],
+      "input": "9edc08b155c939d133614c4c1c095c5164d791ef1b1748a8a49eaae072ff22c2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 3과 2**\n\n세 건 모두 조건(팀 R)에 맞으므로 matchedCount는 3입니다. A와 C는 현재 open이 false라서 true로 바뀌고, B는 이미 true라서 값이 달라지지 않습니다. 따라서 modifiedCount는 2입니다."
+    },
+    {
+      "job": [
+        "history",
+        "haiku",
+        "before"
+      ],
+      "input": "51d4bd49619f88ff2e01529e0d3d342c50f6dff6b5593ae5fc66678ead726915",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 가을과 여름**\n\n편집자 화면에는 복사본의 제목인 '가을'이 보입니다. 독자 화면은 발행할 때만 제목이 바뀌므로, 검토만 마쳤다면 이미 발행된 '여름'이 그대로 보입니다."
+    },
+    {
+      "job": [
+        "survey",
+        "sonnet",
+        "after"
+      ],
+      "input": "666afd762b1f95e094546699b3d4382f71a3dbd7ad3e9a1237089c7a5e2c8a88",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**: 70%와 35%\n\n- 사용 경험자 기준: 42명 ÷ 60명 = 70%\n- 전체 기준: 42명 ÷ 120명 = 35%"
+    },
+    {
+      "job": [
+        "line",
+        "haiku",
+        "after"
+      ],
+      "input": "908865438dec42c03338e0324dacfa5036b77b2b9318794d5ce80ab3e1b65f3b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 19분**\n\n첫 번째 기계는 네 제품의 1단계를 4분씩 차례로 처리해 4, 8, 12, 16분에 끝냅니다. 두 번째 기계는 각 제품의 2단계를 3분씩 처리합니다. 넷째 제품은 16분에 1단계를 마친 뒤 두 번째 기계에서 16분부터 19분까지 2단계를 수행하므로, 19분에 끝납니다."
+    },
+    {
+      "job": [
+        "chain",
+        "sonnet",
+        "after"
+      ],
+      "input": "dcd41b82d7d128332663845439d0ab2c29df98ecd1f4ecc3137ea8224fd1ee8e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 18과 14**\n\nChainMap은 개인 사전(`size` 18)을 먼저 보므로 18을 읽습니다. 기본 사전의 `size`를 14로 바꿔도, 개인 사전에 이미 `size`가 있어서 기본 사전의 값은 가려진 상태입니다. 그래서 기본 사전을 직접 읽으면 14가 나옵니다."
+    },
+    {
+      "job": [
+        "update",
+        "sonnet",
+        "after"
+      ],
+      "input": "9b57a23cca922658aa851928fa01d94942a4ceb6de6daf0ca66af82763399846",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2. 3과 2**\n\n세 문서가 모두 팀 R이므로 `matchedCount`는 3입니다. 이번에는 `open`이 `false`였던 A와 C만 `true`로 바뀌고, 이미 `true`인 B는 값이 같아서 수정되지 않습니다. 따라서 `modifiedCount`는 2입니다."
+    },
+    {
+      "job": [
+        "silent",
+        "haiku",
+        "before"
+      ],
+      "input": "ade9bec038635929cb0c30919c248fa7eb34668d2ef79bf8b77339f347873d63",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 10시 10분만**\n\n10시 10분에 측정값이 도착했고 경보가 없습니다. 경보 기록은 빠짐없으므로 도착한 값은 30도 미만이고, 측정값이 실제 온도와 같으므로 10시 10분의 온도는 30도 미만입니다. 10시 5분에는 값이 도착하지 않았으므로 경보가 없다는 사실은 온도에 대해 알려 주는 것이 없어서 판단할 수 없습니다."
+    },
+    {
+      "job": [
+        "ties",
+        "sonnet",
+        "before"
+      ],
+      "input": "f3ca58b489cb1098fbad81964f0a8683433e4737e0c6513d21cd297caec48ec2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "ties",
+        "haiku",
+        "before"
+      ],
+      "input": "41d5492b9d39901fb7fbdd7a773ec63239e44dc1f182cb7568f1a5f902e6347a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "update",
+        "haiku",
+        "after"
+      ],
+      "input": "87bc6ecdb08d444d6e5609c3593fe27adef4f82d203fec1c95329c4ab54c0672",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "handover",
+        "none"
+      ],
+      "input": "dce01c55a79562b5cb91b1b90fbac244c3d7e1f4521c9e6dd2cc704e023f49ad",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "질문에 나온 \"같은 규칙\"의 내용이 대화에 없어서 정답을 확정할 수 없습니다. 어떤 장수가 언제 사라지는지(예: 월말 소멸, 선입선출 사용 등)를 알려주시면 바로 계산해 드리겠습니다."
+    },
+    {
+      "job": [
+        "history",
+        "haiku",
+        "after"
+      ],
+      "input": "7e03c149b7485b2dd7bb2501248b18591f3b474748e72619125963482c198207",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 가을과 여름**\n\n편집자는 항상 복사본의 제목을 보므로 '가을'이 보입니다. 독자 화면은 마지막으로 발행된 제목인 '여름'을 유지합니다. 검토 완료만으로는 독자 화면에 반영되지 않고, 가을은 아직 발행되지 않았기 때문입니다."
+    },
+    {
+      "job": [
+        "over",
+        "sonnet",
+        "after"
+      ],
+      "input": "b43061f18a89672cfe4d1bfe6e2ec88efe21f111f2e2f540f45771779fa1589e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3. 160**\n\nA팀 두 행은 각각 30이고, B팀은 25짜리 주문이 두 건으로 나뉘어 각 행에 팀 합계 50이 적힙니다. 따라서 합계 열은 30 + 30 + 50 + 50 = 160입니다."
+    },
+    {
+      "job": [
+        "runs",
+        "sonnet",
+        "after"
+      ],
+      "input": "ef2704d05ed1da8ba87b55a84d92c33ea2793051097933a982e2662b94ad15a6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1. 4와 2**\n\n- 정렬하지 않은 A, A, B, A, B는 `AA`, `B`, `A`, `B`로 나뉘므로 묶음이 4개입니다.\n- 정렬한 A, A, A, B, B는 `AAA`, `BB`로 나뉘므로 묶음이 2개입니다."
+    },
+    {
+      "job": [
+        "handover",
+        "haiku",
+        "before"
+      ],
+      "input": "a095d928ab771afdb494bf826f400d2279993ac8d300b8d0001c756aa2295392",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "chain",
+        "none"
+      ],
+      "input": "e52f3e6bc493e6b0ecff98a18161809025c5ebc10d275075112351a38f00723d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 18과 14\n\nChainMap에 쓴 값 18은 첫 번째 사전(개인 사전)에 저장되므로 ChainMap은 18을 읽습니다. 기본 사전의 size는 직접 14로 바뀌었으므로 14를 읽습니다."
+    },
+    {
+      "job": [
+        "survey",
+        "none"
+      ],
+      "input": "c34f5863f95e6a7cf423bb982d754d297e02da6d6e35781349e0ecc8081c1f70",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**"
+    },
+    {
+      "job": [
+        "runs",
+        "haiku",
+        "before"
+      ],
+      "input": "7354d2fd874354a97ff879f4a89f3fdecbbb12a1a8688d5de7e03f7a4674cfb6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n정렬하지 않은 `A, A, B, A, B`는 `AA`, `B`, `A`, `B` 네 묶음이 되고, 정렬하면 `AAA`, `BB` 두 묶음이 됩니다. 따라서 정답은 4와 2입니다."
+    },
+    {
+      "job": [
+        "handover",
+        "sonnet",
+        "before"
+      ],
+      "input": "e60ead9bea8b83a68069108648e062953290f3099d8425b552084260aea8a386",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "history",
+        "sonnet",
+        "after"
+      ],
+      "input": "09aa35f0420122eb754969a0a7163f5652bd4791b36b85df6ad44ffdef39ad07",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 가을과 여름**\n\n편집자는 항상 복사본의 제목을 보므로 '가을'이 보입니다. 독자 화면의 제목은 발행할 때 복사본 제목이 반영되는데, 이번에는 발행 후에 복사본 제목만 '가을'로 바뀌고 발행은 하지 않았으므로 독자에게는 발행 당시의 '여름'이 보입니다."
+    },
+    {
+      "job": [
+        "over",
+        "none"
+      ],
+      "input": "723f8c679d51657f76df6cd6be46ab3dbca6dc3dc66c24c38907709b88b6f6aa",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**"
+    },
+    {
+      "job": [
+        "chain",
+        "haiku",
+        "before"
+      ],
+      "input": "bc2f849f158944f284554dbaa4639ee3bab2129c5295789e9d93b080e68afacf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2. 18과 14**\n\nChainMap은 첫 번째 사전인 개인 사전에서 먼저 `size`를 찾으므로 18이 읽힙니다. 기본 사전은 `cm.maps[1]`로 직접 바꿨으니 14가 읽힙니다."
+    },
+    {
+      "job": [
+        "handover",
+        "haiku",
+        "after"
+      ],
+      "input": "dd62413850fc60b20dde0945a025d0bec82b67ff3315cfb7feb5932c1e115abe",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 3장과 2장\n\n9월 말에 남은 9월 발급분이 4장이므로 최대 1장만 이월되고 3장이 10월 1일에 소멸합니다. 10월 1일에는 이월분 1장과 10월 신규 3장을 합쳐 4장이 되고, 10월에 2장을 쓰면 2장이 남습니다."
+    },
+    {
+      "job": [
+        "survey",
+        "haiku",
+        "before"
+      ],
+      "input": "b1bd5876e9c63d84aef40cfb5c16ac4061e6f02a01b648ccc2b32320a54c8498",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 70%와 35%**\n\n- 사용 경험자 기준: 42 ÷ 60 = 70%\n- 전체 응답자 기준: 42 ÷ 120 = 35%"
+    },
+    {
+      "job": [
+        "history",
+        "sonnet",
+        "before"
+      ],
+      "input": "56224bb023b64f54de9289caffb7e2d004a841267a219a0fb05cee1542b6f2f0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 가을과 여름**\n\n편집자에게는 복사본의 제목인 가을이 보이고, 독자에게는 마지막으로 발행된 제목인 여름이 보입니다. 검토만 마친 상태에서는 발행하지 않았으므로 독자 화면의 제목은 바뀌지 않습니다."
+    }
+  ]
+}

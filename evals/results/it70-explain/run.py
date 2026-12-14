@@ -1,4 +1,4 @@
-"""70-87차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-88차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -54,8 +54,9 @@ STUDIES = {
     85: ("retain", "6e873f3c", None),
     86: ("title", "9a8fdb2c", None),
     87: ("body", "f74159e8", None),
+    88: ("subject", "127e7363", ("count", "counter")),
 }
-EXTRA = {76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87}
+EXTRA = {76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88}
 
 
 def select_study(number, *, extra=False):
@@ -509,6 +510,17 @@ def output(folder, rows, result, probe_count, check):
         print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+def verify_registration():
+    """요청에 보내지 않은 정답과 검수 기준도 후보 커밋과 대조한다."""
+    extra = HERE.name == "extra"
+    study = HERE.parent if extra else HERE
+    for name in ("PREREG.md", "pr.json" if extra else "cases.json"):
+        path = study / name
+        original = git("show", f"{REVS['after']}:{path.relative_to(ROOT).as_posix()}")
+        if path.read_text(encoding="utf-8") != original:
+            raise ValueError(f"{path.relative_to(ROOT)}의 사전 등록 내용이 다르다.")
+
+
 def verify_examples(path):
     """별도 예제가 기록한 요청과 해당 판의 스킬을 대조하되 채점에는 넣지 않는다."""
     record = load(path)
@@ -561,6 +573,7 @@ def main():
                     continue
                 select_study(number, extra=extra)
                 print(HERE.relative_to(RESULTS), end=" ")
+                verify_registration()
                 report(HERE, rows_for(HERE), check=True)
         verify_examples(ROOT / "examples/read-committed/answers.json")
         verify_examples(RESULTS / "it85-retain/memo.json")
@@ -578,6 +591,8 @@ def main():
     if args.action == "collect":
         collect(args.dir)
         return
+    if args.action == "verify":
+        verify_registration()
     rows = rows_for(args.dir)
     if args.action == "sheet":
         if not args.out:
