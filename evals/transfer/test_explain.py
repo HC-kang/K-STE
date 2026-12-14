@@ -125,6 +125,7 @@ class Reading(unittest.TestCase):
                 rows = study["load"](folder / "data.json")["rows"]
                 self.assertEqual(list(study["jobs"]()), [tuple(r["job"]) for r in rows])
                 self.assertEqual(len(rows), 72)
+                self.assertTrue(all(row["active"] and row["body"] for row in rows))
                 cases = study["load"](folder / "cases.json")
                 fresh = [
                     c
@@ -143,7 +144,7 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        for number, size in [(76, 8), (77, 16), (78, 20), (79, 20)]:
+        for number, size in [(76, 8), (77, 16), (78, 20), (79, 20), (80, 20)]:
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
                 study["select_study"](number, extra=True)
@@ -158,6 +159,12 @@ class Reading(unittest.TestCase):
                 with redirect_stdout(io.StringIO()) as out:
                     study["report"](folder, rows, check=True)
                 self.assertIn(f"{size} replies, 0 probes", out.getvalue())
+
+    def test_pr_only_rounds_have_no_main_experiment(self):
+        for number in (77, 79, 80):
+            study = runpy.run_path(str(STUDY / "run.py"))
+            with self.assertRaisesRegex(ValueError, "별도 PR"):
+                study["select_study"](number)
 
     def test_first_choice_does_not_count_as_a_number_only_response(self):
         records = RUN["load"](STUDY / "probe.json")["rows"]
@@ -199,6 +206,13 @@ class Reading(unittest.TestCase):
             changed = copy.deepcopy(totals)
             changed["skill-after"][attr] += 1
             self.assertFalse(RUN["thresholds"](changed)["stable"])
+        for attr in ("AG", "R"):
+            changed = copy.deepcopy(totals)
+            changed["reminder-after"][attr] += 1
+            self.assertFalse(RUN["thresholds"](changed)["stable"])
+        after["rewrite"] = 3
+        self.assertFalse(RUN["thresholds"](totals)["route"])
+        after["rewrite"] = 4
         after["wrong_route"] += 1
         self.assertFalse(RUN["thresholds"](totals)["route"])
 
