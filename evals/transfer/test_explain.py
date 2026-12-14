@@ -144,7 +144,7 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24, 83: 24, 84: 24, 85: 24}
+        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24, 83: 24, 84: 24, 85: 24, 86: 24}
         for number, size in sample_sizes.items():
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
@@ -175,7 +175,7 @@ class Reading(unittest.TestCase):
             command.assert_not_called()
 
     def test_pr_only_rounds_have_no_main_experiment(self):
-        for number in (77, 79, 80, 81, 82, 83, 84, 85):
+        for number in (77, 79, 80, 81, 82, 83, 84, 85, 86):
             study = runpy.run_path(str(STUDY / "run.py"))
             with self.assertRaisesRegex(ValueError, "별도 PR"):
                 study["select_study"](number)
@@ -302,6 +302,35 @@ class Reading(unittest.TestCase):
                     ("> " + line).rstrip() for line in row["text"].splitlines()
                 )
                 self.assertIn(quote, report)
+
+    def test_pr_from_project_notes_preserves_original_and_revised_requests(self):
+        folder = STUDY.parent / "it85-retain"
+        records = RUN["load"](folder / "memo.json")
+        original, verify, why, named, ledger = records["trials"]
+        self.assertEqual(
+            original["request"].replace("- 예비 시험 중", "- 변경 계기. 예비 시험 중"),
+            why["request"],
+        )
+        self.assertEqual(
+            verify["request"].replace(
+                "두 요청에서 명령을 호출하지 않는지 검사 통과",
+                "검사한 두 요청은 --all collect와 --all probe. "
+                "두 요청에서 외부 명령을 호출하지 않는지 검사 통과",
+            ),
+            named["request"],
+        )
+        readme = (STUDY.parents[2] / "README.md").read_text()
+        self.assertIn(ledger["request"], readme)
+        report = (folder / "RESULTS.md").read_text()
+        for sample in (verify, named):
+            self.assertIn("> " + sample["request"].splitlines()[-1], report)
+            self.assertIn("> " + sample["answers"][0]["text"].splitlines()[-1], report)
+        for trial in records["trials"]:
+            reference = "explain" if trial["type"] == "ledger" else "genres"
+            for alias, row in zip(RUN["MODELS"], trial["answers"], strict=True):
+                self.assertEqual(row["job"], [trial["type"], alias])
+                self.assertTrue(row["active"] and row["body"])
+                self.assertEqual(row["read"], [f"references/{reference}.md"])
 
     def test_two_reads_and_a_transfer(self):
         folder = STUDY.parents[2] / "examples/read-committed"

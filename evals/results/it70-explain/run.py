@@ -1,4 +1,4 @@
-"""70-85차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-86차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -52,8 +52,9 @@ STUDIES = {
     83: ("pair", "9f004e31", None),
     84: ("format", "a2b5318a", None),
     85: ("retain", "6e873f3c", None),
+    86: ("title", "9a8fdb2c", None),
 }
-EXTRA = {76, 77, 78, 79, 80, 81, 82, 83, 84, 85}
+EXTRA = {76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86}
 
 
 def select_study(number, *, extra=False):
@@ -507,6 +508,21 @@ def output(folder, rows, result, probe_count, check):
         print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+def verify_examples(path):
+    """별도 예제가 기록한 요청과 해당 판의 스킬을 대조하되 채점에는 넣지 않는다."""
+    record = load(path)
+    files = package(record["skill"])
+    checked = 0
+    for trial in record["trials"]:
+        for alias, row in zip(MODELS, trial["answers"], strict=True):
+            job = [trial.get("type", "ledger"), alias]
+            args = alias, trial["request"], files, ""
+            if job != row["job"] or row["input"] != digest([record["cli"], job, args]):
+                raise ValueError(f"{path.name}의 요청 또는 스킬이 다르다.")
+            checked += 1
+    print(f"{path.relative_to(ROOT)} OK {checked} inputs")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -545,6 +561,8 @@ def main():
                 select_study(number, extra=extra)
                 print(HERE.relative_to(RESULTS), end=" ")
                 report(HERE, rows_for(HERE), check=True)
+        verify_examples(ROOT / "examples/read-committed/answers.json")
+        verify_examples(RESULTS / "it85-retain/memo.json")
         return
     if args.extra:
         if args.action == "probe":
