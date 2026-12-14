@@ -1,0 +1,7 @@
+{"server":"8.0.34","index":{"v":2,"key":{"createdAt":1},"name":"createdAt_1","expireAfterSeconds":60}}
+{"doc":{"_id":"A","createdAt":"2026-12-14T09:38:37.749Z"},"targetMs":0,"startMs":0,"endMs":1,"row":{"_id":"A","createdAt":"2026-12-14T09:38:37.749Z"}}
+{"doc":{"_id":"B","createdAt":"2026-12-14T09:39:07.754Z"},"targetMs":0,"startMs":8,"endMs":12,"row":{"_id":"B","createdAt":"2026-12-14T09:39:07.754Z"}}
+{"doc":{"_id":"A","createdAt":"2026-12-14T09:38:37.749Z"},"targetMs":61000,"startMs":61002,"endMs":61006,"row":{"_id":"A","createdAt":"2026-12-14T09:38:37.749Z"}}
+{"doc":{"_id":"B","createdAt":"2026-12-14T09:39:07.754Z"},"targetMs":61000,"startMs":61002,"endMs":61004,"row":{"_id":"B","createdAt":"2026-12-14T09:39:07.754Z"}}
+{"doc":{"_id":"A","createdAt":"2026-12-14T09:38:37.749Z"},"targetMs":100000,"startMs":100001,"endMs":100005,"row":{"_id":"A","createdAt":"2026-12-14T09:38:37.749Z"}}
+{"doc":{"_id":"B","createdAt":"2026-12-14T09:39:07.754Z"},"targetMs":100000,"startMs":100000,"endMs":100003,"row":null}

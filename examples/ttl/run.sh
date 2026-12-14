@@ -2,6 +2,15 @@
 # 공개 포트와 호스트 디렉터리 없이 새 인스턴스 안에서만 실행한다.
 set -eu
 
+case "${1-}" in
+  ''|--compare) ;;
+  *) echo "사용법: sh examples/ttl/run.sh [--compare]" >&2; exit 2 ;;
+esac
+if [ "$#" -gt 1 ]; then
+  echo "사용법: sh examples/ttl/run.sh [--compare]" >&2
+  exit 2
+fi
+
 id=$(docker run --rm --detach --network none --tmpfs /data/db --tmpfs /data/configdb \
   mongo:8.0.34 --bind_ip 127.0.0.1)
 trap 'docker stop --time 12 "$id" >/dev/null' EXIT
@@ -16,6 +25,11 @@ until docker exec "$id" mongosh --norc --quiet --eval 'db.runCommand({ping: 1}).
   fi
   sleep 1
 done
+
+if [ "${1-}" = --compare ]; then
+  docker exec -i "$id" mongosh --norc --quiet --file /dev/stdin < "$(dirname "$0")/compare.js"
+  exit 0
+fi
 
 docker exec "$id" mongosh --norc --quiet --eval '
 const coll = db.getSiblingDB("kste_demo").examples

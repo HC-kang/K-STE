@@ -9,6 +9,7 @@ import runpy
 import shutil
 import subprocess
 import unittest
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from measure import load_cases, score
@@ -241,6 +242,35 @@ class Examples(unittest.TestCase):
         for r in records[-2:]:
             self.assertIn(f"{r['elapsedMs'] / 1000:.3f}초", page)
         self.assertIn((HERE.parent / "results/it57-focus/guide.txt").read_text(), page)
+
+    def test_ttl_different_origins(self):
+        folder = REPO / "examples/ttl"
+        info, *records = map(json.loads, (folder / "compare.jsonl").read_text().splitlines())
+        self.assertEqual(info["index"]["key"], {"createdAt": 1})
+        self.assertEqual(info["index"]["expireAfterSeconds"], 60)
+        docs = {r["doc"]["_id"]: r["doc"] for r in records}
+        self.assertEqual(set(docs), {"A", "B"})
+        first, second = (datetime.fromisoformat(docs[name]["createdAt"].replace("Z", "+00:00"))
+                         for name in ("A", "B"))
+        self.assertEqual(second - first, timedelta(milliseconds=30005))
+        page = (folder / "README.md").read_text()
+        self.assertIn("30.005초", page)
+        self.assertIn("MongoDB " + info["server"], page)
+        self.assertEqual(len(records), 6)
+        for i, target in enumerate([0, 61000, 100000]):
+            cells = []
+            for name, record in zip(("A", "B"), records[2*i:2*i+2]):
+                self.assertEqual(record["doc"], docs[name])
+                self.assertEqual(target, record["targetMs"])
+                self.assertLessEqual(target, record["startMs"])
+                self.assertLessEqual(record["startMs"], record["endMs"])
+                if record["row"] is not None:
+                    self.assertEqual(record["row"], record["doc"])
+                found = "보임" if record["row"] else "안 보임"
+                cells.append(f"{record['startMs'] / 1000:.3f}초에 {found}")
+            self.assertIn("| " + " | ".join(cells) + " |", page)
+        # 이 실행의 결과만 검증한다. 다음 실행에서도 두 결과가 갈려야 하는 것은 아니다.
+        self.assertEqual([r["row"] is not None for r in records], [True] * 5 + [False])
 
     def test_weighted_rates(self):
         def calculate(items):
