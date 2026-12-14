@@ -1,0 +1,247 @@
+{
+  "disputes": [
+    "02",
+    "13",
+    "15",
+    "19",
+    "26",
+    "27",
+    "36",
+    "46",
+    "63",
+    "64",
+    "67"
+  ],
+  "none": 4,
+  "exploratory": {
+    "none": {
+      "invalid": 0,
+      "correct": 4,
+      "misses": [
+        [
+          "binding",
+          "none"
+        ],
+        [
+          "unwind",
+          "none"
+        ],
+        [
+          "partition",
+          "none"
+        ],
+        [
+          "having",
+          "none"
+        ],
+        [
+          "ru",
+          "none"
+        ],
+        [
+          "window",
+          "none"
+        ]
+      ]
+    },
+    "after": {
+      "invalid": 12,
+      "correct": 19,
+      "misses": [
+        [
+          "cache",
+          "sonnet",
+          "after"
+        ]
+      ]
+    },
+    "before": {
+      "invalid": 11,
+      "correct": 19,
+      "misses": [
+        [
+          "binding",
+          "sonnet",
+          "before"
+        ]
+      ]
+    }
+  },
+  "first": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 11,
+      "X": 19,
+      "D": 39,
+      "I": 0,
+      "M": 1,
+      "pass": 1,
+      "R": 0,
+      "quiz": 9
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 18,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 6,
+      "X": 11,
+      "D": 39,
+      "I": 1,
+      "M": 0,
+      "pass": 6,
+      "R": 1,
+      "quiz": 8
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 5,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 0,
+      "X": 1,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 5,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 3,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "route": true,
+    "stable": false,
+    "gain": true
+  },
+  "second": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 11,
+      "X": 17,
+      "D": 39,
+      "I": 1,
+      "M": 0,
+      "pass": 3,
+      "R": 0,
+      "quiz": 9
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 18,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 7,
+      "X": 11,
+      "D": 38,
+      "I": 2,
+      "M": 0,
+      "pass": 7,
+      "R": 1,
+      "quiz": 8
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 5,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 0,
+      "X": 1,
+      "D": 11,
+      "I": 1,
+      "M": 0,
+      "pass": 4,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 2,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "route": true,
+    "stable": false,
+    "gain": false
+  },
+  "resolved": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 12,
+      "X": 18,
+      "D": 39,
+      "I": 1,
+      "M": 0,
+      "pass": 2,
+      "R": 0,
+      "quiz": 9
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 18,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 8,
+      "X": 11,
+      "D": 38,
+      "I": 2,
+      "M": 0,
+      "pass": 6,
+      "R": 1,
+      "quiz": 8
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 5,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 0,
+      "X": 1,
+      "D": 11,
+      "I": 1,
+      "M": 0,
+      "pass": 4,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 3,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "route": true,
+    "stable": false,
+    "gain": false
+  }
+}

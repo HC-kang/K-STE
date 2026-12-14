@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import runpy
 import subprocess
 import tempfile
@@ -301,6 +302,23 @@ def quiz_results(folder, rows):
     return scores
 
 
+def first_choices(folder):
+    """형식을 벗어난 응답은 사전 점수에서 계속 오답이다. 첫 선택은 별도로 센다."""
+    groups = {}
+    for row in load(folder / "probe.json")["rows"]:
+        name, *_, arm = row["job"]
+        group = groups.setdefault(arm, {"invalid": 0, "correct": 0, "misses": []})
+        text = row["text"].strip()
+        group["invalid"] += text not in ("1", "2", "3", "4")
+        line = text.splitlines()[0].replace("**", "").strip()
+        choice = re.match(r"^(?:(?:정답|답):\s*)?([1-4])(?=번|[. :]|$)", line)
+        if choice and int(choice[1]) == CASES[name]["answer"]:
+            group["correct"] += 1
+        else:
+            group["misses"].append(row["job"])
+    return groups
+
+
 def validate(rows, ratings):
     if set(ratings) != set(blind(rows)):
         raise ValueError("검수 번호가 다르다.")
@@ -406,6 +424,7 @@ def report(folder, rows, check=False):
     result = {
         "disputes": sorted(decisions),
         "none": sum(v for k, v in quiz.items() if k[-1] == "none"),
+        "exploratory": first_choices(folder),
     }
     for key, ratings in (("first", a), ("second", b), ("resolved", agreed)):
         totals = metrics(rows, ratings, quiz)

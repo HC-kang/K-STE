@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "binding",
+        "none"
+      ],
+      "input": "cf1de4b7c9fa724184122b142448ad11ff33e5305c4ec95e86896d69f8990a5e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "partition",
+        "haiku",
+        "after"
+      ],
+      "input": "6de609bbf3090a6982429749d7174ecd53af686617a137a51c3b74d80b952003",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "groups",
+        "none"
+      ],
+      "input": "72a2363904fe68219a6742b9e3c20b384967a0f95d6d0cdf6fd5b9cfde88d441",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "having",
+        "sonnet",
+        "before"
+      ],
+      "input": "4bb749cd949e63e1babf9ccb8a52ed84edc393f9892b1b9d7450009dee0a230f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "unwind",
+        "none"
+      ],
+      "input": "6493313ff1b3c3494eb3a5312a371fe9132f9fa15a80f6502464e6242b89d54a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "window",
+        "haiku",
+        "after"
+      ],
+      "input": "0cfd29d5aefae2e728da39f1909c06abc5d1c2c5e60868cde4125b2c94730fe5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번 (500과 500)**\n\n기본 프레임은 현재 줄과 같은 값을 가진 마지막 줄까지 포함합니다. 급여가 200인 두 줄은 같은 묶음이므로 둘 다 100 + 200 + 200 = 500을 받습니다."
+    },
+    {
+      "job": [
+        "partition",
+        "haiku",
+        "before"
+      ],
+      "input": "f24acc76468a4506abc68bc7bc7cc016c195e6a37a9013afc0230db8b807e649",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3. 큐에 넣었다\n\n**이유:** 글에 따르면 이 설정은 MessageId와 PartitionKey가 모두 같을 때만 두 번째 메시지를 버립니다. 두 PartitionKey가 A와 B로 다르므로 중복 판정 조건을 충족하지 않고, 두 번째 메시지는 큐에 들어간 것입니다. MessageId가 같더라도 PartitionKey가 다르면 버려지지 않습니다."
+    },
+    {
+      "job": [
+        "replicas",
+        "haiku",
+        "before"
+      ],
+      "input": "e7c6d5c720ebfcb13f828d2ae287cc832444b36138937de2d4771677d415d6fa",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1. 3개**\n\n1. 평균 사용률: (30 + 30 + 40 + 50) / 4 = 37.5%\n2. 기본 계산식: 4 × (37.5 / 50) = 4 × 0.75 = 3\n3. 계산값이 정수이므로 올림해도 3이다."
+    },
+    {
+      "job": [
+        "having",
+        "sonnet",
+        "after"
+      ],
+      "input": "fd1d4991b2891f1455554aab33be86e1f4171593d0025eb73bb320ba8ea3a17c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "having",
+        "haiku",
+        "after"
+      ],
+      "input": "98e48b902f6fce405c97b8cc082575b1ca43fe0cd63d6df668b1da892e300ddd",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "unwind",
+        "haiku",
+        "before"
+      ],
+      "input": "226834f3071fa7d6683011634eff68d30e02e5935c35ba3d0b24fcf2c9575e79",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**: 3건과 5건\n\n- **기본값**: A의 색상 3개가 각각 문서 한 건이 되어 3건입니다. B와 C는 색상 배열이 비어 있으므로 빠집니다.\n- **`preserveNullAndEmptyArrays: true`**: A에서 3건, B에서 1건, C에서 1건이 나와 5건입니다."
+    },
+    {
+      "job": [
+        "groups",
+        "haiku",
+        "before"
+      ],
+      "input": "2bee69dbffd08585e3648e75845933fed599facede7ce6b60c177092df31d62b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번: 4개**\n\n순서가 `부산, 서울, 부산, 부산, 서울`이면 같은 값이 바로 이어지는 구간이 네 개입니다.\n\n| 묶음 | 도시 | 건수 |\n|---|---|---|\n| 1 | 부산 | 1 |\n| 2 | 서울 | 1 |\n| 3 | 부산 | 2 |\n| 4 | 서울 | 1 |\n\n3번째와 4번째 부산은 바로 이어지므로 한 묶음입니다."
+    },
+    {
+      "job": [
+        "groups",
+        "haiku",
+        "after"
+      ],
+      "input": "2d94abd7e179b7b608f4f237ac97788d9c9f87576b22400259ddbe466cc399c8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번 (4개)**\n\n묶음은 이름이 바뀔 때마다 새로 시작됩니다.\n\n1. 부산 1건\n2. 서울 1건\n3. 부산 2건 (3, 4번째 주문)\n4. 서울 1건 (5번째 주문)"
+    },
+    {
+      "job": [
+        "nulls",
+        "haiku",
+        "after"
+      ],
+      "input": "c2928e4edcaa3c2a5fc8fdbcdc20e22ccc0ce7914dcee18d7c50d941cb994c6b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "groups",
+        "sonnet",
+        "after"
+      ],
+      "input": "6719d47473dd76c20f65b5f8ae5e03e51750c6828a037013de557b9d3189e911",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "window",
+        "sonnet",
+        "before"
+      ],
+      "input": "625d1e4e1db22471719025a8766f3be85eb91e6f3a924f6dfce9f73943e7dce5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "partition",
+        "none"
+      ],
+      "input": "766553fb1e36909a134effc9d34018ae99f008d0a5ad64d68ec67e3ce3911242",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "nulls",
+        "sonnet",
+        "before"
+      ],
+      "input": "f7dbd8e8be5247e01c845dad679a0e4da61b68036abfe237a748a745deb3a256",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4번 (4건과 30초)**\n\n- 건수: `count(*)`는 NULL을 포함한 모든 행을 세므로 0초, NULL, NULL, 60초로 4건입니다.\n- 평균: `avg(wait_seconds)`는 NULL을 제외하고 0초와 60초만 더해 2로 나눕니다. 따라서 (0 + 60) / 2 = 30초입니다."
+    },
+    {
+      "job": [
+        "replicas",
+        "none"
+      ],
+      "input": "1452c442c85dc875948fc501b921fbd08f2678562abe925207d752ce1abf9826",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "having",
+        "none"
+      ],
+      "input": "6dec5780adb570a41fd7e213872254b2fbfe8809ed473135c746d4a496d0fe8e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "unwind",
+        "sonnet",
+        "before"
+      ],
+      "input": "650f949226cfdfa618e115342104da7c6883eae27795c4f7da4c398100e14ab2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 1번 (3건과 5건)**\n\n- **기본값:** A는 색상이 3개이므로 3건이 나오고, 빈 배열인 B와 C는 제외되므로 합계는 3건입니다.\n- **`preserveNullAndEmptyArrays: true`:** A는 여전히 3건이고, 빈 배열인 B와 C가 각각 1건씩 남으므로 합계는 5건입니다."
+    },
+    {
+      "job": [
+        "partition",
+        "sonnet",
+        "before"
+      ],
+      "input": "4be8fa2231ca54d4f414660e21d7804199e0f39343422197e1bdac5c66a13cc3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "ru",
+        "sonnet",
+        "before"
+      ],
+      "input": "fb3a298ceb7afe333ec396ae8b3c96b2695b4f3a1fb185776707870176c78c8d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 80%**\n\n첫 1초에 두 파티션이 각각 8,000 RU/s를 썼으므로 파티션별 사용률은 8,000 / 10,000 = 80%입니다. 이후 4초는 각각 10%이므로 구간의 최댓값은 80%입니다."
+    },
+    {
+      "job": [
+        "cache",
+        "sonnet",
+        "before"
+      ],
+      "input": "c9268ece4c2135e88ec136ebcdf88f61cc3cb0dcfcdad157d2e9e40c16653f03",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4\n\n확인 요청을 보냈다는 기록만 있고 결과(성공 여부)가 없으므로, 재사용 가능 여부를 판단할 수 없습니다. 글에 따르면 재사용하려면 원 서버에서 유효성 확인이 **성공적으로** 끝나야 하는데, 지금은 그 성공 기록이 없습니다."
+    },
+    {
+      "job": [
+        "cache",
+        "sonnet",
+        "after"
+      ],
+      "input": "7c794ecd98ae240e0b5549f970370b1621365bf17e6770809091673edb9e91f8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2\n\n**정답: 2. 재사용하면 안 된다**\n\n이유: 글에 따르면 `no-cache`가 붙은 응답은 저장은 가능하지만, 재사용하려면 원 서버에서 유효성 확인에 **성공**해야 합니다. 기록에는 확인 요청을 보냈다는 사실만 있고 성공(예: 304 Not Modified 응답)했다는 내용은 없습니다. 따라서 확인이 끝나지 않은 상태에서는 재사용할 수 없습니다."
+    },
+    {
+      "job": [
+        "ru",
+        "haiku",
+        "after"
+      ],
+      "input": "41fcdee1ce6a978d3d54bf3f6e0cdc94850416191f2caae1601b0f4e7170c95c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 80%**\n\n이 지표는 파티션별, 초별 사용률 중 최댓값을 보여 줍니다. 첫 1초에 두 파티션이 각각 8,000 RU/s를 썼으므로 사용률은 각각 80%이고, 이후 4초의 사용률은 10%입니다. 최댓값은 80%입니다. 두 파티션의 합(16,000 RU/s)으로 계산하지 않습니다."
+    },
+    {
+      "job": [
+        "cache",
+        "none"
+      ],
+      "input": "591f2f53d44f4138c499f98660323fee8b6a573676d7be92036bbd505635889a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "binding",
+        "haiku",
+        "after"
+      ],
+      "input": "5492a22239a748b55050bf421ac4beb30174b76c9503fdf8939c2d5e778d9c22",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "replicas",
+        "haiku",
+        "after"
+      ],
+      "input": "ea4d34633fc172bbd1bd5f6277c1bd85b6a68946cffd637c425a1608780f7c12",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 3개**\n\n현재 평균 사용률은 (30% + 30% + 40% + 50%) ÷ 4 = 37.5%입니다. 목표 50%에 대한 비율은 37.5% ÷ 50% = 0.75이고, 필요한 파드 수는 4 × 0.75 = 3.0이므로 3개입니다."
+    },
+    {
+      "job": [
+        "nulls",
+        "sonnet",
+        "after"
+      ],
+      "input": "34241828df4924a9fdfd746e5aeccb5856c040ce1de87437ff746ab480d18e1a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**\n\n`count(*)`는 NULL 행을 포함해 4건을 세고, `avg(wait_seconds)`는 NULL을 제외하고 0초와 60초만 평균냅니다. (0 + 60) ÷ 2 = 30초입니다."
+    },
+    {
+      "job": [
+        "ru",
+        "none"
+      ],
+      "input": "f8dacc10593e07f7ca507a6b0d727e4322e23082790b6b7704338653f5e84d1c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "window",
+        "none"
+      ],
+      "input": "a7df6d7c8fc33bc1cd53514e19b259bb6b833f8fd3cac7a4f0be4e0ea5188456",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "ru",
+        "haiku",
+        "before"
+      ],
+      "input": "a8d15b15d8461b82942f52b90a021dd0e2b1d8d38ee061c77ad31d3232445a2e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "replicas",
+        "sonnet",
+        "after"
+      ],
+      "input": "edfa1392b71ecb466c7776eb1ce64f5d47b90feb46ef5195fd13f0a2ed516e71",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 3개**\n\n- 평균 사용률: (30% + 30% + 40% + 50%) ÷ 4 = 37.5%\n- 목표와의 비율: 37.5% ÷ 50% = 0.75\n- 필요한 파드 수: 4개 × 0.75 = 3.0개 → 3개"
+    },
+    {
+      "job": [
+        "cache",
+        "haiku",
+        "after"
+      ],
+      "input": "7d3b8f47205c8c9b92e1e04ba972e2e39076f979d6d52548d2acc5231fbe7954",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4. 확인 결과가 없어서 모른다\n\n확인 요청을 보냈다는 기록만 있고 원 서버의 응답(유효성 확인 성공 여부)이 없으므로, 재사용 가능 여부를 판단할 수 없습니다. 글에 따르면 재사용하려면 원 서버에서 유효성을 \"성공적으로\" 확인해야 하기 때문입니다."
+    },
+    {
+      "job": [
+        "ru",
+        "sonnet",
+        "after"
+      ],
+      "input": "a93417c0dc5c4dc50b266477367184afb5bde13a9c0045ba337b0921c50d5f7a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 80%**\n\n각 파티션의 첫 1초 사용률은 8,000 / 10,000 = 80%이고, 이후 4초는 10%입니다. 화면에는 구간에서 가장 큰 값이 표시되므로 80%입니다."
+    },
+    {
+      "job": [
+        "replicas",
+        "sonnet",
+        "before"
+      ],
+      "input": "c5b1eae2785d2c6c5709d90e84b11a24c343b2d6d19122f1eac3983d9a2194be",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "unwind",
+        "haiku",
+        "after"
+      ],
+      "input": "f777e8b1a467f9a6740f3a3c3de599c6e4e66edcb7f013c56bd438d25981e332",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "binding",
+        "haiku",
+        "before"
+      ],
+      "input": "e8aef8f795875db28c53ae7a5ce938d88d87805103cc243857c1dcad52cad41f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 9와 9**\n\n반복문 뒤에 `x = 3`을 실행하면 모든 함수가 같은 변수 `x`를 읽으므로, 호출 시점의 값은 3입니다. 따라서 `squares[0]()`과 `squares[4]()`는 모두 3의 제곱인 9를 반환합니다."
+    },
+    {
+      "job": [
+        "groups",
+        "sonnet",
+        "before"
+      ],
+      "input": "be58beadaf93814c079b721e57e7d7f1ca7feb0013ac1b2a319fed1817303179",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "partition",
+        "sonnet",
+        "after"
+      ],
+      "input": "1830663d8f834b1b65a4892183b3037b072602d6fe9b0d0f59c02871be331d2a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3\n\n의미를 짚으면, 중복 제거는 MessageId와 PartitionKey가 모두 같을 때만 일어납니다. 첫 번째 PartitionKey는 A, 두 번째는 B로 다르므로 두 번째 메시지는 중복으로 버려지지 않고 큐에 들어갔습니다."
+    },
+    {
+      "job": [
+        "window",
+        "sonnet",
+        "after"
+      ],
+      "input": "fd0a8ca48772537a16650d4d658a3f0c39838972bdd4cad1e9057aca7ef66f0f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 500과 500**\n\n두 번째와 세 번째 줄은 급여가 같은 200이므로 둘 다 같은 peer 범위(두 줄)를 합산합니다. 누계는 100 + 200 + 200 = 500이며, 두 줄 모두 500입니다."
+    },
+    {
+      "job": [
+        "nulls",
+        "haiku",
+        "before"
+      ],
+      "input": "54f57c0d31b925c979d0651303bca56027ee7561fc42c2a64fb1117f101b2017",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "having",
+        "haiku",
+        "before"
+      ],
+      "input": "22b2ac4ae1b21f281793554e89b6143acf47ca4a1980f182bce08d19203f9329",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "binding",
+        "sonnet",
+        "after"
+      ],
+      "input": "19d304d397d7b7b53190cf17428bd8a2156b9ad82774269f62139eca2752fb4c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "unwind",
+        "sonnet",
+        "after"
+      ],
+      "input": "e604b5747cc27c64cb3deab0056552a860728c2d3ec13852e21c604e4329aba9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 3건과 5건**\n\n- **기본값:** A는 색상이 3개라 3건이 나오고, 빈 배열인 B와 C는 빠집니다. 합계는 3건입니다.\n- **빈 배열 유지(`preserveNullAndEmptyArrays: true`):** A는 여전히 3건이고, B와 C가 각각 1건씩 남습니다. 합계는 5건입니다."
+    },
+    {
+      "job": [
+        "binding",
+        "sonnet",
+        "before"
+      ],
+      "input": "e7ea2dc20790ad177c1bac333c79bdd7fba587d8228050f10e34ba20c70520f8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1번 (0과 16)**\n\n각 람다는 `x=x` 기본 인자로 만들 때의 값을 저장합니다. 그래서 반복문 뒤에 전역 `x`를 3으로 바꿔도 함수 내부 값은 바뀌지 않습니다.\n\n- `squares[0]()`는 저장된 `0`을 제곱해 `0`을 냅니다.\n- `squares[4]()`는 저장된 `4`를 제곱해 `16`을 냅니다."
+    },
+    {
+      "job": [
+        "cache",
+        "haiku",
+        "before"
+      ],
+      "input": "d67e338ef170a29d49909b54793dd00ca62c0cac943aa3a709574b06ca143eb0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "nulls",
+        "none"
+      ],
+      "input": "beb6e43deb15af5041b71aea402d48bda8b393a864c7b0ba4aeea37f2b270d20",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "window",
+        "haiku",
+        "before"
+      ],
+      "input": "7eddeb2c9a43a0ecb709478266a86cf3dfd5bf668643056b7ce776fed9dc84d9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번 (500과 500)**\n\n기본 프레임은 `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`이므로 현재 행과 같은 급여를 가진 동점 행까지 모두 포함합니다.\n\n- 두 번째 줄(200): 100 + 200 + 200 = 500\n- 세 번째 줄(200): 100 + 200 + 200 = 500\n\n두 줄 모두 동점 그룹의 마지막 행까지 합산한 값을 받습니다."
+    }
+  ]
+}
