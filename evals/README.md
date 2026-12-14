@@ -4,12 +4,12 @@
 
 | 확인할 내용 | 자료 |
 |---|---|
-| 설치한 스킬이 새 설명에 필요한 근거를 남기는가 | [설치판 비교 기록](results/NOTES.md#70-78차-설치한-스킬이-독자에게-남긴-계산과-추론), [단계별 상태](results/it75-state/RESULTS.md) |
+| 설치한 스킬이 새 설명에 필요한 근거를 남기는가 | [설치판 비교 기록](results/NOTES.md#70-81차-설치한-스킬이-독자에게-남긴-계산과-추론), [단계별 상태](results/it75-state/RESULTS.md) |
 | 같은 영화 예제에서 지침만 바꾸면 무엇이 달라지는가 | [실제 답변 여덟 편](../examples/insert-many/compare.md), [62차 검수](results/it62-movies/RESULTS.md) |
 | 이번 결과를 다음에도 보장한다고 단정하는가 | [영화 저장 순서 대조](../examples/insert-many/README.md#같은-입력-두-가지-결과), [64-68차 검수](results/NOTES.md#64-68차-실행-기록과-보장-범위) |
 | MongoDB 예시를 읽고 Azure의 규칙을 혼동하는가 | [69차 참고 자료 검수](results/it69-references/RESULTS.md) |
 | 설명을 바꾼 스킬을 어떤 요청에서 불렀는가 | [63차 자동 호출 시험](results/it63-discovery/RESULTS.md) |
-| 앞부분이나 소제목만 읽거나 중간을 건너뛰면 어떤 근거가 빠지는가 | [부분 읽기 재검토](reader/exp/X17-partial/README.md), [실제 오답과 원문 비교](reader/exp/X17-partial/review.html) |
+| 앞부분이나 소제목만 읽거나 중간을 건너뛰면 어떤 근거가 빠지는가 | [부분 읽기 재검토](reader/exp/X17-partial/README.md), [회의록 원문과 오답](reader/exp/X17-partial/README.md#소제목을-건너뛰면-표-잘림을-누가-확인하게-되는가) |
 | 기술 설명용 짧은판을 기존 스킬과 함께 써도 되는가 | [조합을 비교한 61차](results/it61-install/RESULTS.md) |
 | 조건이나 질문을 바꾸면 답과 근거가 맞게 달라지는가 | [조건을 바꾼 59차](results/it59-contrast/RESULTS.md), [질문을 바꾼 60차](results/it60-scope/RESULTS.md) |
 | 정답이 같아도 판단에 들인 시간과 재독이 다른가 | [같은 독자 안에서 두 판 비교](transfer/effort.md) |

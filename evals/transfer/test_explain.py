@@ -144,7 +144,8 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        for number, size in [(76, 8), (77, 16), (78, 20), (79, 20), (80, 20)]:
+        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24}
+        for number, size in sample_sizes.items():
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
                 study["select_study"](number, extra=True)
@@ -161,10 +162,18 @@ class Reading(unittest.TestCase):
                 self.assertIn(f"{size} replies, 0 probes", out.getvalue())
 
     def test_pr_only_rounds_have_no_main_experiment(self):
-        for number in (77, 79, 80):
+        for number in (77, 79, 80, 81):
             study = runpy.run_path(str(STUDY / "run.py"))
             with self.assertRaisesRegex(ValueError, "별도 PR"):
                 study["select_study"](number)
+
+    def test_selection_after_a_pr_study_uses_the_original_results_directory(self):
+        run = runpy.run_path(str(STUDY / "run.py"))
+        run["select_study"](78, extra=True)
+        self.assertEqual(len(list(run["jobs"]())), 20)
+        run["select_study"](70)
+        self.assertEqual(list(run["jobs"]()), list(RUN["jobs"]()))
+        self.assertEqual(run["sheet"]([]), RUN["sheet"]([]))
 
     def test_first_choice_does_not_count_as_a_number_only_response(self):
         records = RUN["load"](STUDY / "probe.json")["rows"]
