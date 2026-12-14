@@ -28,6 +28,40 @@ MongoDB 8.0.34에서 [매뉴얼의 영화 세 편](https://www.mongodb.com/ko-kr
 
 이 실험에서는 같은 요청을 다시 보내지 않았다. 재시도 여부나 `NoWritesPerformed` 라벨을 시험한 결과로 해석하면 안 된다.
 
+## 같은 입력이면 같은 영화가 남을까?
+
+빈 컬렉션에 같은 세 편을 보내고 중복 키 외에 다른 오류가 없다고 하자. 기본 설정에서는 입력 순서대로 저장하므로 Inception만 남는다. `ordered: false`에서는 두 편이 남지만, 두 편의 제목까지 매번 같다고 할 수는 없다.
+
+13번을 먼저 쓰는 영화가 바뀌면 무엇이 달라지는지 보자. 아래 두 경우 모두 앱이 MongoDB에 보낸 순서는 같다.
+
+| `ordered: false` | 13번으로 저장 | 13번 중복 오류 | 14번으로 저장 |
+|---|---|---|---|
+| 실행 기록 | Inception | The Dark Knight | Interstellar |
+| 규칙이 허용하는 다른 경우 | The Dark Knight | Inception | Interstellar |
+
+두 번째 행은 [MongoDB가 저장 순서를 바꿀 수 있다](https://www.mongodb.com/docs/manual/reference/method/db.collection.insertmany/#execution-of-operations)는 규칙을 적용한 예다. The Dark Knight가 13번을 먼저 쓰면 Inception을 저장할 때 중복 키 오류가 난다. Interstellar만 14번을 쓰고 오류가 나도 나머지 영화를 계속 시도하므로 어느 경우든 Interstellar는 남는다.
+
+두 번째 행은 실행 기록에 없다. 두 경우가 같은 빈도로 일어난다는 근거도 없다.
+
+### Interstellar를 오류 뒤에 저장했을까?
+
+실행 기록만으로는 알 수 없다. 다음 두 순서를 가정하면 어느 쪽이든 Inception과 Interstellar가 남고 The Dark Knight에서 오류가 난다.
+
+1. Inception을 저장하고 The Dark Knight에서 오류가 난 뒤 Interstellar를 저장한다.
+2. Interstellar를 먼저 저장하고 Inception을 저장한 뒤 The Dark Knight에서 오류가 난다.
+
+“오류가 나도 남은 문서의 저장을 계속 시도한다”는 설정의 동작을 설명한다. “오류가 난 뒤 Interstellar를 저장했다”는 이번 실행의 순서까지 특정한다. 조회 결과와 오류 목록으로는 두 순서를 구별할 수 없다.
+
+### 규칙과 기록 대조하기
+
+저장소 루트에서 다음 명령을 실행하면 [검사 코드](check.py)가 입력 순서와 저장 시도 순서를 구분해 두 설정의 결과를 계산한다. Docker나 MongoDB를 실행할 필요가 없다.
+
+```sh
+python3 examples/insert-many/check.py
+```
+
+기본 설정은 입력 순서만 검사한다. `ordered: false`는 세 편을 한 편씩 시도하는 순서 여섯 가지를 대입하고, 영화별 결과가 같은 경우를 묶는다. 이 계산으로 특정 서버가 실제로 어느 순서를 선택할지는 알 수 없다.
+
 ## 재현
 
 Docker가 실행 중이면 저장소 루트에서 다음 명령을 실행한다.

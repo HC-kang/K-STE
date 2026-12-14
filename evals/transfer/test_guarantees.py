@@ -68,7 +68,7 @@ class Guarantees(unittest.TestCase):
 
     def test_skill_profile(self):
         base = runpy.run_path(str(RESULTS / "it66-k6/profile.py"))["BASE"]
-        git = subprocess.run(["git", "cat-file", "-e", base], cwd=RESULTS, capture_output=True)
+        git = subprocess.run(["git", "cat-file", "-e", base], cwd=RESULTS, capture_output=True, check=False)
         if git.returncode:
             self.skipTest("66차 입력을 복원할 기준 커밋이 없다.")
         output = subprocess.check_output([sys.executable, str(RUN), "--skill", "report"], text=True)

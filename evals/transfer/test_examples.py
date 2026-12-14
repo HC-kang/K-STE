@@ -147,6 +147,28 @@ class Examples(unittest.TestCase):
         for source, quote in zip(expected, actual):
             self.assertEqual(contents(source), contents(quote))
 
+    def test_insert_many_guarantees(self):
+        folder = REPO / "examples/insert-many"
+        check = runpy.run_path(str(folder / "check.py"))["check"]
+        info, default, unordered = map(json.loads, (folder / "observed.jsonl").read_text().splitlines())
+        movies = info["movies"]
+        observed, possible = check(movies, default, True)
+        self.assertEqual(observed, ("저장", "실패", "시도 안 함"))
+        self.assertEqual(possible, {observed: [(0, 1, 2)]})
+        observed, possible = check(movies, unordered, False)
+        self.assertEqual(observed, ("저장", "실패", "저장"))
+        other = ("실패", "저장", "저장")
+        self.assertEqual(set(possible), {observed, other})
+        self.assertEqual(set(possible[observed]), {(0, 1, 2), (0, 2, 1), (2, 0, 1)})
+        self.assertEqual(set(possible[other]), {(1, 0, 2), (1, 2, 0), (2, 1, 0)})
+        # 반대 영화가 먼저 저장된 가상 기록도 허용한다. 편수만 맞고 실패 목록이 틀리면 거부한다.
+        changed = dict(unordered, stored=movies[1:], failedTitles=["Inception"])
+        self.assertEqual(check(movies, changed, False), (other, possible))
+        for invalid in (dict(changed, failedTitles=["The Dark Knight"]),
+                        dict(unordered, insertedCount=1), dict(default, options={"ordered": False})):
+            with self.assertRaises(ValueError):
+                check(movies, invalid, False)
+
     def test_insert_many_example_evidence(self):
         folder = REPO / "examples/insert-many"
         self.assertIn("](examples/insert-many/README.md)", (REPO / "README.md").read_text())
