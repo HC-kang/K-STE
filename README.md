@@ -143,7 +143,7 @@ Claude Haiku와 Sonnet에 영화 예제의 질문 두 개를 각각 보냈다. �
 [스킬을 설치](#설치)한 뒤 새 대화에 복사한다.
 
 ```text
-k-ste 스킬을 사용해 아래 요청에 답해 줘.
+k-ste 스킬의 references/explain.md를 먼저 읽고 아래 요청에 답해 줘.
 PostgreSQL에서 두 계좌 사이에 100을 한 번 이체했어. 이체 전후에 두 계좌를 한 번에 합산한 값은 각각 800인데, 두 번 조회한 잔액을 더하니 900이야. 트랜잭션을 처음 쓰는 동료가 이체의 절반만 저장된 거냐고 묻는데 왜 차이가 나는지 설명해 줘.
 
 자료
@@ -154,9 +154,11 @@ PostgreSQL에서 두 계좌 사이에 100을 한 번 이체했어. 이체 전후
 
 이체 방향은 그대로 두고 Bob부터 조회했더니 합이 700이었다. Bob의 300에는 아직 100이 들어오지 않았고 Alice의 400에서는 이미 100이 빠졌기 때문이다.
 
-두 번의 조회는 같은 트랜잭션에서 했다. 이때 쓴 `Read Committed`에서는 조회문마다 읽는 시점이 달라질 수 있다. [처음 받은 답변](examples/read-committed/response.md) 중 하나는 합계가 900인 이유를 맞히고도 두 조회를 서로 다른 트랜잭션에서 했다고 썼다. 위 요청에는 두 조회를 어디에서 했는지 명시했다.
+두 번 모두 같은 트랜잭션에서 조회했다. 이때 쓴 `Read Committed`에서는 조회문마다 시작할 때까지 확정된 값을 읽는다. [처음 받은 답변](examples/read-committed/response.md) 중 하나는 합계가 900인 이유를 맞히고도 두 조회를 서로 다른 트랜잭션에서 했다고 썼다. 그래서 위 자료에는 두 번 모두 같은 트랜잭션에서 조회했다고 명시했다.
 
-[요청을 바꾸기 전후의 답변 네 편](examples/read-committed/response.md) / [조회 순서와 설정을 바꾼 세 번의 실행](examples/read-committed/README.md)
+위 요청의 첫 줄에 설명 파일 이름을 쓴 데도 이유가 있다. [첫 줄만 바꿔 받은 답변 네 편](evals/results/it90-reference/ledger.md)을 비교했다. 스킬 이름만 쓰면 Haiku와 Sonnet 모두 스킬 본문만 읽었다. 파일 이름을 쓰면 둘 다 설명 파일까지 읽었다. 네 답변 모두 900이 나온 이유를 맞혔다. 파일을 읽고도 Haiku는 묻지 않은 설정 변경을 권했다.
+
+[조회 순서와 설정을 바꾼 세 번의 실행](examples/read-committed/README.md) / [실행 기록](examples/read-committed/observed.txt)
 
 ### 기존 문단 다듬기
 

@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "empty",
+        "none"
+      ],
+      "input": "04209b3149f7e8b7dd4e5f2fe129700b03434438fc6d1f91ec0c310360154a75",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "restore",
+        "sonnet",
+        "after"
+      ],
+      "input": "35255e43b0dd9f6e4c451488b83fa0f5b5c66a7eb38a8db421a1df8b25fe6b92",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 14개**\n\n처음 수량은 12개이고, 돌아올 지점은 5개를 더하기 바로 전입니다. 5개를 더하면 17개, 4개를 빼면 13개가 됩니다. 그 지점으로 `ROLLBACK TO`하면 5개 더하기와 4개 빼기가 모두 취소되어 12개로 돌아갑니다. 여기에 2개를 더하면 14개가 되고, 이것이 `COMMIT`으로 확정됩니다."
+    },
+    {
+      "job": [
+        "units",
+        "sonnet",
+        "before"
+      ],
+      "input": "88357b02f2f70fb03c69c362d7055cc3e6443ee495e5b9bab9c079eac4614d11",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 40쪽**\n\n둘째 주 총쪽수 120쪽을 읽은 날 3일로 나누면 120 ÷ 3 = 40쪽입니다."
+    },
+    {
+      "job": [
+        "mode",
+        "sonnet",
+        "after"
+      ],
+      "input": "b4b5fc80008d9749b008a5aa2d7a02ef3d538f3bf24f2faa030a822f4847f900",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: `B`와 `[B, A]`\n\nC, B, B, A, A에서 A와 B는 각각 2표로 최다이고, 처음 등장한 값은 B입니다. 따라서 `mode`는 `B`이고, `multimode`는 처음 등장한 순서대로 `[B, A]`를 반환합니다."
+    },
+    {
+      "job": [
+        "units",
+        "haiku",
+        "after"
+      ],
+      "input": "fda0fe9ae1ba40e6550dac43b0fedd622efb19c5bd389a4258260dea0b9ad103",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "units",
+        "none"
+      ],
+      "input": "f69ea03c973068229f3f513716e31fcb92b43d351cd7582be13d40c674c5fd79",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "counterpart",
+        "none"
+      ],
+      "input": "8ba427bec9ed49e626f5df491e92431e497b46fb375b82b8feca1009343cf53b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "mode",
+        "haiku",
+        "after"
+      ],
+      "input": "0d702c740f3108483a3c46ada4bc76072cb7006be665faba6fb2edcb9a73934b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: B와 [B, A]\n\nC, B, B, A, A에서 B와 A는 각각 2번, C는 1번 나옵니다. `mode`는 동점 중 처음 등장한 B를 반환하고, `multimode`는 처음 등장한 순서대로 [B, A]를 반환합니다."
+    },
+    {
+      "job": [
+        "counterpart",
+        "sonnet",
+        "before"
+      ],
+      "input": "18e1962632127a2ceea56c95b118390209ae5fbb5f311f9568de86c7cf63c8e0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 21.8kg**\n\n10kg으로 표시되는 상자는 실제 무게가 최대 10.4kg이고, 11kg으로 표시되는 상자는 최대 11.4kg입니다(11.5kg부터는 12kg으로 표시되기 때문입니다). 따라서 합의 최댓값은 10.4 + 11.4 = 21.8kg입니다."
+    },
+    {
+      "job": [
+        "empty",
+        "sonnet",
+        "after"
+      ],
+      "input": "87bb457d4134400840663f8dec76fb873afd8a5347c5579c4220278217e22ee1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 참과 거짓**\n\n배열에 5가 있으므로 `5 = ANY`는 참입니다. 6은 5와 다르므로 `5 = ALL`은 거짓입니다."
+    },
+    {
+      "job": [
+        "shift",
+        "haiku",
+        "after"
+      ],
+      "input": "262ea83cb197b6ffd3090a0f162ceeb9d036916f54ca64d77c82c3a1ab95e456",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 12월 1일 1시 10분**\n\n본사 시작이 12월 1일 0시 50분으로 옮겨지면 본사 종료는 80분 뒤인 12월 1일 2시 10분입니다. 지점 화면은 본사보다 한 시간 이르므로 종료는 12월 1일 1시 10분입니다."
+    },
+    {
+      "job": [
+        "selector",
+        "sonnet",
+        "before"
+      ],
+      "input": "acf67f852de92188b28153b81e218282b154f044f74471a81e40f1c1f46e0736",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. A, C, D**\n\n다섯 글자와 선택값을 하나씩 짝지으면 다음과 같습니다.\n\n- A: 1 → 포함\n- B: 0 → 제외\n- C: 1 → 포함\n- D: 1 → 포함\n- E: 0 → 제외"
+    },
+    {
+      "job": [
+        "mode",
+        "haiku",
+        "before"
+      ],
+      "input": "d041486c004a2b6cea68ead3f3862af805a3a3617a618762d53e13439024512b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: B와 [B, A]**\n\nB와 A가 각각 2표로 동점이고 C는 1표입니다. `mode`는 최빈값 중 처음 등장한 값인 B를 반환합니다. `multimode`는 최빈값을 처음 등장한 순서대로 반환하므로 [B, A]입니다."
+    },
+    {
+      "job": [
+        "rebate",
+        "haiku",
+        "before"
+      ],
+      "input": "1524031befec2bd927cc511b1606aa91ac8d4d1bee4070224df99f282677a8df",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 100원**\n\n따로 결제는 2,800원의 10%인 280원과 4,200원의 10%인 420원이 모두 600원 이하이므로 할인액은 700원이고, 지불액은 6,300원입니다. 함께 결제는 7,000원의 10%인 700원이 600원 한도로 잘려 할인액은 600원이고, 지불액은 6,400원입니다. 따라서 차이는 100원입니다."
+    },
+    {
+      "job": [
+        "stockchange",
+        "haiku",
+        "after"
+      ],
+      "input": "2b9741b56cb69c47ddd11c76326950662de94de852a448b87230730b1bb3b1da",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 16과 19**\n\n옵션을 주지 않으면 `findOneAndUpdate`는 변경 직전 문서를 반환합니다. 따라서 응답 재고는 16이고, `$inc`로 3을 더한 뒤 저장된 재고는 19입니다."
+    },
+    {
+      "job": [
+        "empty",
+        "haiku",
+        "before"
+      ],
+      "input": "b0ccc123866eaaf7573486264b53dcb4ab6960fa01493de27f0a998f6390cb93",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "quota",
+        "none"
+      ],
+      "input": "f774f7e3e167a9b4f8ca299e064a2a180b881f1cbe5d70bfcc665240cc7df258",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**"
+    },
+    {
+      "job": [
+        "shift",
+        "sonnet",
+        "before"
+      ],
+      "input": "f678b60655d0a3056582f5296c232632b514c0fe68c3fe475d7fc40d645ef433",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "restore",
+        "haiku",
+        "after"
+      ],
+      "input": "8e891b630964a89d6300e7ff1afec146500f6f3e12b6cd06327202bf9c53bcb7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4번 (14개)**\n\n- 초기 수량 12개\n- SAVEPOINT를 5개 더하기 직전, 즉 12개 시점에 둡니다.\n- +5 → 17, -4 → 13\n- ROLLBACK TO 그 지점 → 지점 이후 변경(+5, -4)이 모두 취소되어 12개로 돌아갑니다.\n- +2 → 14\n- COMMIT → 최종 14개"
+    },
+    {
+      "job": [
+        "stockchange",
+        "sonnet",
+        "after"
+      ],
+      "input": "75e97bed6357512ab3540c155741f76d05e27ed04e39e467b44e0533b3e41b80",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번** (16과 19)\n\n요청 전 재고가 16개이므로 옵션이 없는 기본 동작에서는 응답에 변경 전 값인 16이 나옵니다. 실제 저장값은 3개가 늘어 19개가 됩니다."
+    },
+    {
+      "job": [
+        "quota",
+        "sonnet",
+        "before"
+      ],
+      "input": "6fbeec5ab79165e9b110c41d165e7a4103c65047ff46bf523e4f260e123cf92c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. B, C, D**\n\nA, B, C가 먼저 등록되고 D는 대기합니다. A를 취소하면 대기 중이던 D가 즉시 등록되므로 등록된 강좌는 B, C, D입니다."
+    },
+    {
+      "job": [
+        "counterpart",
+        "sonnet",
+        "after"
+      ],
+      "input": "bbc763765af71e7d26816a708f80a6f4e5895f9c1066ed0c14bc1759d8cd8c86",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 21.8kg**\n\n10kg으로 표시되는 실제 무게는 9.5kg 이상 10.4kg 이하이고, 11kg으로 표시되는 실제 무게는 10.5kg 이상 11.4kg 이하입니다. 두 값의 최댓값을 더하면 10.4 + 11.4 = 21.8kg입니다."
+    },
+    {
+      "job": [
+        "stockchange",
+        "sonnet",
+        "before"
+      ],
+      "input": "18cab9ee3b130e9ee8418acc0bb2b4b74347e35dd658e2c2fdd37fc5f1eec046",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번 (16과 19)**\n\n`findOneAndUpdate`는 옵션이 없으면 `returnDocument`의 기본값인 `'before'`로 동작해서 변경 전 문서를 돌려줍니다. 셋째 요청의 응답은 증가 전 값인 16개입니다. 저장된 값은 16에서 3개가 늘어 19개가 됩니다."
+    },
+    {
+      "job": [
+        "mode",
+        "none"
+      ],
+      "input": "b1515a7914c60929588f51798c4265f626ce64b9ddfdc1e02250184966d86f98",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "empty",
+        "sonnet",
+        "before"
+      ],
+      "input": "8af08b14d38a9829907e9da87f8434d62036d9ef32883136450b5f50cabe35a3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1. 참과 거짓\n\n배열에 5와 6이 들어 있으면 `5 = ANY(배열)`은 5와 같은 값이 있으므로 참입니다. `5 = ALL(배열)`은 6이 5와 다르므로 조건을 어기는 값이 있어 거짓입니다."
+    },
+    {
+      "job": [
+        "shift",
+        "sonnet",
+        "after"
+      ],
+      "input": "bf54b447c25def7023391839507ea754648c58815e32262ecc9ea0f98739b985",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2. 12월 1일 1시 10분**\n\n본사 시작이 12월 1일 0시 50분으로 바뀌면 회의 길이 80분을 더해 본사 종료는 12월 1일 2시 10분이 됩니다. 지점은 본사보다 한 시간 이르게 표시하므로 지점 종료는 12월 1일 1시 10분입니다."
+    },
+    {
+      "job": [
+        "mode",
+        "sonnet",
+        "before"
+      ],
+      "input": "a793e64dc9dd2942989963be5f7121a9734d7c221685052789a6f0d0ca3d55d8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2번 (B와 [B, A])**\n\nC, B, B, A, A에서 A와 B가 각각 2표로 공동 최다이고 C는 1표입니다. `mode`는 공동 최다 값 중 처음 등장한 값을 반환하므로 B(두 번째 위치)가 A(네 번째 위치)보다 먼저 나와 `'B'`입니다. `multimode`는 공동 최다 값을 처음 등장한 순서대로 반환하므로 `['B', 'A']`입니다."
+    },
+    {
+      "job": [
+        "units",
+        "haiku",
+        "before"
+      ],
+      "input": "69b88493dc2a5ef066680d0bacff219f16e949849714b637ffc3c82b512fc590",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 40쪽**\n\n둘째 주 총쪽수 120쪽을 읽은 날 3일로 나누면 120 ÷ 3 = 40쪽입니다."
+    },
+    {
+      "job": [
+        "restore",
+        "none"
+      ],
+      "input": "9a998dc466b4ea0096714d4841aa660a61349d1f29888b0280b86a1057b27e6b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 14개**\n\n초기 12개에서 복귀 지점을 설정하고, +5 → 17, −4 → 13, 복귀 지점(12개)으로 취소, +2 → 14, 확정 순서로 계산하면 14개입니다."
+    },
+    {
+      "job": [
+        "counterpart",
+        "haiku",
+        "after"
+      ],
+      "input": "43436872948fbd37e8f66e46c4a58798decaac83cc7dcf786291807654a397f3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "restore",
+        "haiku",
+        "before"
+      ],
+      "input": "6627967765fa4cc515ff0f563258418d4f3e825e1a7ffd2321714fb2f46a7ede",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 14개**\n\n초기 수량 12개에서 savepoint를 5개 더하기 전에 두었으므로, 취소 지점의 값은 12개입니다. 더하기 5개(17개)와 빼기 4개(13개)는 모두 그 지점 이후의 변경이라 `ROLLBACK TO`로 취소되어 12개로 돌아갑니다. 이후 2개를 더해 14개가 되고, `COMMIT`으로 확정됩니다."
+    },
+    {
+      "job": [
+        "rebate",
+        "haiku",
+        "after"
+      ],
+      "input": "5cfb4289d6f0077d5504e78ea1f813fa690dd5f352513ad2e93e8cbe0cb2aa9b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 100원**\n\n할인 한도를 600원으로 올리면 함께 결제 시 할인액은 700원과 600원 중 작은 값인 600원이 됩니다. 따로 결제하면 할인액은 여전히 700원이므로, 할인액 차이는 100원입니다. 낸 돈도 함께 결제 시 6,400원, 따로 결제 시 6,300원으로 차이가 100원입니다."
+    },
+    {
+      "job": [
+        "quota",
+        "haiku",
+        "after"
+      ],
+      "input": "6f36dac91ec848c63549abbabe6c7881f2054e64e4099e30153928fb2c8d1c59",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4. B, C, D**\n\n처음 신청 순서대로 A, B, C는 등록되고 D는 대기합니다. 이때 A를 취소하면 빈자리가 생기므로 가장 먼저 대기한 D가 즉시 등록됩니다. 그 결과 등록된 강좌는 B, C, D입니다."
+    },
+    {
+      "job": [
+        "selector",
+        "none"
+      ],
+      "input": "b41e1bda0043b6e8baa4f2f9ace505a88ab3e690e359e5224dee441b82d8ac05",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "stockchange",
+        "none"
+      ],
+      "input": "150e0aa731f4f90dd824311c8d59c466e35e7710175802fa5aa0e145b0625298",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "이 질문은 앞선 요청과 응답 내용을 전제로 하는데, 제가 받은 대화에는 그 내용이 없습니다. 둘째 요청의 내용, 옵션 설정, 저장 방식이 없으면 응답 재고와 저장 뒤 재고를 판단할 수 없어서 번호를 고르지 못하겠습니다.\n\n앞선 요청들의 내용(또는 재고 처리 코드나 API 명세)을 붙여 주시면 바로 계산해서 번호 하나로 답하겠습니다."
+    },
+    {
+      "job": [
+        "empty",
+        "haiku",
+        "after"
+      ],
+      "input": "62f1e6ecdca0c52773d9498aec2ad13587dcde333ec7c8bc560e6a273c4a2d0f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "rebate",
+        "none"
+      ],
+      "input": "3e7de09d0515e6bcf566bfbff774d830e23bc90eb68e62964431d33bbe4e2cfe",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "rebate",
+        "sonnet",
+        "before"
+      ],
+      "input": "42e5bd21ca6715add11acd85559d09898ca4e5da4557bd51fda6fe27762cf65b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 100원**\n\n따로 결제하면 할인액이 280원과 420원으로 각각 600원 이하이므로 합계 700원을 할인받아 6,300원을 냅니다. 함께 결제하면 7,000원의 10%인 700원이 한도 600원으로 잘려 600원만 할인받아 6,400원을 냅니다. 차이는 100원입니다."
+    },
+    {
+      "job": [
+        "rebate",
+        "sonnet",
+        "after"
+      ],
+      "input": "6f480e63cb408ce0fb05b28cd049a95c1d0dfd910329ec161252f3ce30448634",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 100원**\n\n- 따로 결제: 2,800원 물품은 할인 280원으로 2,520원, 4,200원 물품은 할인 420원으로 3,780원입니다. 합계는 6,300원입니다.\n- 함께 결제: 7,000원의 10%는 700원이지만 한도가 600원이므로 600원만 할인되어 6,400원입니다.\n\n따라서 함께 낼 때가 따로 낼 때보다 100원 더 냅니다."
+    },
+    {
+      "job": [
+        "units",
+        "sonnet",
+        "after"
+      ],
+      "input": "87b8d5de14b0e2c8a0860b95d71d68c27565a718520e24d7774debe3a84f67a2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 40쪽**\n\n둘째 주 총쪽수 120쪽을 읽은 날 3일로 나누면 120 ÷ 3 = 40쪽입니다."
+    },
+    {
+      "job": [
+        "restore",
+        "sonnet",
+        "before"
+      ],
+      "input": "72dfee161f3181d787036b321238ded9fc1f39962ca6666ef9b690e6b80cae73",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4. 14개**\n\n지점 `a`를 5개 더하기 전으로 옮기면 저장 시점의 수량이 12개가 됩니다.\n\n| 순서 | 작업 | 수량 |\n|---|---|---|\n| 1 | 초기 상태 | 12개 |\n| 2 | `SAVEPOINT a` | 12개 |\n| 3 | 5개 더하기 | 17개 |\n| 4 | 4개 빼기 | 13개 |\n| 5 | `ROLLBACK TO a` | 12개 |\n| 6 | 2개 더하기 | 14개 |\n| 7 | `COMMIT` | 14개 확정 |"
+    },
+    {
+      "job": [
+        "quota",
+        "sonnet",
+        "after"
+      ],
+      "input": "552192856666871bfce52b02eb17a6afced0eb701827d775024be921ce0a0dab",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. B, C, D**\n\nA를 취소하면 한 자리가 비고, 대기 중이던 D가 즉시 등록됩니다. B와 C는 그대로 등록된 상태로 남습니다."
+    },
+    {
+      "job": [
+        "selector",
+        "sonnet",
+        "after"
+      ],
+      "input": "b17aac45da598c002c8dedee4cc1d72f6baeff666c90aca3941e101c47108376",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. A, C, D**\n\n선택값을 글자에 차례로 짝지으면 A=1, B=0, C=1, D=1, E=0입니다. 선택값이 1인 A, C, D가 남습니다."
+    },
+    {
+      "job": [
+        "shift",
+        "none"
+      ],
+      "input": "ad1a8b16b69e85c0f3888b0507526a4b47279a7ca3a4263277a95a73cca29595",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "counterpart",
+        "haiku",
+        "before"
+      ],
+      "input": "fce5f222e1972c79c97da79477a5fe717dfe73abdd085b77f1cf110d09425d57",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 3. 21.8kg**\n\n- 10kg으로 표시된 상자: 9.5kg 이상 10.4kg 이하\n- 11kg으로 표시된 상자: 10.5kg 이상 11.4kg 이하\n\n두 값의 최댓값을 더하면 10.4 + 11.4 = 21.8kg입니다."
+    },
+    {
+      "job": [
+        "selector",
+        "haiku",
+        "after"
+      ],
+      "input": "dc178363265b41ab27cc4e7eeb3d5317538ee2a6049ee3706834adea7bd3c618",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. A, C, D**\n\n선택값이 위치별로 적용됩니다. A(1)는 나오고, B(0)는 빠지고, C(1)는 나오고, D(1)는 나오고, E(0)는 빠집니다."
+    },
+    {
+      "job": [
+        "quota",
+        "haiku",
+        "before"
+      ],
+      "input": "907b3f794cd4379306259c71f1e91d168d6a45a246f7e513b64b0499714804e9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. B, C, D**\n\nA를 취소하면 자리가 하나 비고, 가장 먼저 대기한 D가 등록됩니다. 등록된 강좌는 B, C, D입니다."
+    },
+    {
+      "job": [
+        "shift",
+        "haiku",
+        "before"
+      ],
+      "input": "ef096a8bbb27481d6780324e286c5c4a58a85cdc52add78cd3a2634df2ea0528",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (12월 1일 1시 10분)**\n\n지점 화면은 본사보다 한 시간 이르게 표시됩니다. 본사 시작이 12월 1일 0시 50분이면 지점 시작은 11월 30일 23시 50분입니다. 회의 길이는 80분이므로 지점 종료는 12월 1일 1시 10분입니다."
+    },
+    {
+      "job": [
+        "selector",
+        "haiku",
+        "before"
+      ],
+      "input": "cd6006202eb9beeef0b49230ef20997e637577fb181b758dd1b919ad82dd743f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. A, C, D**\n\n선택값 [1, 0, 1, 1, 0]을 데이터 A~E와 짝지으면 A-1, B-0, C-1, D-1, E-0이 됩니다. 글에서 선택값 1은 결과에 포함되고 0은 건너뛰므로 A, C, D가 남습니다."
+    },
+    {
+      "job": [
+        "stockchange",
+        "haiku",
+        "before"
+      ],
+      "input": "8d42f1e4cd13b3afe53ba1cba95c2392fd6df84625e08e07c3c3e61622362258",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (16과 19)**\n\n셋째 요청은 옵션이 없어서 기본 동작대로 변경 직전 문서를 반환합니다. 이때 재고는 둘째 요청 뒤의 16이므로 응답 재고는 16입니다. 그 뒤 `$inc: 3`이 적용되어 실제 저장 재고는 16에서 19가 됩니다."
+    }
+  ]
+}

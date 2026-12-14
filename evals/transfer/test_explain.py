@@ -118,7 +118,7 @@ class Reading(unittest.TestCase):
         # 배포한 JSON만으로도 판정을 재현한다. 지침 해시는 Git에서 verify로 검사한다.
         study = runpy.run_path(str(STUDY / "run.py"))
         seen = set()
-        for number in (*range(70, 77), 78, 88, 89):
+        for number in (*range(70, 77), 78, 88, 89, 90):
             with self.subTest(number=number):
                 (folder,) = STUDY.parent.glob(f"it{number}-*")
                 study["select_study"](number)
@@ -144,7 +144,22 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24, 83: 24, 84: 24, 85: 24, 86: 24, 87: 24, 88: 24, 89: 24}
+        sample_sizes = {
+            76: 8,
+            77: 16,
+            78: 20,
+            79: 20,
+            80: 20,
+            81: 24,
+            82: 24,
+            83: 24,
+            84: 24,
+            85: 24,
+            86: 24,
+            87: 24,
+            88: 24,
+            89: 24,
+        }
         for number, size in sample_sizes.items():
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
@@ -209,6 +224,45 @@ class Reading(unittest.TestCase):
         self.assertEqual(list(run["jobs"]()), list(RUN["jobs"]()))
         self.assertEqual(run["sheet"]([]), RUN["sheet"]([]))
 
+    def test_explicit_reference_is_only_for_new_explanations(self):
+        study = runpy.run_path(str(STUDY / "run.py"))
+        study["select_study"](90)
+        with patch.dict(
+            study["inputs"].__globals__,
+            {
+                "package": lambda _: {},
+                "instructions": lambda: "상시 지침",
+            },
+        ):
+            named = [
+                job
+                for job in study["jobs"]()
+                if study["inputs"](job)[1].startswith(study["NAMED"])
+            ]
+            self.assertEqual(len(named), 40)
+            self.assertTrue(all(job[0] == "skill" for job in named))
+            study["select_study"](89)
+            for job in study["jobs"]():
+                self.assertTrue(study["inputs"](job)[1].startswith(study["PREFIX"]))
+
+    def test_explicit_reference_rejects_edits_to_other_skill_files(self):
+        study = runpy.run_path(str(STUDY / "run.py"))
+        study["select_study"](90)
+        verify = study["verify_registration"]
+        with (
+            patch.dict(
+                verify.__globals__,
+                {
+                    "package": lambda rev: {
+                        "references/explain.md": rev,
+                        "SKILL.md": rev,
+                    }
+                },
+            ),
+            self.assertRaisesRegex(ValueError, "설명 파일만"),
+        ):
+            verify()
+
     def test_first_choice_does_not_count_as_a_number_only_response(self):
         records = RUN["load"](STUDY / "probe.json")["rows"]
         rows = RUN["load"](STUDY / "data.json")["rows"]
@@ -259,6 +313,16 @@ class Reading(unittest.TestCase):
         after["wrong_route"] += 1
         self.assertFalse(RUN["thresholds"](totals)["route"])
 
+        study = runpy.run_path(str(STUDY / "run.py"))
+        study["select_study"](90)
+        after["wrong_route"] = 0
+        after["explain"] = 20
+        self.assertFalse(study["thresholds"](totals)["route"])
+        totals["skill-before"]["explain"] = 20
+        self.assertTrue(study["thresholds"](totals)["route"])
+        totals["reminder-after"]["wrong_route"] = 1
+        self.assertFalse(study["thresholds"](totals)["route"])
+
     def test_published_first_pair_keeps_the_model_text(self):
         for study, case in [
             (STUDY, "ru"),
@@ -271,6 +335,7 @@ class Reading(unittest.TestCase):
             (STUDY.parent / "it78-target", "range"),
             (STUDY.parent / "it88-subject", "update"),
             (STUDY.parent / "it89-preserve", "returning"),
+            (STUDY.parent / "it90-reference", "stockchange"),
         ]:
             rows = RUN["load"](study / "data.json")["rows"]
             result = (study / "RESULTS.md").read_text()
@@ -314,13 +379,39 @@ class Reading(unittest.TestCase):
         report = (folder / "response.md").read_text()
         readme = (repo / "README.md").read_text()
         self.assertEqual(report.count(first["request"]), 1)
-        self.assertEqual(readme.count(second["request"]), 1)
+        named = RUN["NAMED"] + second["request"].removeprefix(RUN["PREFIX"])
+        self.assertEqual(readme.count(named), 1)
         for trial in records["trials"]:
             for alias, row in zip(("haiku", "sonnet"), trial["answers"], strict=True):
                 self.assertEqual(row["job"], ["ledger", alias])
                 self.assertTrue(row["active"] and row["body"])
                 self.assertIn("references/explain.md", row["read"])
                 self.assertEqual(row["retries"], 0)
+                quote = "\n".join(
+                    ("> " + line).rstrip() for line in row["text"].splitlines()
+                )
+                self.assertIn(quote, report)
+
+    def test_named_explanation_request_and_four_answers(self):
+        folder = STUDY.parent / "it90-reference"
+        ledger = RUN["load"](folder / "ledger.json")
+        original, named = ledger["trials"]
+        prior = RUN["load"](STUDY.parents[2] / "examples/read-committed/answers.json")
+        self.assertEqual(original["request"], prior["trials"][1]["request"])
+        self.assertEqual(
+            named["request"],
+            RUN["NAMED"] + original["request"].removeprefix(RUN["PREFIX"]),
+        )
+        self.assertEqual(ledger["skill"], RUN["STUDIES"][90][1])
+        report = (folder / "ledger.md").read_text()
+        for trial in ledger["trials"]:
+            self.assertEqual(report.count(trial["request"]), 1)
+            for alias, row in zip(RUN["MODELS"], trial["answers"], strict=True):
+                self.assertEqual(row["job"], ["ledger", alias])
+                self.assertTrue(row["active"] and row["body"])
+                self.assertEqual(row["retries"], 0)
+                expected = ["references/explain.md"] if trial is named else []
+                self.assertEqual(row["read"], expected)
                 quote = "\n".join(
                     ("> " + line).rstrip() for line in row["text"].splitlines()
                 )
@@ -342,8 +433,8 @@ class Reading(unittest.TestCase):
             ),
             named["request"],
         )
-        readme = (STUDY.parents[2] / "README.md").read_text()
-        self.assertIn(ledger["request"], readme)
+        requests = (STUDY.parent / "it90-reference/ledger.md").read_text()
+        self.assertIn(ledger["request"], requests)
         report = (folder / "RESULTS.md").read_text()
         for sample in (verify, named):
             self.assertIn("> " + sample["request"].splitlines()[-1], report)

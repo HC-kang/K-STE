@@ -40,7 +40,15 @@ npx skills add HC-kang/K-STE --skill k-ste --agent claude-code --global --yes
 k-ste 스킬의 references/explain.md를 먼저 읽고 아래 요청에 답해 줘.
 ```
 
-그 아래에 독자가 본 현상과 알고 싶은 점, 근거 자료를 붙인다. [73차의 추가 시험](../evals/results/it73-first/RESULTS.md)에서는 Haiku에 같은 다섯 질문을 두 방식으로 보냈다. 첫 줄에 파일 이름을 넣을 때와 생략할 때 모두 다섯 번씩 읽었다. 파일을 열었다는 사실만으로 정확한 답변을 보장할 수는 없다. [기존 글을 다듬을 때](../README.md#기존-문단-다듬기)는 원문과 원문에서 유지할 범위를 준다.
+그 아래에 독자가 본 현상과 알고 싶은 점, 근거 자료를 붙인다. [이체 예제](../evals/results/it90-reference/ledger.md)에서는 파일 이름을 지정했을 때만 두 모델이 설명 파일을 읽었다. [다른 판의 스킬](../evals/results/it73-first/RESULTS.md)에서 Haiku는 이름을 생략해도 다섯 번 모두 읽었다. 파일을 읽어도 답변에 오류가 남을 수 있다.
+
+스킬을 설치하고 매번 파일 이름을 쓰고 싶지 않다면 `AGENTS.md`나 `CLAUDE.md`의 [기본 짧은판](../prompts/system-prompt.md#짧은판) 뒤에 아래 문장을 붙일 수 있다.
+
+```text
+자료로 새 기술 설명을 쓸 때는 k-ste 스킬의 `references/explain.md`를 읽는다. 표현에 따라 조건이나 범위가 달라질 때는 같은 스킬의 `references/meaning.md`를 참고한다.
+```
+
+[기존 글을 다듬을 때](../README.md#기존-문단-다듬기)는 원문과 원문에서 유지할 범위를 준다.
 
 ## 설치 위치와 파일 확인하기
 

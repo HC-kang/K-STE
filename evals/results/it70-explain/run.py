@@ -1,4 +1,4 @@
-"""70-89차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-90차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -17,6 +17,7 @@ ROOT = HERE.parents[2]
 REVS = {"before": "1793bbe5"}
 MODELS = ("haiku", "sonnet")
 PREFIX = "k-ste 스킬을 사용해 아래 요청에 답해 줘.\n"
+NAMED = "k-ste 스킬의 references/explain.md를 먼저 읽고 아래 요청에 답해 줘.\n"
 ROUTE = (
     "자료로 새 기술 설명을 쓸 때는 k-ste 스킬의 `references/explain.md`를 읽는다. "
     "표현에 따라 조건이나 범위가 달라질 때는 같은 스킬의 `references/meaning.md`를 참고한다."
@@ -56,14 +57,16 @@ STUDIES = {
     87: ("body", "f74159e8", None),
     88: ("subject", "127e7363", ("count", "counter")),
     89: ("preserve", "0af4b0b9", ("count", "counter")),
+    90: ("reference", "eb573466", ("count", "counter")),
 }
 EXTRA = {76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89}
 
 
 def select_study(number, *, extra=False):
     """시험별 후보판, 자료, 가린 번호를 선택한다."""
-    global HERE, CASES, SALT, REMINDER
+    global HERE, CASES, SALT, REMINDER, DIRECT
     name, rev, topics = STUDIES[number]
+    DIRECT = number == 90
     if not extra and topics is None:
         raise ValueError(f"{number}차는 별도 PR만 검수했다.")
     if extra and number not in EXTRA:
@@ -128,7 +131,11 @@ def request(case):
 def inputs(job):
     setup, name, alias, arm = job
     extra = instructions() if setup == "reminder" else ""
-    return alias, request(CASES[name]), package(REVS[arm]), extra
+    case = CASES[name]
+    prompt = request(case)
+    if DIRECT and setup == "skill" and "need" in case:
+        prompt = NAMED + prompt.removeprefix(PREFIX)
+    return alias, prompt, package(REVS[arm]), extra
 
 
 def trace(events, root, files):
@@ -461,6 +468,12 @@ def thresholds(totals):
         and not after["wrong_route"]
         and after["rewrite"] >= before["rewrite"]
     )
+    if DIRECT:
+        route = (
+            before["explain"] == after["explain"] == 20
+            and not any(row["wrong_route"] for row in totals.values())
+            and after["rewrite"] >= before["rewrite"]
+        )
     stable = all(after[k] <= before[k] for k in ("AG", "M", "X", "R")) and all(
         current[k] <= prior[k] for k in ("AG", "R")
     )
@@ -513,6 +526,12 @@ def output(folder, rows, result, probe_count, check):
 
 def verify_registration():
     """요청에 보내지 않은 정답과 검수 기준도 후보 커밋과 대조한다."""
+    if DIRECT:
+        old, new = (package(rev) for rev in REVS.values())
+        if {k for k in old.keys() | new.keys() if old.get(k) != new.get(k)} != {
+            "references/explain.md"
+        }:
+            raise ValueError("설명 파일만 바뀐 후보가 아니다.")
     extra = HERE.name == "extra"
     study = HERE.parent if extra else HERE
     for name in ("PREREG.md", "pr.json" if extra else "cases.json"):
@@ -578,6 +597,7 @@ def main():
                 report(HERE, rows_for(HERE), check=True)
         verify_examples(ROOT / "examples/read-committed/answers.json")
         verify_examples(RESULTS / "it85-retain/memo.json")
+        verify_examples(RESULTS / "it90-reference/ledger.json")
         return
     if args.extra:
         if args.action == "probe":
@@ -590,6 +610,8 @@ def main():
             parser.error("외부 실행은 --dir로 실험 폴더를 지정한다.")
         args.dir = HERE
     if args.action == "collect":
+        if DIRECT:
+            verify_registration()
         collect(args.dir)
         return
     if args.action == "verify":

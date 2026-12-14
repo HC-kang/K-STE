@@ -258,3 +258,5 @@ MongoDB와 Azure Cosmos DB for NoSQL은 모두 유효 기간(TTL)이 지난 데�
 [69차](../evals/results/it69-references/RESULTS.md)에서는 만료 예시와 표현 세 개를 추가한 참고 자료를 검수했다. 근거와 관련성에서 두 편이 탈락해 설치판의 참고 자료도 유지했다.
 
 [설치판 비교](../evals/results/NOTES.md#70-89차-설치한-스킬이-독자에게-남긴-계산과-추론)에서는 독자가 직접 읽을 수 있는 값과 관계, 계산하거나 추론할 항목, 글만으로 복원할 수 없는 항목을 나눴다. [이체 사례](../examples/read-committed/README.md)는 용어를 처음 설명할 위치를, [표결 사례](../evals/results/it72-routing/RESULTS.md)는 첫 문장에 쓴 수치 기준을 검수할 때 쓴다.
+
+[90차의 빈 배열 사례](../evals/results/it90-reference/RESULTS.md#두-입력을-맞히고도-놓친-경우)에서는 본문에서 두 경우를 정확히 설명한 뒤 마지막 문장에서만 판단의 범위를 넓혔다. “이 경우뿐이다”라고 쓴 곳에서는 앞에 든 예와 다른 입력에서도 같은 규칙이 성립하는지 대조한다.
