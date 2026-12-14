@@ -26,7 +26,7 @@ def inputs():
     return guide, (first, second + "\n자료 =\n" + facts)
 
 
-def ask(model, prompt):
+def ask(model, prompt, system=SYSTEM):
     with tempfile.TemporaryDirectory() as folder:
         result = subprocess.check_output(
             [
@@ -38,7 +38,7 @@ def ask(model, prompt):
                 "--setting-sources",
                 "",
                 "--system-prompt",
-                SYSTEM,
+                system,
                 "--tools",
                 "",
                 "--strict-mcp-config",

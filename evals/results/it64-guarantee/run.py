@@ -1,4 +1,4 @@
-"""64차와 65차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
+"""64-66차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
 
 import argparse
 import hashlib
@@ -11,15 +11,18 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SPLIT = __name__ == "__main__" and "--split" in sys.argv[1:]
-if SPLIT:
+FLAGS = sys.argv[1:] if __name__ == "__main__" else []
+STUDY = 66 if "--skill" in FLAGS else 65 if "--split" in FLAGS else 64
+if STUDY == 65:
     HERE = HERE.parent / "it65-record"
-REPEATS = 6 if SPLIT else 4
+elif STUDY == 66:
+    HERE = HERE.parent / "it66-k6"
+REPEATS = {64: 4, 65: 6, 66: 5}[STUDY]
 PREVIOUS = HERE.parent / "it62-movies"
 collector = runpy.run_path(str(PREVIOUS / "collect.py"))
 MODELS = collector["MODELS"]
 SYSTEM = collector["SYSTEM"]
-ARMS = ("five", "six")
+ARMS = ("before", "after") if STUDY == 66 else ("five", "six")
 
 
 def load(path):
@@ -37,13 +40,15 @@ def digest(text):
 
 def inputs():
     old = load(PREVIOUS / "data.json")
+    movie, why = old["questions"]
+    questions = {"movie": movie, "why": why}
+    if STUDY == 66:
+        return runpy.run_path(str(HERE / "profile.py"))["inputs"](SYSTEM, questions)
     five = (HERE.parent / "it57-focus/guide.txt").read_text()
     extra = (HERE / "PREREG.md").read_text().split("```text\n", 1)[1].split("\n```", 1)[0]
     if five + "\n" != old["guide"] or "\n" in extra:
         raise ValueError("기존 지침이나 추가한 한 줄이 바뀌었다.")
     guides = {"five": five + "\n", "six": five + extra + "\n\n"}
-    movie, why = old["questions"]
-    questions = {"movie": movie, "why": why}
     for case in load(HERE / "cases.json"):
         questions[case["id"]] = "독자와 질문 = " + case["question"] + "\n자료 =\n" + case["facts"]
     return guides, questions
@@ -55,17 +60,22 @@ def jobs(cli):
         for j, alias in enumerate(MODELS):
             pair = []
             for arm in ARMS if (i + j) % 2 == 0 else ARMS[::-1]:
-                prompt = guides[arm] + questions[case]
+                if STUDY == 66:
+                    system = guides[arm + ("-rewrite" if case.startswith("S") else "")]
+                    prompt = questions[case]
+                else:
+                    system = SYSTEM
+                    prompt = guides[arm] + questions[case]
                 row = {
                     "case": case, "repeat": i + 1 if case == "movie" else 1,
-                    "alias": alias, "arm": arm, "input": digest(cli + SYSTEM + prompt),
+                    "alias": alias, "arm": arm, "input": digest(cli + system + prompt),
                 }
-                pair.append((row, prompt))
+                pair.append((row, prompt, system))
             yield pair
 
 
 def validate(rows, cli):
-    expected = [item for pair in jobs(cli) for item, _ in pair]
+    expected = [item for pair in jobs(cli) for item, _, _ in pair]
     versions = {}
     if len(rows) != len(expected):
         raise ValueError("응답 수가 다르다.")
@@ -84,10 +94,10 @@ def collect(folder):
 
     def run_pair(pair):
         answers = []
-        for fields, prompt in pair:
+        for fields, prompt, system in pair:
             path = folder / "{case}-{repeat}-{alias}-{arm}.json".format(**fields)
             if not path.exists():
-                answer = collector["ask"](fields["alias"], prompt)
+                answer = collector["ask"](fields["alias"], prompt, system)
                 save(path, {**fields, **answer})
             row = load(path)
             if any(row[k] != v for k, v in fields.items()):
@@ -108,7 +118,7 @@ def blind(data):
     rows = data["answers"]
     validate(rows, data["cli"])
     # 같은 답변이 여러 번 나와도 각 글의 번호는 고유해야 한다.
-    order = sorted(range(len(rows)), key=lambda i: digest(f"it{65 if SPLIT else 64}/{i}"))
+    order = sorted(range(len(rows)), key=lambda i: digest(f"it{STUDY}/{i}"))
     return {f"B{n:02}": rows[i] for n, i in enumerate(order, 1)}
 
 
@@ -145,7 +155,9 @@ def report(folder):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", action="store_true", help="65차 기록 분리 지침을 쓴다.")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--skill", action="store_true", help="66차의 짧은판과 스킬을 쓴다.")
+    group.add_argument("--split", action="store_true", help="65차 기록 분리 지침을 쓴다.")
     parser.add_argument("command", choices=["collect", "sheet", "report"])
     parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
