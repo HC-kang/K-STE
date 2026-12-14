@@ -30,6 +30,18 @@ npx skills add HC-kang/K-STE --skill k-ste --agent codex claude-code --project -
 npx skills add HC-kang/K-STE --skill k-ste --agent claude-code --global --yes
 ```
 
+## 새 설명을 부탁할 때
+
+[이체 예제의 요청](../README.md#설치한-스킬로-이체-전후의-잔액-설명하기)을 새 대화에 붙인다. 답변에서 두 번 조회한 값이 각각 언제의 잔액인지 찾는다. 900이라는 답만 맞혔다면 돈을 받은 계좌를 먼저 조회했을 때 왜 700이 되는지 같은 설명으로 판단할 수 없다.
+
+스킬이 설명 파일을 읽었는지 확인하려면 에이전트의 도구 기록에서 `references/explain.md`를 연 결과를 찾는다. 파일을 직접 지정할 때는 요청 첫 줄을 아래처럼 쓴다.
+
+```text
+k-ste 스킬의 references/explain.md를 먼저 읽고 아래 요청에 답해 줘.
+```
+
+그 아래에 독자가 본 현상과 알고 싶은 점, 근거 자료를 붙인다. [73차의 추가 시험](../evals/results/it73-first/RESULTS.md)에서는 Haiku에 같은 다섯 질문을 두 방식으로 보냈다. 첫 줄에 파일 이름을 넣을 때와 생략할 때 모두 다섯 번씩 읽었다. 파일을 열었다는 사실만으로 정확한 답변을 보장할 수는 없다. [기존 글을 다듬을 때](../README.md#기존-문단-다듬기)는 원문과 원문에서 유지할 범위를 준다.
+
 ## 설치 위치와 파일 확인하기
 
 프로젝트에 설치했다면 프로젝트 폴더에서 `npx skills list`를 실행한다. 내 계정에 설치했다면 `npx skills list --global`을 실행한다. 목록의 `k-ste` 항목에서 경로, 에이전트, 출처(`HC-kang/K-STE`)를 확인한다.

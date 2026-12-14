@@ -95,6 +95,23 @@ class Archive(unittest.TestCase):
         self.assertEqual(sum(map(len, lengths.values())), 800)
         self.assertEqual(report(self.result), (p.HERE / "TABLES.md").read_text())
 
+    def test_readme_quotes_the_full_and_skipped_views(self):
+        readme = (p.HERE / "README.md").read_text()
+        for mode, size in (("full", 6), ("skip", 3)):
+            text = (p.X15 / f"views/{mode}/full-new/F12.md").read_text()
+            lines = [line for line in text.splitlines() if line]
+            start = lines.index("### 백여울")
+            excerpt = lines[start : start + size]
+            quoted = []
+            for line in excerpt:
+                if line.startswith("### "):
+                    if quoted:
+                        quoted.append(">")
+                    quoted.extend([f"> **{line[4:]}**", ">"])
+                else:
+                    quoted.append(f"> {line}")
+            self.assertIn("\n".join(quoted), readme)
+
     def test_calibration(self):
         calibration = self.result[2]
         self.assertEqual(sum(x.total() for x in calibration.values()), 23 * 4 * 3 * 2)

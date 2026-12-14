@@ -121,7 +121,7 @@ MongoDB 8.0.34에서 두 번 모두 빈 컬렉션으로 시작했다. insertMany
 
 [처음 받은 AI 답변](examples/insert-many/response.md) / [같은 입력에서 가능한 두 결과](examples/insert-many/README.md#같은-입력-두-가지-결과) / [기록만으로는 알 수 없는 저장 순서](examples/insert-many/README.md#interstellar를-오류-뒤에-저장했을까)
 
-자기 자료로 [새 설명을 쓸 때](skills/k-ste/references/explain.md)는 처음 다섯 줄을 그대로 두고 `독자와 질문`, `자료`만 바꾼다. 답변에서 “항상”, “다음에도”가 나온 문장은 이번 기록을 가리고 읽어 본다. [어떤 조건과 규칙이 그 결론을 뒷받침하는지](docs/standard.md#k6-이번-결과와-다음-실행) 설명할 수 있어야 한다.
+자기 자료를 쓸 때는 [처음 다섯 줄](skills/k-ste/references/explain.md#복사해서-쓰는-지침)을 그대로 두고 `독자와 질문`, `자료`만 바꾼다. 답변에서 “항상”, “다음에도”가 나온 문장은 이번 기록을 가리고 읽어 본다. [어떤 조건과 규칙이 그 결론을 뒷받침하는지](docs/standard.md#k6-이번-결과와-다음-실행) 설명할 수 있어야 한다.
 
 ### 다섯 줄 지침의 효과와 한계
 
@@ -130,6 +130,33 @@ Claude Haiku와 Sonnet에 영화 예제의 질문 두 개를 각각 보냈다. �
 재실행 결과를 묻자 두 모델의 답이 갈렸다. Sonnet은 두 답변 모두 13번 영화가 바뀔 수 있는 이유를 설명했다. Haiku는 두 답변 모두 같은 영화가 남는다고 먼저 단정했다. 지침을 뺀 답변에서만 뒤늦게 예외를 언급했다.
 
 [두 모델의 답변 여덟 편 비교](examples/insert-many/compare.md) / [시험 조건과 검수 기록](evals/results/it62-movies/RESULTS.md)
+
+### 설치한 스킬로 이체 전후의 잔액 설명하기
+
+두 계좌의 합은 이체 전에도 800이고 이체 후에도 800이다. 그런데 PostgreSQL에서 계좌별로 잔액을 읽어 더하니 900이 나왔다. 이체의 절반만 저장된 걸까?
+
+출금과 입금은 함께 확정됐다. 다만 돈을 보낸 Alice의 잔액은 이체 전에 읽었고, 받은 Bob의 잔액은 이체 후에 읽었다. 그러면 보낸 100이 Alice의 잔액 500에도, Bob의 잔액 400에도 들어 있다. 100을 두 번 센 셈이다.
+
+<details>
+<summary>설치한 스킬에 보낸 요청 펼치기</summary>
+
+[스킬을 설치](#설치)한 뒤 새 대화에 복사한다.
+
+```text
+k-ste 스킬을 사용해 아래 요청에 답해 줘.
+PostgreSQL에서 두 계좌 사이에 100을 한 번 이체했어. 이체 전후에 두 계좌를 한 번에 합산한 값은 각각 800인데, 두 번 조회한 잔액을 더하니 900이야. 트랜잭션을 처음 쓰는 동료가 이체의 절반만 저장된 거냐고 묻는데 왜 차이가 나는지 설명해 줘.
+
+자료
+처음에 Alice의 잔액은 500, Bob의 잔액은 300이다. 다른 입출금은 없다. 조회용 트랜잭션에서 Alice의 잔액을 먼저 읽었다. 그 뒤 별도 트랜잭션이 Alice에게서 100을 빼고 Bob에게 100을 더한 변경 두 개를 함께 확정했다. 이체가 확정된 뒤 Bob의 잔액을 읽었다. 두 잔액은 같은 조회용 트랜잭션에서 읽었다. 이 조회에 쓴 Read Committed에서는 각 SELECT가 시작할 때까지 확정된 값을 읽는다. 두 계좌의 이름은 서로 다르다.
+```
+
+</details>
+
+이체 방향은 그대로 두고 Bob부터 조회했더니 합이 700이었다. Bob의 300에는 아직 100이 들어오지 않았고 Alice의 400에서는 이미 100이 빠졌기 때문이다.
+
+두 번의 조회는 같은 트랜잭션에서 했다. 이때 쓴 `Read Committed`에서는 조회문마다 읽는 시점이 달라질 수 있다. [처음 받은 답변](examples/read-committed/response.md) 중 하나는 합계가 900인 이유를 맞히고도 두 조회를 서로 다른 트랜잭션에서 했다고 썼다. 위 요청에는 두 조회를 어디에서 했는지 명시했다.
+
+[요청을 바꾸기 전후의 답변 네 편](examples/read-committed/response.md) / [조회 순서와 설정을 바꾼 세 번의 실행](examples/read-committed/README.md)
 
 ### 기존 문단 다듬기
 
@@ -156,7 +183,7 @@ npx skills add HC-kang/K-STE
 
 선택 화면이 생략되거나 설치한 위치를 모르면 [설치 위치와 파일 확인하기](docs/install.md#설치-위치와-파일-확인하기)를 본다. [설치 명령에서 대상과 범위를 지정](docs/install.md)해도 된다.
 
-설치 후 새 대화에서 스킬을 직접 부르려면 [Codex](https://developers.openai.com/codex/skills)에서는 요청 앞에 `$k-ste`를, [Claude Code](https://code.claude.com/docs/en/skills)에서는 `/k-ste`를 붙인다.
+설치 후 새 대화에서 스킬을 직접 부르려면 [Codex](https://developers.openai.com/codex/skills)에서는 요청 앞에 `$k-ste`를, [Claude Code](https://code.claude.com/docs/en/skills)에서는 `/k-ste`를 붙인다. [새 설명을 부탁할 때](docs/install.md#새-설명을-부탁할-때)는 어떤 파일을 읽었는지도 확인할 수 있다.
 
 ### 매번 적용하려면
 

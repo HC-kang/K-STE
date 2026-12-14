@@ -1,6 +1,6 @@
 # 기술 설명용 짧은판
 
-스킬을 불러오지 않는 대화에서 기술 설명을 자주 쓸 때 쓰는 선택 지침이다. 두 주석 사이의 1,470자만 복사한다. 한 편만 쓸 때는 [다섯 줄 지침](../skills/k-ste/references/explain.md)이 더 간단하다.
+스킬을 불러오지 않는 대화에서 기술 설명을 자주 쓸 때 쓰는 선택 지침이다. 두 주석 사이의 1,470자만 복사한다. 한 편만 쓸 때는 [다섯 줄 지침](../skills/k-ste/references/explain.md#복사해서-쓰는-지침)이 더 간단하다.
 
 [단독 비교](../evals/results/it59-contrast/RESULTS.md)에서 결론과 근거를 함께 지킨 글이 25편에서 28편으로 늘었다. [기존 스킬과 함께 넣은 비교](../evals/results/it61-install/RESULTS.md)에서는 개선을 확인하지 못했다. 스킬과 함께 쓸 때는 [기본 짧은판](system-prompt.md)을 쓴다.
 
