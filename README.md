@@ -105,17 +105,25 @@ MongoDB 8.0.34에서 두 번 모두 빈 컬렉션으로 시작했다. insertMany
 
 ### 저장 편수는 같아도 영화는 달라질 수 있다
 
-빈 컬렉션에 같은 세 편만 다시 넣고 중복 키 외에 다른 오류는 없다고 하자. 기본 설정에서는 입력 순서대로 저장하다가 두 번째 영화에서 멈추므로 이번에도 Inception만 남는다.
+[Claude Haiku의 답변](examples/insert-many/compare.md#1-haiku)은 중복 키 오류가 다시 난다는 사실에서 다음에도 같은 영화가 남는다는 결론을 끌어냈다. 아래에 답변의 첫 두 문단을 그대로 싣고 [실행 기록](examples/insert-many/README.md#실행-결과)과 저장 규칙에 맞게 고쳤다.
 
-`ordered: false`에서는 “다음에도 두 편이 남는다”와 “다음에도 같은 두 편이 남는다”의 차이가 중요하다. 오류가 나도 MongoDB는 나머지 문서의 저장을 계속 시도한다. 14번을 혼자 쓰는 Interstellar와 13번을 먼저 쓰는 영화 한 편이 남는다.
+**실제 답변에서 틀린 부분**
 
-[이번 실행](examples/insert-many/README.md#실행-결과)에서는 Inception이 13번을 먼저 썼다. 하지만 이 설정에서 MongoDB는 입력 순서를 보장하지 않는다. 다음에 The Dark Knight가 13번을 먼저 쓰면 Inception에서 중복 키 오류가 난다. 저장 편수는 같아도 영화 한 편이 바뀐다.
+> **답:** 같은 입력을 빈 컬렉션에서 다시 실행하면 결과는 같습니다. `ordered: true`는 Inception만, `ordered: false`는 Inception과 Interstellar가 남습니다.
+>
+> **이유:** Inception과 The Dark Knight의 `_id`가 모두 13입니다. 같은 컬렉션에서 같은 `_id`를 두 번 쓰면 11000 오류가 나므로, The Dark Knight는 두 실행 모두 저장에 실패합니다. 이 충돌은 입력 자체에 있으므로 다시 실행해도 바뀌지 않습니다.
+
+**기록과 규칙을 대조해 고친 글**
+
+> **답** 빈 컬렉션에 같은 세 편만 다시 넣고 중복 키 외에 다른 오류가 없다면, 기본 설정에서는 Inception만 남습니다. `ordered: false`에서는 이번처럼 두 편이 남지만 13번으로 저장되는 영화는 달라질 수 있습니다.
+>
+> **이유** 기본 설정에서는 입력 순서대로 저장하다가 The Dark Knight에서 첫 오류가 나면 멈춥니다. `ordered: false`에서는 오류가 나도 나머지 문서의 저장을 계속 시도하므로 14번을 혼자 쓰는 Interstellar가 남습니다. 이 설정에서는 입력 순서를 보장하지 않습니다. 이번에는 Inception이 13번을 먼저 썼지만, 다음에 The Dark Knight가 먼저 쓰면 Inception에서 중복 키 오류가 납니다.
 
 [처음 받은 AI 답변](examples/insert-many/response.md) / [같은 입력에서 가능한 두 결과](examples/insert-many/README.md#같은-입력이면-같은-영화가-남을까) / [기록만으로는 알 수 없는 저장 순서](examples/insert-many/README.md#interstellar를-오류-뒤에-저장했을까)
 
 자기 자료로 [새 설명을 쓸 때](skills/k-ste/references/explain.md)는 처음 다섯 줄을 그대로 두고 `독자와 질문`, `자료`만 바꾼다. 답변에서 “항상”, “다음에도”가 나온 문장은 이번 기록을 가리고 읽어 본다. [어떤 조건과 규칙이 그 결론을 뒷받침하는지](docs/standard.md#k6-이번-결과와-다음-실행) 설명할 수 있어야 한다.
 
-### 다섯 줄로 고친 점과 놓친 점
+### 다섯 줄 지침의 효과와 한계
 
 Claude Haiku와 Sonnet에 영화 예제의 질문 두 개를 각각 보냈다. 같은 모델에 같은 질문과 자료를 주고 처음 다섯 줄만 넣거나 뺐다. 지침을 뺀 답변 네 편은 모두 문서 번호를 바꾸는 방법까지 제안했다. 지침을 넣은 네 편은 독자가 묻지 않은 저장 방법을 덧붙이지 않았다.
 

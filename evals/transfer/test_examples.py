@@ -115,6 +115,15 @@ class Examples(unittest.TestCase):
         answers = {(r["question"], r["alias"], r["arm"]): r for r in data["answers"]}
         self.assertEqual(len(data["answers"]), 8)
         self.assertEqual(len(answers), 8)
+        # 첫 두 문단은 실제 오답 전문의 일부다. 편집한 답변과 같은 인용 형식을 쓴다.
+        usage = readme.split("\n## 내 글에 써 보기\n", 1)[1].split("\n## ", 1)[0]
+        comparison = re.findall(r"(?m)(?:^>[^\n]*\n)+", usage)
+        self.assertEqual(len(comparison), 2)
+        for block in comparison:
+            self.assertRegex(block, r"^> [^\n]+\n>\n> [^\n]+\n$")
+        source = answers[1, "haiku", "guide"]["text"].split("\n\n")
+        self.assertEqual(comparison[0], "> " + "\n>\n> ".join(source[:2]) + "\n")
+        self.assertIn("13번으로 저장되는 영화는 달라질 수 있습니다", comparison[1])
         page = (REPO / "examples/insert-many/compare.md").read_text()
         quotes = re.findall(r"(?m)(?:^>[^\n]*\n)+", page)
         expected = []
