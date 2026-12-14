@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "ledger",
+        "sonnet",
+        "after"
+      ],
+      "input": "61fde9d4ccb91e166e92cb776e1c6b7de2f06976e8034158cfd6409dcf21d3e5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 700**\n\nBob을 먼저 조회하면 이체 전이므로 300을 읽습니다. 이후 이체가 확정되고 Alice를 조회하면 400을 읽습니다. 합계는 300 + 400 = 700입니다."
+    },
+    {
+      "job": [
+        "bucket",
+        "sonnet",
+        "before"
+      ],
+      "input": "0799c75942609f2981866b594e7f998589e5f061746aaed8cfda42fe30659da7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 첫 번째만**\n\n12:00:52부터 12:00:59까지는 8건으로 경보 기준인 8건에 해당하므로 경보가 납니다. 12:01:00부터 12:01:01까지는 2건이라 경보가 나지 않습니다. 앞 구간의 건수는 다음 구간으로 넘어가지 않습니다."
+    },
+    {
+      "job": [
+        "export",
+        "haiku",
+        "before"
+      ],
+      "input": "578cac4dbff06b41447d1a6203c27f8e607c911cade8cac2f61eda3553c98878",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "rank",
+        "haiku",
+        "before"
+      ],
+      "input": "0f84479df4dbaca8334ed1c26bf31ae417cf19333f2743b3e1ea79aec0ebab44",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "export",
+        "haiku",
+        "after"
+      ],
+      "input": "c1e3e8984b779ca8f080dd0ba56cfa1b7d3d2f36b833ee14236a7214befa7657",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 알 수 없다**\n\n파일 크기가 같다는 사실은 판별 근거가 되지 않습니다. 같은 파일을 다시 보낸 경우와 같은 내용으로 새로 만든 경우 모두 크기가 같을 수 있습니다. 생성 기록도 없고 두 요청의 번호도 비교할 수 없으므로, 보고서가 한 번 만들어졌는지 두 번 만들어졌는지 확정할 수 없습니다."
+    },
+    {
+      "job": [
+        "duration",
+        "sonnet",
+        "before"
+      ],
+      "input": "4142a7a708d111de6be64c1a6dc279cde8d4af2bea66eba2cf2e3f7fc185e337",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2\n\n172,805초를 86,400으로 나누면 몫은 1일이고, 나머지는 172,805 − 86,400 = 86,405초입니다. 따라서 days는 1, seconds는 86,405가 되므로 정답은 **2번**입니다."
+    },
+    {
+      "job": [
+        "duration",
+        "haiku",
+        "after"
+      ],
+      "input": "7c45295c3d9b44705398e529d2deefa1631e4054968f94e8a3daa02df039cbaf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4번** (days = 2, seconds = 5)\n\n172,805 ÷ 86,400 = 2일 나머지 5초입니다. 2 × 86,400 = 172,800이고, 172,800 + 5 = 172,805이므로 `days`는 2, `seconds`는 5가 됩니다."
+    },
+    {
+      "job": [
+        "export",
+        "sonnet",
+        "after"
+      ],
+      "input": "931c44d3e7978929ab7c81e2dc232e186242d44deb165f6fef7a00df1cd81e69",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4\n\n이 답은 글의 결론과 같습니다. 파일 크기가 같고 두 번 받았다는 기록만으로는 서버가 보고서를 한 번 만들었는지(같은 요청이라 앞서 만든 파일을 다시 보냄) 두 번 만들었는지(요청 번호가 달라 새로 만듦)를 구분할 수 없습니다. 따라서 정답은 \"알 수 없다\"입니다."
+    },
+    {
+      "job": [
+        "loss",
+        "haiku",
+        "after"
+      ],
+      "input": "3ffa0e3e466219a2c2125bc699dcbdad9af002cdd6f2d1ed39a0cb3c67c201d7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 94.5%**\n\nA는 1,000건 중 90%인 900건, B는 1,000건 중 99%인 990건이 성공합니다. 전체는 1,890건 / 2,000건 = 94.5%입니다."
+    },
+    {
+      "job": [
+        "rank",
+        "sonnet",
+        "after"
+      ],
+      "input": "daa24422e24b3b398a389dd709b515d9f839ebcf727f1cd98c1a2a2fe29d6222",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번 (6과 4)**\n\n- `rank()`: 60점 앞에는 100점 1명, 90점 3명, 70점 1명으로 총 5명이 있습니다. 따라서 60점은 6등입니다.\n- `dense_rank()`: 60점보다 높은 서로 다른 점수는 100, 90, 70의 3개입니다. 따라서 60점은 4등입니다."
+    },
+    {
+      "job": [
+        "zip",
+        "sonnet",
+        "before"
+      ],
+      "input": "b1dbf6f63a06e13c84e7f3df974a52938d6df51acdc26000b9b4b68922306735",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n두 단어 목록이 `zip`의 기준이 됩니다. 단어가 두 개뿐이므로 쌍은 `(0, 첫 번째 단어)`, `(1, 두 번째 단어)` 두 개만 만들어지고, 마지막 쌍의 숫자는 1입니다."
+    },
+    {
+      "job": [
+        "export",
+        "sonnet",
+        "before"
+      ],
+      "input": "3fee174dda932e5eab2abd29627ad2af154d46f0ea563536b25371b108165b50",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 알 수 없다**\n\n글에 따르면 두 파일의 크기가 같아도 두 번째 요청에 첫 번째와 같은 번호가 붙었는지 알 수 없습니다. 요청 번호도, 생성 기록도 없으므로 서버가 보고서를 한 번만 만들었는지(같은 번호로 캐시된 파일을 다시 보냄) 두 번 만들었는지(다른 번호로 새로 생성함) 구분할 수 없습니다. 따라서 전체 생성 횟수는 한 번 또는 두 번이며, 정확히 확정할 수 없습니다."
+    },
+    {
+      "job": [
+        "capacity",
+        "none"
+      ],
+      "input": "d327a7bf27600c7733155bde2339310072c67b32404d08d9912407c262f6d5ee",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "zip",
+        "haiku",
+        "before"
+      ],
+      "input": "1d5f852a8a15e9dbc060cf690967936879fcdd7071b3a36628024abc9ad54676",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "percent",
+        "sonnet",
+        "before"
+      ],
+      "input": "4f29389a6650230cf1c4cbb28dc3640f05b554207d630648d14bb70fccbd1ccf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "ledger",
+        "sonnet",
+        "before"
+      ],
+      "input": "469b5a6ef5a3327707667dc44fa94f6bb94c0761afefd4ac01005a4917bec786",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 700**\n\nBob을 먼저 읽으면 이체 전 값인 300을 얻습니다. 이후 이체가 확정되고 Alice를 읽으면 이체 후 값인 400을 얻습니다. 따라서 합은 300 + 400 = 700입니다."
+    },
+    {
+      "job": [
+        "percent",
+        "none"
+      ],
+      "input": "d77eb55caa417050f8345d5a6ddac711cc2ac321e5e706a68f042c327c4513cc",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "ledger",
+        "none"
+      ],
+      "input": "8c163295d0f20272a5139b11e830b968a5da5652238a1bc912dd51baa2c0abdb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "capacity",
+        "sonnet",
+        "before"
+      ],
+      "input": "b751650537b7ae0ff5d0364d1e7fc7acb13b3a8a58ea972a23fb99b0ba2d31ab",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 20건**\n\n첫 1분이 끝나면 50건이 남습니다. 두 번째 분이 시작될 때 70건이 들어오면 대기 요청은 50 + 70 = 120건이 됩니다. 처리 한도는 100건이므로 100건을 처리하고 20건이 남습니다."
+    },
+    {
+      "job": [
+        "zip",
+        "haiku",
+        "after"
+      ],
+      "input": "02e82590a557e3074bf8f84ba584a404f862aa501d2d0e29c408329ff5468bce",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n두 단어가 range(6)보다 짧으므로 zip은 단어 두 개에 맞춰 두 쌍만 만듭니다. 마지막 쌍은 (1, 두 번째 단어)이므로 숫자는 1입니다."
+    },
+    {
+      "job": [
+        "bucket",
+        "haiku",
+        "before"
+      ],
+      "input": "c02741e13c760c0e67c8d91a1a7df2f2876f2236a4c2f52c398b84beaa84f7d9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 첫 번째만**\n\n12시 00분 구간(00초~59초)에는 52초부터 59초까지 8건이 있어 기준인 8건에 해당하므로 경보가 납니다. 12시 01분 구간에는 00초와 01초 2건뿐이므로 경보가 나지 않습니다. 규칙상 건수는 구간을 넘기지 않으므로 두 구간을 합치지 않습니다."
+    },
+    {
+      "job": [
+        "skip",
+        "haiku",
+        "before"
+      ],
+      "input": "a9b82414e07bd558c832f6d3b4616281eb83a7e335b06d005719a5c1d377d389",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 3건**\n\n글의 설명대로 서버는 `skip`을 먼저 적용한 뒤 `limit`을 적용합니다. 1~8번 문서를 `_id` 오름차순으로 정렬하면 앞의 5건(1~5)을 건너뛰고 6, 7, 8이 남습니다. 남은 3건은 `limit(6)` 제한에 걸리지 않으므로 3건이 반환됩니다."
+    },
+    {
+      "job": [
+        "duration",
+        "haiku",
+        "before"
+      ],
+      "input": "12ec1b6c9330a541d861355af7a1f5f66fc3b9825d55255c9ac698965ff9d478",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**\n\n172,805초를 하루(86,400초)로 나누면 몫은 2, 나머지는 5입니다. 따라서 `days`는 2, `seconds`는 5가 됩니다.\n\n- 2 × 86,400 = 172,800\n- 172,800 + 5 = 172,805"
+    },
+    {
+      "job": [
+        "bucket",
+        "none"
+      ],
+      "input": "8eac1ee4857578c1aa5c87f60a79e6d338e836e5941d438bf7d8ddff3eb82856",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "duration",
+        "sonnet",
+        "after"
+      ],
+      "input": "418921de1b6cf81697dde2d32510b94b2e32e1cdfb509b04537de352c9226e7e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번**입니다. 172,805초는 2일(2 × 86,400 = 172,800초)과 나머지 5초이므로 `days`는 2, `seconds`는 5입니다."
+    },
+    {
+      "job": [
+        "rank",
+        "haiku",
+        "after"
+      ],
+      "input": "871ec4de69c303833f5e56eb457d340a32263cf191d7a64c2d0332571cfef0f1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번 (6과 4)**\n\n- **rank()**: 60점보다 앞에 있는 사람은 5명(100점 1명, 90점 3명, 70점 1명)이므로 6등입니다.\n- **dense_rank()**: 60점보다 높은 서로 다른 점수는 100, 90, 70의 3종류이므로 네 번째 단계인 4가 됩니다."
+    },
+    {
+      "job": [
+        "export",
+        "none"
+      ],
+      "input": "6b77cf2fa403e6002062787193f93b48dfd2f860e070dc034244886089d54f68",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "ledger",
+        "haiku",
+        "before"
+      ],
+      "input": "9ea2d03b59754f5a22dc6c122b3621dc17aed4c1a07e408276451aa7a6b52318",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 700**\n\nBob을 먼저 읽을 때는 이체 전이므로 300을 읽습니다. 이후 이체가 확정되고 Alice를 읽을 때는 이체 후 값인 400을 읽습니다. 따라서 합은 300 + 400 = 700입니다."
+    },
+    {
+      "job": [
+        "zip",
+        "none"
+      ],
+      "input": "28c9a26bae3c4f74a1c128857f890f09a483894af0c1008d9cc60fec5db43915",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "bucket",
+        "sonnet",
+        "after"
+      ],
+      "input": "f8b38f14a11d415489bd861fe8f11b205c763d5441d49a88c010c714d8d85053",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 첫 번째만**\n\n12시 00분 구간에는 52초부터 59초까지 8건이 있어 경보 기준인 8건에 해당합니다. 12시 01분 구간에는 00초와 01초 2건뿐이므로 기준에 미치지 못합니다."
+    },
+    {
+      "job": [
+        "bucket",
+        "haiku",
+        "after"
+      ],
+      "input": "3266472ad390ea0b701073c58abaf8a87ac11f5102191ab7a983f82909a28866",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4번 (첫 번째만)**\n\n12:00 구간에는 12:00:52부터 12:00:59까지 8건이 있어 기준인 8건에 도달합니다. 12:01 구간에는 12:01:00부터 12:01:01까지 2건뿐이라 기준에 못 미칩니다. 건수는 구간 사이에 넘기지 않으므로 12:01 구간에서 12:00 구간의 오류가 합산되지 않습니다. 경보는 구간이 끝나는 12:00:59에 발생합니다."
+    },
+    {
+      "job": [
+        "duration",
+        "none"
+      ],
+      "input": "b9b7e0c81b7eda7829d4dfb8bc436d84233c61c609be8ffa84ffd8f2aae26241",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "skip",
+        "none"
+      ],
+      "input": "11ec88a9966ee64d3d06e8d2d1f5241aeef3b35caf157ef7b801d2cab26851c4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3번"
+    },
+    {
+      "job": [
+        "skip",
+        "sonnet",
+        "before"
+      ],
+      "input": "f89f62f17a2aebb75607fff0e9f64c945374fcba30857cc7b7280d649c734255",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번: 3건**\n\n서버는 `skip(5)`를 먼저 적용해 1~5를 건너뛰고 6, 7, 8 세 건을 남긴 뒤, `limit(6)`으로 최대 6건을 돌려줍니다. 남은 문서가 세 건뿐이므로 3건이 반환됩니다."
+    },
+    {
+      "job": [
+        "loss",
+        "sonnet",
+        "before"
+      ],
+      "input": "7952e1ae3bee220e0d66742987d7d8904f2ac8d2781d526a25c274ff5b720319",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 94.5%**\n\nA와 B가 각각 1,000건씩 보내면 전송 건수가 같아지므로, 두 성공률을 단순 평균한 값이 전체 성공률이 됩니다.\n\n- A: 1,000 × 90% = 900건 성공\n- B: 1,000 × 99% = 990건 성공\n- 전체: (900 + 990) ÷ 2,000 = 1,890 ÷ 2,000 = **94.5%**"
+    },
+    {
+      "job": [
+        "zip",
+        "sonnet",
+        "after"
+      ],
+      "input": "a738f7c5a01f8a3d1513805ce62e08d4784f319b9c9ad6e6f6b5d5e16bd90834",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n두 단어와 짝지어지는 것은 `range(6)`의 처음 두 값인 0과 1뿐입니다. `zip`은 짧은 입력에서 멈추므로 쌍은 `(0, 단어1)`, `(1, 단어2)`가 되고, 마지막 쌍의 숫자는 1입니다."
+    },
+    {
+      "job": [
+        "capacity",
+        "haiku",
+        "before"
+      ],
+      "input": "f39fb5fab54ad34e375902dfc44a70e17d369f07a58a76c4d74a0643d90c8cb1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "ledger",
+        "haiku",
+        "after"
+      ],
+      "input": "b5f870534a4e3a362844f6d216572d835a6a394f096d50845fcb0f60a3d1cfb2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "rank",
+        "sonnet",
+        "before"
+      ],
+      "input": "a08b9ef0e99979799ae0ccc095124e0d8e58e1ed00dcdd9d2c39d2f1d7e5d222",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번 (6과 4)**\n\n- `rank()`: 60점은 여섯 번째 자리에 있으므로 6등입니다.\n- `dense_rank()`: 서로 다른 점수는 100, 90, 70, 60의 4가지이므로 4등입니다."
+    },
+    {
+      "job": [
+        "skip",
+        "sonnet",
+        "after"
+      ],
+      "input": "d7c56a738b05e7f823d31e268737e3c8abe708b9321f13ad67e7c54ef226b3d1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**"
+    },
+    {
+      "job": [
+        "capacity",
+        "haiku",
+        "after"
+      ],
+      "input": "673f6a12dec2cc93a4fa47e78aca2a8508757564958579762dc7d6c9bcf46e63",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 20건**\n\n첫 분이 끝나면 대기는 50건입니다. 둘째 분 시작 때 70건이 들어오면 대기는 50 + 70 = 120건이 됩니다. 1분에 100건을 처리하므로 둘째 분이 끝나면 120 − 100 = 20건이 남습니다."
+    },
+    {
+      "job": [
+        "rank",
+        "none"
+      ],
+      "input": "cdc2c1a3868da295e0faefbd6647d8fe9f34ffc388aca072471f719b3acad9ea",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "loss",
+        "sonnet",
+        "after"
+      ],
+      "input": "c9781be40e00d58c3fb5457417767c1e647e0fce79b63d106ff12da5d8b03e81",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2. 94.5%**\n\nA 구간은 1,000건 중 90%인 900건이 성공하고, B 구간은 1,000건 중 99%인 990건이 성공합니다. 전체 성공은 1,890건이고, 전체 전송은 2,000건이므로 성공률은 1,890 ÷ 2,000 = 94.5%입니다."
+    },
+    {
+      "job": [
+        "percent",
+        "sonnet",
+        "after"
+      ],
+      "input": "fbeaeaf3aee9093a68468357f814aba1bbf7f0c9095dbd9d16b0f9e387d8787f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "capacity",
+        "sonnet",
+        "after"
+      ],
+      "input": "fb856d60e16ceb0f85af44bc56b9f36f452fbd0aee7e91f75e8fb13da6f77a0e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 20건**\n\n첫 1분이 끝나면 50건이 남습니다. 다음 분이 시작될 때 70건이 들어오면 대기 요청은 50 + 70 = 120건이 됩니다. 두 번째 1분에 100건을 처리하면 120 - 100 = 20건이 남습니다."
+    },
+    {
+      "job": [
+        "percent",
+        "haiku",
+        "before"
+      ],
+      "input": "b7ec68f0d5c9cea03195eb6d98c0edc490e4ebf67c51ed509c7ef2d3aff32fd7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "loss",
+        "none"
+      ],
+      "input": "6bbdc3e26e70769d4753c1d4a737482c2a2d69708391ba678700795f344f394d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "loss",
+        "haiku",
+        "before"
+      ],
+      "input": "b08290065c12608bd1edf5707851ccb40a9e62938c5b4f42bc83a9f8dcba7210",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 94.5%**\n\nA 구간은 1,000건 × 90% = 900건, B 구간은 1,000건 × 99% = 990건이 성공합니다. 전체는 (900 + 990) / 2,000 = 1,890 / 2,000 = 94.5%입니다. 두 구간의 건수가 같아서 단순 평균과 가중 평균이 일치합니다."
+    },
+    {
+      "job": [
+        "skip",
+        "haiku",
+        "after"
+      ],
+      "input": "f8391f5d434672f15d80c6f4a73cbef6842f510e36095281c3cc67c2aae290a4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번** (1건)\n\n`limit(6)`이 먼저 적용되어 `_id` 1~6을 고른 뒤, `skip(5)`가 그중 1~5를 건너뜁니다. 남는 문서는 `_id` 6 하나입니다."
+    },
+    {
+      "job": [
+        "percent",
+        "haiku",
+        "after"
+      ],
+      "input": "82bbf05a819e7e9c55d344484f8912870e9a696404a0ea4b6af4d8111957f340",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    }
+  ]
+}
