@@ -93,7 +93,7 @@
 
 ## 설치한 스킬의 답변을 검수할 때
 
-70-83차는 스킬이 실제로 읽은 파일, 글의 근거, 새 질문에 대한 답을 나눠 기록한다. 아래 명령은 75차 자료를 쓴다. 차수를 바꾸려면 `--state` 대신 표의 옵션을 쓴다. 이 비교에는 기준 커밋들이 있는 Git 저장소가 필요하다.
+70-84차는 스킬이 실제로 읽은 파일, 글의 근거, 새 질문에 대한 답을 나눠 기록한다. 아래 명령은 75차 자료를 쓴다. 차수를 바꾸려면 `--state` 대신 표의 옵션을 쓴다. 이 비교에는 기준 커밋들이 있는 Git 저장소가 필요하다.
 
 | 시험 | 옵션 |
 |---|---|
@@ -113,6 +113,7 @@
 | [81차. 별도 PR 24편](evals/results/it81-copy/PREREG.md) | `--copy-extra` |
 | [82차. 별도 PR 24편](evals/results/it82-topic/PREREG.md) | `--topic-extra` |
 | [83차. 별도 PR 24편](evals/results/it83-pair/PREREG.md) | `--pair-extra` |
+| [84차. 별도 PR 24편](evals/results/it84-format/PREREG.md) | `--format-extra` |
 
 1. 아래 명령으로 작성 모델과 판을 가린 글을 만든다. `sheet`는 기존 파일을 덮어쓰지 않는다.
 
@@ -154,7 +155,7 @@ git diff --check
 
 이 검사는 도구와 저장한 응답을 검증한다. 새로 쓴 글의 의미가 맞는지, 사람이 이해했는지는 별도로 검증해야 한다.
 
-기준 커밋이 있는 Git 저장소에서는 59-61차 명령의 `report`를 `verify`로 바꾸면 비교에 사용한 지침, 자료, 호출 순서와 사전 등록을 복원해 기록한 해시값과 대조한다. 66차는 `python3 evals/results/it64-guarantee/run.py --skill report`로 집계한다. 70-83차의 원본 답변과 독자 시험, 판정은 아래 명령으로 대조한다. `--all`은 저장한 기록만 읽는다. 한 차수를 고를 때는 `--all` 대신 [시험별 옵션](#설치한-스킬의-답변을-검수할-때)을 쓴다.
+기준 커밋이 있는 Git 저장소에서는 59-61차 명령의 `report`를 `verify`로 바꾸면 비교에 사용한 지침, 자료, 호출 순서와 사전 등록을 복원해 기록한 해시값과 대조한다. 66차는 `python3 evals/results/it64-guarantee/run.py --skill report`로 집계한다. 70-84차의 원본 답변과 독자 시험, 판정은 아래 명령으로 대조한다. `--all`은 저장한 기록만 읽는다. 한 차수를 고를 때는 `--all` 대신 [시험별 옵션](#설치한-스킬의-답변을-검수할-때)을 쓴다.
 
 ```sh
 python3 evals/results/it70-explain/run.py --all verify
@@ -162,7 +163,7 @@ python3 evals/results/it72-routing/recheck.py
 python3 evals/results/it72-routing/recheck.py --direct
 ```
 
-70-83차의 `collect`, `probe`와 `recheck.py --collect`는 외부 모델을 호출한다. 다른 결과와 섞이지 않도록 새 폴더에 저장한다. 예를 들어 75차와 같은 조건으로 다시 측정하려면 Claude Code에 로그인한 환경에서 다음 명령을 쓴다. 별도 PR 시험은 표에 적은 편수만큼 글을 요청하고 `probe`를 실행하지 않는다. 한 번의 설명 시험에서 기본 호출은 글 작성 72건, 독자 응답 50건이다. 73차의 추가 비교인 `recheck.py --direct --collect`는 별도 폴더에서 10건을 호출한다.
+70-84차의 `collect`, `probe`와 `recheck.py --collect`는 외부 모델을 호출한다. 다른 결과와 섞이지 않도록 새 폴더에 저장한다. 예를 들어 75차와 같은 조건으로 다시 측정하려면 Claude Code에 로그인한 환경에서 다음 명령을 쓴다. 별도 PR 시험은 표에 적은 편수만큼 글을 요청하고 `probe`를 실행하지 않는다. 한 번의 설명 시험에서 기본 호출은 글 작성 72건, 독자 응답 50건이다. 73차의 추가 비교인 `recheck.py --direct --collect`는 별도 폴더에서 10건을 호출한다.
 
 ```sh
 work=$(mktemp -d)
