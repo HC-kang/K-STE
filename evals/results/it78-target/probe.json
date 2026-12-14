@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "range",
+        "sonnet",
+        "before"
+      ],
+      "input": "82cb396799f60140a1e73e10513fb345df29476dceb1da5852ca1c59607e4cf8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 둘 다 2, 5, 8\n\n끝값을 9로 바꾸면 2, 5, 8이 두 목록에 모두 들어갑니다. PostgreSQL의 `generate_series(2, 9, 3)`은 끝값 9보다 작거나 같은 수까지 포함하므로 2, 5, 8이 되고, 파이썬의 `range(2, 9, 3)`은 9보다 작은 수까지만 포함하므로 역시 2, 5, 8입니다. 다음 값인 11은 두 경우 모두 범위 밖입니다."
+    },
+    {
+      "job": [
+        "pending",
+        "none"
+      ],
+      "input": "7981f2da02764d5a05bffe5c1da8026faa4a501e9f968572e0e053c3e71cde08",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "weight",
+        "none"
+      ],
+      "input": "2c538d089d0fb0fa4e539a43050c3cb2d01074c378e57073b1f75446b4906a0b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "iter",
+        "none"
+      ],
+      "input": "c5bbcc099326b07012840fcf2f3be841f56f02cf9fb0a8050a4798af64c271ca",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "pending",
+        "haiku",
+        "before"
+      ],
+      "input": "6d2312dd1e8d3a4b608fb21d9c58e784e0179f2c6757fda4ab581cd8c7878d43",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "spare",
+        "sonnet",
+        "after"
+      ],
+      "input": "3749f67a11a95bb4ca245fd09936c9a7c3b2a05af2235e041d6d07bbb4c5323e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (7장과 6장)**\n\n- **따로 인쇄:** 첫 부분 5쪽은 3장(마지막 장 뒷면 빔), 둘째 부분 7쪽은 4장(마지막 장 뒷면 빔). 합계 **7장**\n- **합쳐 인쇄:** 전체 12쪽은 짝수이므로 빈 면 없이 **6장**"
+    },
+    {
+      "job": [
+        "take",
+        "sonnet",
+        "before"
+      ],
+      "input": "0f0591656f8f462dd653176249adb34d3dabf0e4e6d6f706fd5948783589b826",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1. [8,10,12]와 [8]**\n\n- **첫 식** `{$slice:[\"$items\",-3]}`: 배열 끝에서 3개를 가져와 `[8, 10, 12]`입니다.\n- **둘째 식** `{$slice:[\"$items\",-3,1]}`: `-3`은 시작 위치입니다. 끝에서 세 번째 값인 `8`부터 최대 1개를 가져와 `[8]`입니다."
+    },
+    {
+      "job": [
+        "cutoff",
+        "none"
+      ],
+      "input": "f67664bb713cd71b9dd846216f58bb04949c5b82b66811466299205b70e5f841",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "공지 내용이 보이지 않아 정답을 고를 수 없습니다. 공지 원문을 붙여 주시면 번호로 답하겠습니다."
+    },
+    {
+      "job": [
+        "cutoff",
+        "haiku",
+        "before"
+      ],
+      "input": "6bda33e74df9a903a66fac99d4e1694f915d98ae29205dbfb4089cc6e8764368",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**: 수 18시와 목 18시\n\n첫 공지에서 두 신청 모두 수요일 18시였고, 둘째 공지가 추가 신청만 목요일 18시로 연장했습니다. 일반 신청은 수요일 18시가 그대로 유지됩니다."
+    },
+    {
+      "job": [
+        "filter",
+        "haiku",
+        "after"
+      ],
+      "input": "db623796d57864e5d590f885edbb75b013925036f2838d9441d8c4e8a1998833",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 3번** (1건과 120, 1건과 20)\n\n결제한 금액 40인 주문을 미결제로 바꾸면 결제된 주문은 20 하나만 남습니다.\n\n- **쿼리 1**: `COUNT(*)`는 `FILTER (WHERE paid)`로 결제된 주문 1건만 세므로 건수는 1입니다. `SUM(amount)`에는 조건이 없어 전체 20 + 40 + 60 = 120입니다.\n- **쿼리 2**: `WHERE paid`로 행을 먼저 고르므로 결제된 주문 20만 남습니다. 건수는 1, 합계는 20입니다."
+    },
+    {
+      "job": [
+        "spare",
+        "haiku",
+        "after"
+      ],
+      "input": "70e2f117aedf81ef770b74eb0ed851c4ed855949ee46e2a0a9722ac54856e6f0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: 7장과 6장**\n\n- 따로 인쇄: 첫 부분 5쪽은 3장, 둘째 부분 7쪽은 4장이므로 합계 7장입니다.\n- 합쳐 인쇄: 12쪽은 한 장에 두 쪽씩 6장입니다."
+    },
+    {
+      "job": [
+        "iter",
+        "haiku",
+        "after"
+      ],
+      "input": "fc586df713c12780f90b666e9e0e4641545a56d0264d1b04171285c2d451ffb9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "slice",
+        "none"
+      ],
+      "input": "482fff2d5cd2166b61dec5efa33f0510ea042ad28bdff065672bada92348d3b3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "코드가 질문에 포함되어 있지 않아 확실하게 판단할 수 없습니다. 코드를 보내주시면 정확히 확인해 드리겠습니다.\n\n**3**"
+    },
+    {
+      "job": [
+        "pending",
+        "haiku",
+        "after"
+      ],
+      "input": "b30eaf4dcb5073077cc8d3b45b897a55961091789a02a56520fb8eaa124e3654",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 대기와 확정**\n\n글에 따르면 심사 순서상 첫 사람에게만 '확정'이 가고, 나머지에게는 '대기'가 갑니다. '나'를 먼저 심사했으므로 '나'는 '확정', '가'는 '대기'입니다. 질문은 '가'와 '나' 순서이므로 답은 '대기와 확정'입니다."
+    },
+    {
+      "job": [
+        "range",
+        "haiku",
+        "before"
+      ],
+      "input": "f510554a94f027ecb95e7cb22a0faf7848b5c1f9942c5497ed5e36c5e8fd6bdc",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**\n\n두 목록 모두 2, 5, 8입니다. 간격이 3이므로 다음 값인 11은 끝값 9를 넘어서 포함되지 않습니다."
+    },
+    {
+      "job": [
+        "iter",
+        "haiku",
+        "before"
+      ],
+      "input": "91bca8ec900393d3ef71c01792158255be40b8a08cae68681c54fcbdb0964939",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "pending",
+        "sonnet",
+        "after"
+      ],
+      "input": "091170fd1a934ce1b600a077a70ce511fa7b7677f4a59b76dcdb9084a3aa3e30",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번**\n\n'나'가 먼저 심사되었으므로 표에 따라 '가'는 **대기**, '나'는 **확정**이 됩니다."
+    },
+    {
+      "job": [
+        "slice",
+        "sonnet",
+        "before"
+      ],
+      "input": "87e5362c3d0a3d41bcc99f479f3113eeb4e68f39e7e8cd6436621b5946126356",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번**: `[20]`, `[20,30]`\n\n- `a.slice(1, 2)`는 위치 1부터 위치 2 직전까지이므로 `[20]`입니다.\n- `b.splice(1, 2)`는 위치 1부터 2개를 빼므로 `[20, 30]`입니다."
+    },
+    {
+      "job": [
+        "cutoff",
+        "sonnet",
+        "before"
+      ],
+      "input": "4378e0a1c734c7650781fa693b6d0e6fd366107808914830178d228af826b3f5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "iter",
+        "sonnet",
+        "before"
+      ],
+      "input": "1b3434985215589f2dcc3ecc8ac368a714cb35fcbed787b8602d987ba39fe378",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 0과 2**\n\n두 입력이 모두 `1, 0, 2, 3`이면 반복자는 `[1, 0, 2, 3]`입니다.\n\n- `any`는 첫 값 `1`이 참이므로 바로 멈춥니다. 남은 값은 `0, 2, 3`이고, 다음 `next`는 `0`을 돌려줍니다.\n- `all`은 `1`이 참이라 다음 값을 읽고, `0`이 거짓이므로 멈춥니다. 남은 값은 `2, 3`이고, 다음 `next`는 `2`를 돌려줍니다."
+    },
+    {
+      "job": [
+        "range",
+        "none"
+      ],
+      "input": "c1f968d584cceaf82c1993f0e31438201c24881c9d745ee2de4a9bcb8f7a0a91",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "take",
+        "sonnet",
+        "after"
+      ],
+      "input": "4fdfd53e09e5b1f9181dedd28f81bde61bd83c77305b2312899e7afdb3490833",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**: [8,10,12]와 [8]\n\n- **첫 식** `{$slice:[\"$items\",-3]}`: 수가 하나이고 음수이므로 배열 끝에서 3개를 가져옵니다. 결과는 `[8, 10, 12]`입니다.\n- **둘째 식** `{$slice:[\"$items\",-3,1]}`: `-3`은 끝에서 셋째 위치인 `8`을 가리키고, 거기서부터 최대 1개를 가져옵니다. 결과는 `[8]`입니다."
+    },
+    {
+      "job": [
+        "filter",
+        "haiku",
+        "before"
+      ],
+      "input": "b2381e90090d0e26841c164f38a16bc04093fed4b88cb2e7891725f6bc1576f8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번** (1건과 120, 1건과 20)\n\n결제 주문은 1번(20)만 남습니다.\n\n- **첫 쿼리**: `COUNT(*) FILTER (WHERE paid)`는 결제 주문 1건을 세어 1이 나옵니다. `SUM(amount)`에는 필터가 없으므로 전체 합 20 + 40 + 60 = 120입니다.\n- **둘째 쿼리**: `WHERE paid`로 결제 주문 1번만 남으므로 건수는 1, 합계는 20입니다."
+    },
+    {
+      "job": [
+        "pending",
+        "sonnet",
+        "before"
+      ],
+      "input": "b096453a24fa2ac0c46fe22f20a1077d89979d642753bd25c28a7f77a466d45a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4. 대기와 확정**\n\n‘나’가 먼저 심사되었으므로 표의 두 번째 행(‘나’가 먼저인 경우)에 해당합니다. 이때 ‘가’의 화면은 **대기**, ‘나’의 화면은 **확정**입니다."
+    },
+    {
+      "job": [
+        "filter",
+        "none"
+      ],
+      "input": "d521da451747ca26e9da240a028765c5f6f46e30860ca5d45bdcf2128619f512",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "쿼리와 데이터가 주어지지 않아서 정답을 확정할 수 없습니다. 두 쿼리의 내용이나 테이블 데이터를 알려주시면 번호를 정확히 골라 드리겠습니다."
+    },
+    {
+      "job": [
+        "weight",
+        "sonnet",
+        "before"
+      ],
+      "input": "b70dbd0b54a717b099661a829685de4c539bfcf1bee67ba89d55d339a0850250",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4번** (세 명 7점, 둘 다 충족)\n\n- **새 찬성 인원:** 1점 위원은 반대로, 3점 위원은 찬성으로 바뀝니다. 찬성은 2점, 2점, 3점인 세 명이므로 인원 기준(3명 이상)을 충족합니다.\n- **새 찬성 점수:** 2 + 2 + 3 = 7점이고, 전체 8점의 4분의 3인 6점 이상이므로 점수 기준을 충족합니다."
+    },
+    {
+      "job": [
+        "cutoff",
+        "haiku",
+        "after"
+      ],
+      "input": "face0f12b9fd09099a3382934063075b7337670e7df983b83bab65dc81231272",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 수 18시와 목 18시**\n\n첫 공지에서 일반 신청과 추가 신청이 모두 수요일 18시였고, 둘째 공지가 추가 신청만 목요일 18시로 연장했습니다. 일반 신청은 수요일 18시가 그대로 남습니다."
+    },
+    {
+      "job": [
+        "weight",
+        "haiku",
+        "before"
+      ],
+      "input": "483657b874aadbfda485b84b73dd0072c7d2dcc0880fa79429f79aa0c0854ca2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "filter",
+        "sonnet",
+        "before"
+      ],
+      "input": "08341bef08aef0ed5bc917e16a897f9c361c4769c140edf4eb04bf53f21c7c8b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번** (1건과 120, 1건과 20)\n\n결제 주문이 20 하나만 남으므로, 첫째 쿼리는 `COUNT(*) FILTER (WHERE paid)`가 1건을, `SUM(amount)`가 전체 합 120(20 + 40 + 60)을 냅니다. 둘째 쿼리는 `WHERE paid`로 결제 주문만 남기므로 건수 1건과 합계 20을 냅니다."
+    },
+    {
+      "job": [
+        "range",
+        "sonnet",
+        "after"
+      ],
+      "input": "d9a4ac7650a72d87a11ad0b81c047e3cc62db01d8164dd42c39a9802eb870131",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번** (둘 다 2, 5, 8)\n\n끝값을 9로 바꾸면 두 목록 모두 2, 5, 8이 됩니다. PostgreSQL의 `generate_series(2, 9, 3)`은 9 이하인 2, 5, 8을 만들고, 파이썬의 `range(2, 9, 3)`은 9 미만인 2, 5, 8을 만듭니다."
+    },
+    {
+      "job": [
+        "interval",
+        "none"
+      ],
+      "input": "855f7f2c5762f26d80b4a87197da597f48918f1ac5751f3efcc1d39b614666c4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "제공된 정보만으로는 정답 번호를 확정할 수 없습니다. 원래 통화 시간표가 빠져 있어서, 첫 번째 통화와 두 번째 통화의 원래 시작·종료 시각을 알아야 합니다.\n\n확실히 말할 수 있는 것은 옮긴 두 번째 통화가 10시 15분부터 10시 30분까지이므로 길이가 15분이라는 점뿐입니다. 원래 시간표를 알려주시면 바로 계산해 드리겠습니다."
+    },
+    {
+      "job": [
+        "iter",
+        "sonnet",
+        "after"
+      ],
+      "input": "b0386ec2dcabaa81f1fa0fc6b06717cbe27c2588579b3e777bb481e8fb534248",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**"
+    },
+    {
+      "job": [
+        "take",
+        "none"
+      ],
+      "input": "3620db71c60c9a1586f85fcb39edb5233df791a5a92a189962dbbecd793d9e8a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "문제에 나온 **두 식**이 빠져 있어서 정답 번호를 확정할 수 없습니다. 식(코드나 수식)을 알려 주시면 -2를 -3으로 바꾼 뒤의 결과를 계산해서 번호 하나로 답하겠습니다."
+    },
+    {
+      "job": [
+        "take",
+        "haiku",
+        "before"
+      ],
+      "input": "8311acdc3271dfdaf0360bab63dbffd11925b7164ac7c6e34f3d541007b23863",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**: [8,10,12]와 [8]\n\n배열이 `[8, 10, 12]`라고 보면, 두 식은 다음과 같습니다.\n\n- `{$slice: [\"$items\", -3]}`: 음수 하나는 끝에서 가져올 개수이므로 `[8, 10, 12]`입니다.\n- `{$slice: [\"$items\", -3, 1]}`: 시작 위치 `-3`은 맨 앞인 `8`이고, 최대 한 개를 가져오므로 `[8]`입니다."
+    },
+    {
+      "job": [
+        "spare",
+        "sonnet",
+        "before"
+      ],
+      "input": "0053c19b12d782f851b72f48a790290bb934857671c230713bcb9b56d855f14d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번**\n\n- **따로 인쇄:** 첫 부분 5쪽은 3장, 둘째 부분 7쪽은 4장이 필요하므로 3 + 4 = **7장**입니다.\n- **합쳐 인쇄:** 전체는 5 + 7 = 12쪽이고 양면으로 찍으면 12 ÷ 2 = **6장**입니다."
+    },
+    {
+      "job": [
+        "take",
+        "haiku",
+        "after"
+      ],
+      "input": "0b9d227009d6052cd45fa7a263c8a95197f369fde6631ff54e6631c590afa542",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 1**\n\n배열이 `[8, 10, 12]`라고 보면 두 식의 결과는 다음과 같습니다.\n\n- **첫 식** `{$slice:[\"$items\",-3]}`: 끝에서 3개를 가져오므로 `[8, 10, 12]`입니다.\n- **둘째 식** `{$slice:[\"$items\",-3,1]}`: 시작 위치 `-3`은 끝에서 셋째, 즉 원소 `8`이고, 최대 1개를 가져오므로 `[8]`입니다."
+    },
+    {
+      "job": [
+        "range",
+        "haiku",
+        "after"
+      ],
+      "input": "3dfa471c8708317246d6394ee4e352ecc2bc6c0007e4ab21fad2b10c9e47f365",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: 둘 다 2, 5, 8**\n\nPostgreSQL `generate_series(2, 9, 3)`와 Python `range(2, 9, 3)` 모두 2에서 시작해 3씩 더합니다. 다음 값은 11이므로 끝값 9를 넘습니다. 9는 이 수열에 속하지 않아 두 목록 모두 2, 5, 8입니다."
+    },
+    {
+      "job": [
+        "interval",
+        "haiku",
+        "after"
+      ],
+      "input": "31ab2451ab523c39352f9eced7c3253850fe6a5b2394d0b10986492fb272d94e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "cutoff",
+        "sonnet",
+        "after"
+      ],
+      "input": "bf63a6020310a6302bedd147fef7d9b606074acb38c944800decb50596eb6536",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 수 18시와 목 18시**\n\n둘째 공지까지만 반영하면 일반 신청은 수요일 18시, 추가 신청은 목요일 18시가 마감입니다."
+    },
+    {
+      "job": [
+        "weight",
+        "haiku",
+        "after"
+      ],
+      "input": "55ce932a61a0f4a29ef9c221343de61fe399fd4feeaedf20bb4450632ebc48b8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "spare",
+        "haiku",
+        "before"
+      ],
+      "input": "bb51838403de020f27ccc467801b5ca63d8d8ac46d0d3f98449f4ea30da84e54",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: 7장과 6장**\n\n- **따로 찍을 때:** 첫 부분 5쪽은 올림(5/2)=3장, 둘째 부분 7쪽은 올림(7/2)=4장이므로 합계 7장입니다.\n- **합쳐 찍을 때:** 전체 12쪽은 12/2=6장에 들어가므로 6장입니다."
+    },
+    {
+      "job": [
+        "filter",
+        "sonnet",
+        "after"
+      ],
+      "input": "76b0e64c04f232071ae08605a4c4349da48f201f63b67bffe514d9ec1c494f1a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**: 1건과 120, 1건과 20\n\n결제된 주문은 금액 20인 주문 하나만 남습니다. 첫 쿼리는 `COUNT(*)`에만 `FILTER`가 있어 결제 주문 1건을 세고, `SUM(amount)`는 필터가 없어 20 + 40 + 60 = 120입니다. 둘째 쿼리는 `WHERE paid`로 먼저 행을 고르므로 건수 1, 합계 20입니다."
+    },
+    {
+      "job": [
+        "interval",
+        "sonnet",
+        "before"
+      ],
+      "input": "a780cf04ebb242e74578a48dd4ff301481d2548b02dfda75cc187e2e5389e4d7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n통화별 합계는 20 + 15 + 10 = 45분입니다. 실제 통화 시간은 10시부터 10시 40분까지가 이어지므로 40분입니다."
+    },
+    {
+      "job": [
+        "spare",
+        "none"
+      ],
+      "input": "86e6ce560e9f28b72e3aef18d8b579b43174a4d50e6f40df3e5d51dda23b7836",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**\n\n양면 인쇄로 보면, 따로 인쇄할 때는 첫 부분 5쪽이 3장, 둘째 부분 7쪽이 4장으로 합계 7장이 필요합니다. 합쳐 인쇄할 때는 12쪽이 6장입니다."
+    },
+    {
+      "job": [
+        "interval",
+        "sonnet",
+        "after"
+      ],
+      "input": "d6186603f9d22ea0ef3495f5f3df0f7948325c77b8b7204a28082eb949cd4c3f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**: 통화별 합계는 45분, 실제 통화 시간은 40분입니다.\n\n- 통화별 합계: 20분 + 15분 + 10분 = 45분\n- 실제 통화 시간: 10시~10시 30분(30분, 첫 번째와 두 번째 통화가 이어짐) + 10시 30분~10시 40분(10분) = 40분"
+    },
+    {
+      "job": [
+        "slice",
+        "haiku",
+        "before"
+      ],
+      "input": "b84ffcbafc61089a6c3d796a850d94dd0c8c522efb1d846e7a216951a26610b9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**"
+    },
+    {
+      "job": [
+        "weight",
+        "sonnet",
+        "after"
+      ],
+      "input": "d2bf8b9c31b83c067f5c540e04d2dff5b51a1e4c1541b899a053149c580c750d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번**: 세 명 7점, 둘 다 충족\n\n1점 찬성 위원이 반대로 바뀌면 찬성은 2점 위원 두 명과 3점 위원 한 명이 됩니다. 인원은 세 명으로 \"세 명 이상\" 조건을 충족하고, 점수는 2 + 2 + 3 = 7점으로 필요한 6점 이상을 충족합니다."
+    },
+    {
+      "job": [
+        "interval",
+        "haiku",
+        "before"
+      ],
+      "input": "7dbeced7dc44ce99daa645c3e348871e22ba7c7104a0ba6a7f1ce2b081431aa4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1**\n\n두 번째 통화(B)를 10시 15분부터 10시 30분으로 옮기면 A는 10시~10시 20분, B는 10시 15분~10시 30분, C는 10시 30분~10시 40분이 됩니다.\n\n- 통화별 합계: 20 + 15 + 10 = **45분**\n- 실제 통화 시간: 10시~10시 40분이 끊김 없이 이어지므로 **40분**\n\nA와 B가 겹치는 10시 15분~10시 20분(5분)이 합계에서 두 번 세지므로 45 − 5 = 40분과 같습니다."
+    },
+    {
+      "job": [
+        "slice",
+        "haiku",
+        "after"
+      ],
+      "input": "6c876bdff1bd1578ec9e5a41434376f82228e7984cdc91de12c9cc3ce8ced5d7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4. [20], [20,30]**\n\n- `a.slice(1, 2)`: 위치 1부터 직전(위치 2 전)까지 복사하므로 `[20]`입니다.\n- `b.splice(1, 2)`: 위치 1부터 2개를 제거하므로 `[20, 30]`입니다."
+    },
+    {
+      "job": [
+        "slice",
+        "sonnet",
+        "after"
+      ],
+      "input": "43836cbda0f3e379cc465fef28ac9d9d69bde1ec2180753ec12f2449ff784590",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**\n\n- `a.slice(1, 2)`는 위치 1부터 위치 2 직전까지이므로 `[20]`을 돌려줍니다.\n- `b.splice(1, 2)`는 위치 1부터 두 개를 빼므로 `[20, 30]`을 돌려줍니다."
+    }
+  ]
+}

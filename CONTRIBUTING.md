@@ -91,6 +91,39 @@
 
    통과 여부가 같은데 오류 종류나 근거 문구가 다르면 그 차이도 표시한다. 두 검수자가 같은 문제를 다르게 표현했을 수 있다. [검수 기준](docs/standard.md#검수-결과를-남기는-방법)에 따라 원자료와 두 판정을 함께 읽고 결정한다.
 
+## 설치한 스킬의 답변을 검수할 때
+
+70-78차는 스킬이 실제로 읽은 파일, 글의 근거, 새 질문에 대한 답을 나눠 기록한다. 아래 명령은 75차 자료를 쓴다. 차수를 바꾸려면 `--state` 대신 표의 옵션을 쓴다. 이 비교에는 기준 커밋들이 있는 Git 저장소가 필요하다.
+
+| 시험 | 옵션 |
+|---|---|
+| [70차. 설명 파일 연결](evals/results/it70-explain/PREREG.md) | 옵션 없음 |
+| [71차. 업무 설명](evals/results/it71-conditions/PREREG.md) | `--conditions` |
+| [72차. 적용 범위](evals/results/it72-routing/PREREG.md) | `--routing` |
+| [73차. 첫 문장의 조건](evals/results/it73-first/PREREG.md) | `--first` |
+| [74차. 범위와 단위](evals/results/it74-scope/PREREG.md) | `--scope` |
+| [75차. 단계별 상태](evals/results/it75-state/PREREG.md) | `--state` |
+| [76차. 변경 전후의 적용 범위](evals/results/it76-pr/PREREG.md) | `--pr` |
+| [76차. 별도 PR 8편](evals/results/it76-pr/pr.json) | `--pr-extra` |
+| [77차. 별도 PR 16편](evals/results/it77-heading/PREREG.md) | `--heading-extra` |
+| [78차. 대상과 조건](evals/results/it78-target/PREREG.md) | `--target` |
+| [78차. 별도 PR 20편](evals/results/it78-target/PREREG.md) | `--target-extra` |
+
+1. 아래 명령으로 작성 모델과 판을 가린 글을 만든다. `sheet`는 기존 파일을 덮어쓰지 않는다.
+
+   ```sh
+   python3 evals/results/it70-explain/run.py --state sheet --out /tmp/kste75.json
+   ```
+
+2. 두 검수자가 [판정 기준](evals/results/it70-explain/guide.txt)과 [시험별 조건](evals/results/it75-state/PREREG.md)을 읽고 번호마다 판정과 근거를 별도 JSON 파일에 쓴다. 각자 판정을 마치기 전에는 공개 판정을 보지 않는다.
+3. 두 파일을 대조한다. `--ratings`와 두 파일 이름을 빼면 저장소에 있는 두 판정을 비교한다. 다른 점을 검토할 때도 작성 모델과 판은 보이지 않는다.
+
+   ```sh
+   python3 evals/results/it70-explain/run.py --state compare --ratings /tmp/kste75-a.json /tmp/kste75-b.json
+   ```
+
+4. 판정이 다른 글만 같은 형식으로 `decisions.json`에 기록한다. 판정을 바꾼 근거나 남은 이견을 함께 적는다. `report`는 각 검수자의 집계와 조정 결과를 따로 보여 준다. 별도 실험에서는 `--dir`로 원본 응답과 `first.json`, `second.json`, `decisions.json`을 담은 폴더를 지정한다.
+
 ## 로컬 검사
 
 저장소 루트에서 다음 명령을 실행한다. 이 검사에는 외부 모델이나 계정이 필요 없다.
@@ -115,7 +148,34 @@ git diff --check
 
 이 검사는 도구와 저장한 응답을 검증한다. 새로 쓴 글의 의미가 맞는지, 사람이 이해했는지는 별도로 검증해야 한다.
 
-기준 커밋이 있는 Git 저장소에서는 59-61차 명령의 `report`를 `verify`로 바꾸면 비교에 사용한 지침, 자료, 호출 순서와 사전 등록을 복원해 기록한 해시값과 대조한다. 66차는 `python3 evals/results/it64-guarantee/run.py --skill report`로 집계한다. 모델을 호출하는 명령은 `collect`뿐이다.
+기준 커밋이 있는 Git 저장소에서는 59-61차 명령의 `report`를 `verify`로 바꾸면 비교에 사용한 지침, 자료, 호출 순서와 사전 등록을 복원해 기록한 해시값과 대조한다. 66차는 `python3 evals/results/it64-guarantee/run.py --skill report`로 집계한다. 70-78차의 원본 답변과 독자 시험, 판정은 아래 명령으로 대조한다.
+
+```sh
+python3 evals/results/it70-explain/run.py verify
+python3 evals/results/it70-explain/run.py --conditions verify
+python3 evals/results/it70-explain/run.py --routing verify
+python3 evals/results/it70-explain/run.py --first verify
+python3 evals/results/it70-explain/run.py --scope verify
+python3 evals/results/it70-explain/run.py --state verify
+python3 evals/results/it70-explain/run.py --pr verify
+python3 evals/results/it70-explain/run.py --pr-extra verify
+python3 evals/results/it70-explain/run.py --heading-extra verify
+python3 evals/results/it70-explain/run.py --target-extra verify
+python3 evals/results/it70-explain/run.py --target verify
+python3 evals/results/it72-routing/recheck.py
+python3 evals/results/it72-routing/recheck.py --direct
+```
+
+70-78차의 `collect`, `probe`와 `recheck.py --collect`는 외부 모델을 호출한다. 다른 결과와 섞이지 않도록 새 폴더에 저장한다. 예를 들어 75차와 같은 조건으로 다시 측정하려면 Claude Code에 로그인한 환경에서 다음 명령을 쓴다. 별도 PR 시험은 표에 적은 편수만큼 글을 요청하고 `probe`를 실행하지 않는다. 한 번의 설명 시험에서 기본 호출은 글 작성 72건, 독자 응답 50건이다. 73차의 추가 비교인 `recheck.py --direct --collect`는 별도 폴더에서 10건을 호출한다.
+
+```sh
+work=$(mktemp -d)
+python3 evals/results/it70-explain/run.py --state collect --dir "$work"
+python3 evals/results/it70-explain/run.py --state sheet --dir "$work" --out "$work/sheet.json"
+python3 evals/results/it70-explain/run.py --state probe --dir "$work"
+```
+
+두 검수자가 이 폴더의 `sheet.json`을 읽고 각자 위의 검수 절차를 따른다. 저장소의 기존 번호는 같은 질문, 같은 모델, 같은 판에 다시 쓰인다. 응답 내용은 달라질 수 있으므로 새 판정을 저장해야 한다.
 
 HTML을 바꿀 때는 Chrome과 Playwright로 실제 사용 과정까지 확인할 수 있다. 아래 명령은 처음에 Playwright를 내려받을 수 있다. 검사는 브라우저의 네트워크를 끄고 임시 폴더에 만든 질문지를 사용한다. Chrome을 다른 경로에 설치했다면 `CHROME_BIN`에 실행 파일 경로를 지정한다.
 

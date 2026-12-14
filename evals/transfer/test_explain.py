@@ -118,7 +118,7 @@ class Reading(unittest.TestCase):
         # 배포한 JSON만으로도 판정을 재현한다. 지침 해시는 Git에서 verify로 검사한다.
         study = runpy.run_path(str(STUDY / "run.py"))
         seen = set()
-        for number in range(70, 77):
+        for number in (*range(70, 77), 78):
             with self.subTest(number=number):
                 (folder,) = STUDY.parent.glob(f"it{number}-*")
                 study["select_study"](number)
@@ -143,7 +143,7 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        for number, size in [(76, 8), (77, 16)]:
+        for number, size in [(76, 8), (77, 16), (78, 20)]:
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
                 study["select_study"](number, extra=True)
@@ -211,6 +211,7 @@ class Reading(unittest.TestCase):
             (STUDY.parent / "it74-scope", "array"),
             (STUDY.parent / "it75-state", "copy"),
             (STUDY.parent / "it76-pr", "tags"),
+            (STUDY.parent / "it78-target", "range"),
         ]:
             rows = RUN["load"](study / "data.json")["rows"]
             result = (study / "RESULTS.md").read_text()
@@ -237,9 +238,34 @@ class Reading(unittest.TestCase):
             job = ("reminder", key, "haiku", "before")
             self.assertEqual(alternate["inputs"](job)[1], old)
 
-        ledger = alternate["inputs"](("skill", "ledger", "haiku", "after"))[1]
-        readme = (STUDY.parents[2] / "README.md").read_text()
-        self.assertEqual(readme.count(ledger), 1)
+    def test_ledger_inputs_and_quoted_answers(self):
+        repo = STUDY.parents[2]
+        folder = repo / "examples/read-committed"
+        records = RUN["load"](folder / "answers.json")
+        first, second = records["trials"]
+        cases = RUN["load"](STUDY.parent / "it71-conditions/cases.json")
+        self.assertEqual(first["request"], RUN["request"](cases["ledger"]))
+        self.assertEqual(
+            first["request"].replace(
+                "그 다음 조회용 트랜잭션에서 Bob의 잔액을 읽었다.",
+                "이체가 확정된 뒤 Bob의 잔액을 읽었다. 두 잔액은 같은 조회용 트랜잭션에서 읽었다.",
+            ),
+            second["request"],
+        )
+        report = (folder / "response.md").read_text()
+        readme = (repo / "README.md").read_text()
+        self.assertEqual(report.count(first["request"]), 1)
+        self.assertEqual(readme.count(second["request"]), 1)
+        for trial in records["trials"]:
+            for alias, row in zip(("haiku", "sonnet"), trial["answers"], strict=True):
+                self.assertEqual(row["job"], ["ledger", alias])
+                self.assertTrue(row["active"] and row["body"])
+                self.assertIn("references/explain.md", row["read"])
+                self.assertEqual(row["retries"], 0)
+                quote = "\n".join(
+                    ("> " + line).rstrip() for line in row["text"].splitlines()
+                )
+                self.assertIn(quote, report)
 
     def test_two_reads_and_a_transfer(self):
         folder = STUDY.parents[2] / "examples/read-committed"
