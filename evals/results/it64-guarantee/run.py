@@ -1,4 +1,4 @@
-"""64-67차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
+"""64-68차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
 
 import argparse
 import hashlib
@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FLAGS = sys.argv[1:] if __name__ == "__main__" else []
-STUDY = next((n for flag, n in [("--split", 65), ("--skill", 66), ("--review", 67)] if flag in FLAGS), 64)
+STUDY = next((n for flag, n in [("--split", 65), ("--skill", 66), ("--review", 67), ("--grouped", 68)] if flag in FLAGS), 64)
 if STUDY == 65:
     HERE = HERE.parent / "it65-record"
 elif STUDY == 66:
@@ -20,12 +20,15 @@ elif STUDY == 66:
 elif STUDY == 67:
     HERE = HERE.parent / "it67-review"
     REVIEW = runpy.run_path(str(HERE / "drafts.py"))
-REPEATS = {64: 4, 65: 6, 66: 5, 67: 1}[STUDY]
+elif STUDY == 68:
+    HERE = HERE.parent / "it68-input"
+    GROUPED = runpy.run_path(str(HERE / "inputs.py"))
+REPEATS = {64: 4, 65: 6, 66: 5, 67: 1, 68: 6}[STUDY]
 PREVIOUS = HERE.parent / "it62-movies"
 collector = runpy.run_path(str(PREVIOUS / "collect.py"))
 MODELS = collector["MODELS"]
 SYSTEM = collector["SYSTEM"]
-ARMS = ("before", "after") if STUDY == 66 else ("five", "six")
+ARMS = {66: ("before", "after"), 68: ("original", "grouped")}.get(STUDY, ("five", "six"))
 
 
 def load(path):
@@ -42,6 +45,8 @@ def digest(text):
 
 
 def inputs():
+    if STUDY == 68:
+        return {}, GROUPED["requests"]()
     old = load(PREVIOUS / "data.json")
     movie, why = old["questions"]
     questions = {"movie": movie, "why": why}
@@ -66,7 +71,10 @@ def jobs(cli):
         for j, alias in enumerate(MODELS):
             pair = []
             for arm in ARMS if (i + j) % 2 == 0 else ARMS[::-1]:
-                if STUDY == 66:
+                if STUDY == 68:
+                    system = SYSTEM
+                    prompt = questions[case][arm]
+                elif STUDY == 66:
                     system = guides[arm + ("-rewrite" if case.startswith("S") else "")]
                     prompt = questions[case]
                 else:
@@ -133,6 +141,9 @@ def blind(data):
 def sheet(rows):
     if STUDY == 67:
         questions = {source: q for source, _, q, _, _ in REVIEW["drafts"]()}
+    elif STUDY == 68:
+        # 같은 원문으로 두 답을 검수한다. 후보의 편집 형태나 판 이름은 보이지 않는다.
+        questions = {key: pair["original"].split("\n\n", 1)[1] for key, pair in inputs()[1].items()}
     else:
         questions = inputs()[1]
     return {
@@ -175,11 +186,18 @@ def decision(rows, findings):
     answers = [passed(arm, movie, conclusion=True) for arm in ARMS]
     print("movie conclusions", *answers)
     print("movie all", old, new)
-    ok = new >= 2 * REPEATS - 1 and new >= old + 2
+    ok = new >= 2 * REPEATS - 1
+    if STUDY != 68:
+        ok &= new >= old + 2
     ok &= all(passed(after, movie, m) >= passed(before, movie, m) for m in MODELS)
-    if STUDY in (65, 66):
+    if STUDY in (65, 66, 68):
         ok &= answers[1] == 2 * REPEATS
-    if STUDY == 66:
+    if STUDY == 68:
+        fixed = {"stable", "unknown", "fixed", "route"}
+        ok &= passed(after, fixed, conclusion=True) == 8
+        ok &= all("X" not in findings[k] for k, r in rows.items() if r["case"] == "only" and r["arm"] == after)
+        ok &= new + passed(after, rest) >= old + passed(before, rest) + 2
+    elif STUDY == 66:
         rewrites = {case for case in rest if case.startswith("S")}
         rest -= rewrites
         ok &= passed(after, rewrites) >= passed(before, rewrites)
@@ -233,6 +251,7 @@ def report(folder, ratings=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--grouped", action="store_true", help="68차의 질문과 자료 구성을 대조한다.")
     group.add_argument("--review", action="store_true", help="67차의 초안 검수를 대조한다.")
     group.add_argument("--skill", action="store_true", help="66차의 짧은판과 스킬을 쓴다.")
     group.add_argument("--split", action="store_true", help="65차 기록 분리 지침을 쓴다.")
