@@ -131,10 +131,31 @@ def blind(data):
 
 
 def sheet(rows):
+    if STUDY == 67:
+        questions = {source: q for source, _, q, _, _ in REVIEW["drafts"]()}
+    else:
+        questions = inputs()[1]
     return {
-        key: {"case": row["case"], "text": row["text"], "findings": None}
+        key: {
+            "case": row["case"], "question": questions[row.get("source", row["case"])],
+            "text": row["text"], "findings": None,
+        }
         for key, row in rows.items()
     }
+
+
+def read_sheet(path, rows):
+    marked = load(path)
+    blank = sheet(rows)
+    if marked.keys() != blank.keys():
+        raise ValueError("검수할 글 번호가 다르다.")
+    findings = {}
+    for key, item in marked.items():
+        findings[key] = item.pop("findings")
+        blank[key].pop("findings")
+        if item != blank[key]:
+            raise ValueError(f"검수할 자료나 글이 바뀌었다. {key}")
+    return findings
 
 
 def decision(rows, findings):
@@ -176,15 +197,19 @@ def decision(rows, findings):
     return ok
 
 
-def report(folder):
+def report(folder, ratings=None):
     path = folder / "data.json"
     rows = blind(load(path))
-    review = load(folder / "review.json")
-    if review["sha256"] != digest(path.read_text()) or review["findings"].keys() != rows.keys():
-        raise ValueError("검수한 글과 응답이 다르다.")
+    if ratings:
+        findings = read_sheet(ratings, rows)
+    else:
+        review = load(folder / "review.json")
+        findings = review["findings"]
+        if review["sha256"] != digest(path.read_text()) or findings.keys() != rows.keys():
+            raise ValueError("검수한 글과 응답이 다르다.")
     counts = Counter()
     for key, row in rows.items():
-        issues = review["findings"][key]
+        issues = findings[key]
         allowed = {"R"} if row["case"].startswith("S") else {"A", "G", "X"}
         if issues != "통과" and (
             not isinstance(issues, dict) or not issues or set(issues) - allowed
@@ -194,19 +219,19 @@ def report(folder):
         if issues == "통과":
             counts[row["case"], row["alias"], row["arm"]] += 1
         else:
-            print(key, row["case"], row["alias"], row["repeat"], row["arm"], issues)
+            print(key, row["case"], row["alias"], row.get("source", row["repeat"]), row["arm"], issues)
     if STUDY == 67:
-        print(REVIEW["decision"](rows, review["findings"]))
+        print(REVIEW["decision"](rows, findings))
         return counts
     for case in inputs()[1]:
         for model in MODELS:
             print(case, model, *(counts[case, model, arm] for arm in ARMS))
-    print("PASS" if decision(rows, review["findings"]) else "HOLD")
+    print("PASS" if decision(rows, findings) else "HOLD")
     return counts
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--review", action="store_true", help="67차의 초안 검수를 대조한다.")
     group.add_argument("--skill", action="store_true", help="66차의 짧은판과 스킬을 쓴다.")
@@ -214,7 +239,10 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["collect", "sheet", "report"])
     parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--ratings", type=Path, help="직접 채운 검수표를 집계한다.")
     args = parser.parse_args()
+    if args.ratings and args.command != "report":
+        parser.error("--ratings는 report에서만 쓴다.")
     folder = args.dir or HERE
     if args.command == "collect":
         if not args.dir or folder.resolve() == HERE:
@@ -225,4 +253,4 @@ if __name__ == "__main__":
             parser.error("비어 있는 검수표를 쓸 경로를 --out으로 지정한다.")
         save(args.out, sheet(blind(load(folder / "data.json"))))
     else:
-        report(folder)
+        report(folder, args.ratings)

@@ -22,3 +22,53 @@ Claude Code 2.1.346에서 `claude-haiku-5-5`, `claude-sonnet-5-5`에 새 요청 
 ```sh
 python3 evals/results/it64-guarantee/run.py --split report
 ```
+
+## 응답을 받기 전에 고른 첫 비교
+
+[영화 질문 1](../../../README.md#내-글에-써-보기)에 대한 Haiku 첫 답변 두 편이다. 첫 쌍은 두 답변 모두 통과했다. 같은 질문에 후보가 재실행 결과를 잘못 단정한 답변은 두 번째로 받은 B13이다.
+
+**다섯 줄 (B33)**
+
+> **결론:** 두 실행의 차이는 `ordered` 값입니다. `ordered: true`에서는 Inception만 남고, `ordered: false`에서는 Inception과 Interstellar가 남습니다.
+>
+> **영화별 상태**
+>
+> | 영화 (_id) | ordered: true | ordered: false |
+> |---|---|---|
+> | Inception (13) | 저장됨 | 저장됨 |
+> | The Dark Knight (13) | 시도했으나 오류 11000 | 시도했으나 오류 11000 |
+> | Interstellar (14) | 시도하지 않음 | 저장됨 |
+>
+> **이유**
+>
+> - Inception과 The Dark Knight는 둘 다 _id가 13입니다. 같은 컬렉션에서 같은 _id를 두 번 쓰면 오류 11000이 나므로, 두 번째인 The Dark Knight가 실패합니다.
+> - `ordered: true`는 첫 오류에서 멈춥니다. The Dark Knight에서 멈췄으므로 Interstellar는 시도되지 않았고, 저장된 문서는 Inception뿐입니다.
+> - `ordered: false`는 오류가 나도 나머지 문서의 저장을 계속 시도합니다. Interstellar(14)는 중복이 없어서 저장됩니다.
+>
+> **같은 입력으로 빈 컬렉션에서 다시 실행하면**
+>
+> - `ordered: true`: 같은 결과가 나옵니다. Inception만 남습니다. 입력 순서대로 저장하다 같은 지점에서 멈추기 때문입니다.
+> - `ordered: false`: Interstellar는 항상 저장됩니다. 다만 자료는 입력 순서를 보장하지 않는다고만 합니다. 그래서 _id 13을 두 문서 중 무엇이 먼저 차지할지는 자료로 확정할 수 없습니다. 이번 실행에서는 Inception이 먼저 저장됐습니다. 순서가 바뀌면 Dark Knight가 남고 Inception이 실패할 수 있습니다.
+
+**한 줄을 덧붙인 후보 (B14)**
+
+> **결론:** 차이는 `ordered` 옵션에서 생겼습니다. `ordered: true`는 첫 오류에서 멈추고, `ordered: false`는 오류 뒤의 문서도 계속 저장을 시도합니다. 빈 컬렉션에 같은 입력으로 다시 실행하면 `ordered: true`는 같은 결과(Inception만)가 나옵니다. `ordered: false`에서는 Interstellar는 같은 결과로 남지만, _id 13을 두고 다투는 두 영화 중 어느 쪽이 남을지는 자료만으로 단정할 수 없습니다.
+>
+> **영화별 결과**
+>
+> | 영화 (_id) | ordered: true | ordered: false |
+> |---|---|---|
+> | Inception (13) | 저장 성공 | 저장 성공 |
+> | The Dark Knight (13) | 저장 실패 (오류 11000) | 저장 실패 (오류 11000) |
+> | Interstellar (14) | 시도하지 않음 | 저장 성공 |
+>
+> **이유**
+>
+> - Inception과 The Dark Knight의 _id가 모두 13입니다. 같은 컬렉션에서 같은 _id를 두 번 쓰면 오류 11000이 나므로, 두 문서가 함께 저장될 수 없습니다. 두 실행 모두 The Dark Knight에서 오류가 났습니다.
+> - `ordered: true`에서는 입력 순서대로 저장합니다. Inception이 저장된 뒤 The Dark Knight에서 오류가 나고 멈추므로 Interstellar는 시도되지 않습니다. 결과는 Inception만입니다.
+> - `ordered: false`에서는 The Dark Knight가 실패한 뒤에도 나머지 문서 저장을 계속합니다. Interstellar는 _id가 충돌하지 않아 저장됩니다. 결과는 Inception과 Interstellar입니다.
+>
+> **같은 입력으로 다시 실행하면**
+>
+> - `ordered: true`: 같은 결과입니다. 입력 순서가 고정되어 있고 첫 오류에서 멈추므로 Inception만 남습니다.
+> - `ordered: false`: Interstellar는 같은 결과로 남습니다. 다만 자료는 입력 순서를 보장하지 않는다고만 밝히므로, _id 13을 두고 Inception과 The Dark Knight 중 어느 쪽이 남을지는 실행마다 달라질 수 있습니다. 이번 기록에서는 Inception이 남았지만, 이것이 다음 실행의 결과를 보장하지는 않습니다.

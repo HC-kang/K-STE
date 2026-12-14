@@ -55,6 +55,23 @@
 
 기존 검수 기록과 대조할 때만 `--review`와 그 경로를 뺀다. 한 사람의 검수 결과로 실험별 수치를 계산하려면 `compare` 대신 `report`를 쓰고 `--second`와 그 경로를 뺀다. 59-61차 공개 결과는 한 검수자의 기록이다.
 
+## 이번 기록과 다음 실행을 검수할 때
+
+[64차 이후의 수집기](evals/results/it64-guarantee/run.py)에서 `sheet`는 판과 모델을 가린 검수표를 만든다. 아래 예는 65차다. 64차는 `--split`을 빼고, 66차는 `--skill`로, 67차는 `--review`로 바꾼다. 66차는 [기준 커밋](https://github.com/HC-kang/K-STE/tree/9468811d)이 있어야 한다.
+
+1. 다음 명령으로 새 검수표를 만든다.
+
+   ```sh
+   python3 evals/results/it64-guarantee/run.py --split sheet --out /tmp/kste-65.json
+   ```
+
+2. [판정 기준](evals/results/it65-record/PREREG.md)을 읽는다. 각 `question`의 질문과 자료를 `text`와 대조한다. `findings`만 위와 같은 형식으로 채운다. 첫 문장이 허용하는 결론도 따로 본다. 예를 들어 실행 기록만 보고 다음에도 같은 순서로 끝난다고 썼다면 `{"A":"기록 한 건으로 다음 순서를 단정했다."}`로 적는다.
+3. 다음 명령으로 집계한다. 자신의 판정과 공개 판정을 구분하려면 먼저 이 명령을 실행한 뒤 `--ratings`와 경로를 뺀 결과와 비교한다. 질문이나 답변이 달라졌거나 판정이 빠졌으면 집계할 수 없다.
+
+   ```sh
+   python3 evals/results/it64-guarantee/run.py --split report --ratings /tmp/kste-65.json
+   ```
+
 ## 로컬 검사
 
 저장소 루트에서 다음 명령을 실행한다. 이 검사에는 외부 모델이나 계정이 필요 없다.
@@ -69,6 +86,9 @@ python3 evals/results/it58-transfer/run.py report
 python3 evals/results/it59-contrast/run.py report
 python3 evals/results/it59-contrast/run.py --scope report
 python3 evals/results/it59-contrast/run.py --install report
+python3 evals/results/it64-guarantee/run.py report
+python3 evals/results/it64-guarantee/run.py --split report
+python3 examples/insert-many/check.py
 git diff --check
 ```
 
