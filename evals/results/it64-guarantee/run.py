@@ -1,4 +1,4 @@
-"""64-68차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
+"""64-69차의 입력을 복원하고, 가린 검수표를 만들고, 저장된 판정을 집계한다."""
 
 import argparse
 import hashlib
@@ -12,7 +12,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FLAGS = sys.argv[1:] if __name__ == "__main__" else []
-STUDY = next((n for flag, n in [("--split", 65), ("--skill", 66), ("--review", 67), ("--grouped", 68)] if flag in FLAGS), 64)
+STUDIES = {"--split": 65, "--skill": 66, "--review": 67, "--grouped": 68, "--references": 69}
+STUDY = next((number for flag, number in STUDIES.items() if flag in FLAGS), 64)
+PROFILE = STUDY in (66, 69)
 if STUDY == 65:
     HERE = HERE.parent / "it65-record"
 elif STUDY == 66:
@@ -23,12 +25,14 @@ elif STUDY == 67:
 elif STUDY == 68:
     HERE = HERE.parent / "it68-input"
     GROUPED = runpy.run_path(str(HERE / "inputs.py"))
-REPEATS = {64: 4, 65: 6, 66: 5, 67: 1, 68: 6}[STUDY]
+elif STUDY == 69:
+    HERE = HERE.parent / "it69-references"
+REPEATS = {64: 4, 65: 6, 66: 5, 67: 1, 68: 6, 69: 1}[STUDY]
 PREVIOUS = HERE.parent / "it62-movies"
 collector = runpy.run_path(str(PREVIOUS / "collect.py"))
 MODELS = collector["MODELS"]
 SYSTEM = collector["SYSTEM"]
-ARMS = {66: ("before", "after"), 68: ("original", "grouped")}.get(STUDY, ("five", "six"))
+ARMS = ("before", "after") if PROFILE else (("original", "grouped") if STUDY == 68 else ("five", "six"))
 
 
 def load(path):
@@ -50,7 +54,7 @@ def inputs():
     old = load(PREVIOUS / "data.json")
     movie, why = old["questions"]
     questions = {"movie": movie, "why": why}
-    if STUDY == 66:
+    if PROFILE:
         return runpy.run_path(str(HERE / "profile.py"))["inputs"](SYSTEM, questions)
     five = (HERE.parent / "it57-focus/guide.txt").read_text()
     extra = (HERE / "PREREG.md").read_text().split("```text\n", 1)[1].split("\n```", 1)[0]
@@ -74,7 +78,7 @@ def jobs(cli):
                 if STUDY == 68:
                     system = SYSTEM
                     prompt = questions[case][arm]
-                elif STUDY == 66:
+                elif PROFILE:
                     system = guides[arm + ("-rewrite" if case.startswith("S") else "")]
                     prompt = questions[case]
                 else:
@@ -124,12 +128,12 @@ def collect(folder):
     with ThreadPoolExecutor(max_workers=3) as pool:
         rows = [row for pair in pool.map(run_pair, jobs(cli)) for row in pair]
     validate(rows, cli)
-    base = "base_system" if STUDY == 66 else "system"
+    base = "base_system" if PROFILE else "system"
     save(folder / "data.json", {"cli": cli, base: SYSTEM, "answers": rows})
 
 
 def blind(data):
-    if data["base_system" if STUDY == 66 else "system"] != SYSTEM:
+    if data["base_system" if PROFILE else "system"] != SYSTEM:
         raise ValueError("시스템 지침이 다르다.")
     rows = data["answers"]
     validate(rows, data["cli"])
@@ -171,6 +175,8 @@ def read_sheet(path, rows):
 
 def decision(rows, findings):
     """각 차수의 사전 기준을 적용한다. 한 편을 여러 번 세지 않는다."""
+    if STUDY == 69:
+        return runpy.run_path(str(HERE / "profile.py"))["decision"](rows, findings)
     before, after = ARMS
 
     def passed(arm, cases, model=None, conclusion=False):
@@ -251,6 +257,7 @@ def report(folder, ratings=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--references", action="store_true", help="69차의 참고 자료 두 판을 대조한다.")
     group.add_argument("--grouped", action="store_true", help="68차의 질문과 자료 구성을 대조한다.")
     group.add_argument("--review", action="store_true", help="67차의 초안 검수를 대조한다.")
     group.add_argument("--skill", action="store_true", help="66차의 짧은판과 스킬을 쓴다.")
