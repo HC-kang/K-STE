@@ -24,7 +24,9 @@ AS-IS는 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 �
 >
 > `ordered: false`로 바꾸면 MongoDB는 중복 키 오류가 나도 나머지 문서의 저장을 계속 시도합니다. 이 설정으로 실행했을 때는 Inception과 Interstellar 두 편이 저장됐지만, 입력 순서를 보장하지 않으므로 13번으로 The Dark Knight가 저장될 수도 있습니다.
 
-[영화 예제](https://www.mongodb.com/ko-kr/docs/manual/reference/method/db.collection.insertmany/#insert-several-document-specifying-an-_id-field) / [`ordered` 옵션](https://www.mongodb.com/ko-kr/docs/manual/reference/command/insert/#command-fields) / [실행 결과](examples/insert-many/README.md)
+[영화 예제](https://www.mongodb.com/ko-kr/docs/manual/reference/method/db.collection.insertmany/#insert-several-document-specifying-an-_id-field) / [`ordered` 옵션](https://www.mongodb.com/ko-kr/docs/manual/reference/command/insert/#command-fields) / [DB 실행 기록](examples/insert-many/README.md)
+
+[설치 없이 이 사례로 써 보기](#내-글에-써-보기)
 
 ### 2. Azure Service Bus에서 결제 메시지를 두 번 보냈을 때
 
@@ -82,14 +84,9 @@ Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`inc
 
 ## 내 글에 써 보기
 
-스킬을 [설치](#설치)했다면 다음 요청 아래에 다듬을 문단을 붙인다. 번역문이라면 대조할 원문도 함께 넣는다.
+### 설치 없이 영화 예제로 새 설명 쓰기
 
-```text
-이 문단을 K-STE로 다듬어 줘. 기술 용어, 조건, 예외, 수치는 그대로 남겨 줘.
-근거가 부족해서 뜻을 확정할 수 없는 부분은 원문을 남기고 물어봐.
-```
-
-자료를 바탕으로 새 설명을 쓸 때는 설치 없이도 다음 다섯 줄을 쓸 수 있다. 마지막 두 줄에 독자와 질문, 근거 자료를 넣는다.
+같은 중복 키 오류가 났는데 한 번은 영화 한 편, 다른 한 번은 두 편이 저장됐다. 아래 요청을 복사해 AI와의 새 대화에 붙여 넣고, 답변이 저장에 실패한 경우와 저장을 시도하지 않은 경우를 구분하는지 본다.
 
 ```text
 자료를 근거로 독자의 질문에 바로 답한다. 질문에 대한 답과 그 이유만 쓴다.
@@ -98,11 +95,26 @@ Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`inc
 문장을 하나씩 가려 본다. 그 문장이 없어도 답과 이유, 적용 범위가 같고 요청한 정보가 모두 남으면 뺀다. 뺀 내용과 점검 과정은 쓰지 않는다.
 답이 끝나면 멈춘다. 자료에 없는 절차나 별도의 조언, 확인 목록을 덧붙이지 않는다.
 
-독자와 질문 =
+독자와 질문 = MongoDB를 처음 쓰는 개발자다. 두 번 모두 오류 11000을 받았는데, 왜 한 번은 한 편만 저장되고 다른 한 번은 두 편이 저장됐나? 영화마다 저장에 성공했는지, 실패했는지, 시도하지 않았는지 나눠 설명하고 빈 컬렉션에 같은 입력으로 다시 실행해도 같은 영화가 남을지 알려 줘.
 자료 =
+MongoDB 8.0.34에서 두 번 모두 빈 컬렉션으로 시작했다. insertMany()에 Inception(13), The Dark Knight(13), Interstellar(14)를 이 순서로 넣었다. 괄호 안의 값은 문서 번호(_id)다.
+한 컬렉션 안에서 같은 _id를 두 번 쓰면 중복 키 오류 11000이 난다. 오류가 나기 전에 저장한 문서는 그대로 남는다.
+기본값인 ordered: true에서는 입력 순서대로 저장하다 첫 오류에서 멈춘다. ordered: false에서는 오류가 나도 나머지 문서의 저장을 계속 시도하지만 입력 순서를 보장하지 않는다.
+두 번 모두 The Dark Knight에서 오류가 났다. 조회 결과 true에서는 Inception만, false에서는 Inception과 Interstellar가 남았다.
 ```
 
-기존 문단을 [다듬을 때](skills/k-ste/references/rewrite.md)는 원문에 있는 사실을 모두 보존한다. [새 설명을 쓸 때](skills/k-ste/references/explain.md)는 독자가 물은 내용과 판단 근거를 남긴다.
+[DB 실행 기록](examples/insert-many/README.md#실행-결과)에는 두 번 모두 13번으로 Inception이 남았다. [이 요청으로 받은 AI 답변](examples/insert-many/response.md)은 `ordered: false`로 다시 실행하면 13번 영화가 달라질 수 있는 이유까지 설명한다.
+
+자기 자료로 [새 설명을 쓸 때](skills/k-ste/references/explain.md)는 처음 다섯 줄을 그대로 두고 `독자와 질문`, `자료`만 바꾼다. 새 설명에서는 독자의 질문에 답하는 데 필요 없는 정보를 뺄 수 있다.
+
+### 기존 문단 다듬기
+
+기존 문단을 [다듬을 때](skills/k-ste/references/rewrite.md)는 원문의 사실과 조건을 모두 보존한다. 스킬을 [설치](#설치)했다면 아래 요청에 다듬을 문단을 붙인다. 스킬 없이 웹 채팅을 쓴다면 [기본 지침](prompts/system-prompt.md#짧은판)을 요청 앞에 붙인다. 번역문이라면 대조할 원문도 함께 넣는다.
+
+```text
+이 문단을 K-STE로 다듬어 줘. 기술 용어, 조건, 예외, 수치는 그대로 남겨 줘.
+근거가 부족해서 뜻을 확정할 수 없는 부분은 원문을 남기고 물어봐.
+```
 
 ## 설치
 

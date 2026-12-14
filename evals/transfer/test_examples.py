@@ -62,6 +62,29 @@ class Examples(unittest.TestCase):
                 self.assertIn(term, paragraph)
                 self.assertIn(term, revision)
 
+    def test_readme_movie_trial(self):
+        readme = (REPO / "README.md").read_text()
+        first = readme.split("\n### ", 2)[1]
+        self.assertIn("](#내-글에-써-보기)", first)
+        usage = readme.split("\n## 내 글에 써 보기\n", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("](examples/insert-many/response.md)", usage)
+
+        # 첫 코드 블록만 복사해도 평가한 지침과 영화 예제의 질문, 자료가 모두 있어야 한다.
+        prompt = usage.split("```text\n", 1)[1].split("\n```", 1)[0]
+        guide = (HERE.parent / "results/it57-focus/guide.txt").read_text()
+        self.assertTrue(prompt.startswith(guide))
+        question, facts = prompt[len(guide):].strip().split("\n자료 =\n")
+        self.assertRegex(question, r"^독자와 질문 = .+\?")
+        lines = (REPO / "examples/insert-many/observed.jsonl").read_text().splitlines()
+        info, default, unordered = map(json.loads, lines)
+        self.assertIn("MongoDB " + info["server"], facts)
+        movies = ", ".join(f"{m['title']}({m['_id']})" for m in info["movies"])
+        self.assertIn(movies, facts)
+        for result in (default, unordered):
+            self.assertIn(str(result["code"]), facts)
+            option = str(result["options"].get("ordered", True)).lower()
+            self.assertIn(f"ordered: {option}", facts)
+
     def test_insert_many_example_evidence(self):
         folder = REPO / "examples/insert-many"
         self.assertIn("](examples/insert-many/README.md)", (REPO / "README.md").read_text())
@@ -89,8 +112,14 @@ class Examples(unittest.TestCase):
             statuses.update({title: "실패" for title in failed})
             for title, row in rows.items():
                 row.append(statuses.get(title, "시도 안 함"))
-        for row in rows.values():
+        answer = (folder / "response.md").read_text()
+        self.assertIn("| 영화 | `true` | `false` |", answer)
+        labels = {"저장": "성공", "실패": "실패", "시도 안 함": "시도하지 않음"}
+        for movie in movies:
+            row = rows[movie["title"]]
             self.assertIn("| " + " | ".join(row) + " |", readme)
+            title = f"{movie['title']}({movie['_id']})"
+            self.assertIn(f"| {title} | {labels[row[1]]} | {labels[row[2]]} |", answer)
 
     def test_mongo_example_evidence(self):
         folder = REPO / "examples/ttl"
