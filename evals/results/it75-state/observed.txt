@@ -1,0 +1,25 @@
+PostgreSQL|17.12
+name|A|'손님'|손님
+name|B|''|손님
+name|C|'하늘'|하늘
+names-changed|1|3
+observed|A|10|20
+observed|B|10|14
+tie-lower|A|10|20
+tie-lower|B|10|14
+tie-higher|A|10|22
+tie-higher|B|10|14
+changed|A|11|22
+changed|B|10|14
+MongoDB|8.0.34
+original|null|A,B
+original|exists|B,C
+changed|null|A,B
+changed|exists|A,B,C
+Python|3.12.13
+first|[[1, 3], [2]]|[[1, 3], [2]]
+replace|[[1, 3], [2]]|[[1, 3], [4]]
+first|[[1, 3], [2]]|[[1, 3], [2]]
+append|[[1, 3], [2, 4]]|[[1, 3], [2, 4]]
+floor|-7|-3|2|-7
+floor|-8|-3|1|-8

@@ -3,15 +3,36 @@
 import copy
 import io
 import runpy
+import subprocess
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 STUDY = Path(__file__).resolve().parents[1] / "results/it70-explain"
 RUN = runpy.run_path(str(STUDY / "run.py"))
 
 
 class Reading(unittest.TestCase):
+    def test_writer_and_reader_do_not_inherit_standard_input(self):
+        reader = runpy.run_path(str(STUDY.parent / "it62-movies/collect.py"))
+        # 모델 없이 두 호출의 실행 인수를 확인한다.
+        for fn, args in (
+            (RUN["write_one"], ("haiku", "요청", {"SKILL.md": "본문"}, "")),
+            (reader["ask"], ("haiku", "요청")),
+        ):
+            with (
+                self.subTest(fn=fn.__name__),
+                patch(
+                    "subprocess.check_output",
+                    side_effect=subprocess.TimeoutExpired("claude", 1),
+                ) as fake,
+            ):
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    fn(*args)
+                self.assertEqual(fake.call_args.kwargs["stdin"], subprocess.DEVNULL)
+                self.assertEqual(fake.call_args.args[0][:3], ["claude", "-p", "요청"])
+
     def test_only_successful_read_of_installed_reference_counts(self):
         root = Path("/tmp/isolated/.claude/skills/k-ste").resolve()
         name = "references/explain.md"
@@ -97,7 +118,7 @@ class Reading(unittest.TestCase):
         # 배포한 JSON만으로도 판정을 재현한다. 지침 해시는 Git에서 verify로 검사한다.
         study = runpy.run_path(str(STUDY / "run.py"))
         seen = set()
-        for number in range(70, 74):
+        for number in range(70, 76):
             with self.subTest(number=number):
                 (folder,) = STUDY.parent.glob(f"it{number}-*")
                 study["select_study"](number)
@@ -170,6 +191,8 @@ class Reading(unittest.TestCase):
             (STUDY.parent / "it71-conditions", "ledger"),
             (STUDY.parent / "it72-routing", "median"),
             (STUDY.parent / "it73-first", "join"),
+            (STUDY.parent / "it74-scope", "array"),
+            (STUDY.parent / "it75-state", "copy"),
         ]:
             rows = RUN["load"](study / "data.json")["rows"]
             result = (study / "RESULTS.md").read_text()

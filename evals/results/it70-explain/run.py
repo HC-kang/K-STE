@@ -1,4 +1,4 @@
-"""70-73차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-75차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -45,6 +45,8 @@ def select_study(number):
         71: ("it71-conditions", "bc0b4be9", ("ledger", "loss")),
         72: ("it72-routing", "8b3efa6b", ("median", "rate")),
         73: ("it73-first", "bc240ffd", ("join", "version")),
+        74: ("it74-scope", "8bf5f80e", ("boundary", "units")),
+        75: ("it75-state", "cd0a8911", ("dict", "passes")),
     }[number]
     HERE = HERE.parent / folder
     REVS["after"] = rev
@@ -184,6 +186,8 @@ def write_one(alias, prompt, files, extra):
                 "--verbose",
             ],
             cwd=work,
+            # 호출자가 표준 입력에 붙인 내용이 모델 요청 뒤에 합쳐지지 않게 한다.
+            stdin=subprocess.DEVNULL,
             text=True,
             timeout=200,
         )
@@ -467,7 +471,13 @@ def main():
         "action", choices=("collect", "sheet", "compare", "probe", "verify", "report")
     )
     options = parser.add_mutually_exclusive_group()
-    for number, name in [(71, "conditions"), (72, "routing"), (73, "first")]:
+    for number, name in [
+        (71, "conditions"),
+        (72, "routing"),
+        (73, "first"),
+        (74, "scope"),
+        (75, "state"),
+    ]:
         options.add_argument(
             "--" + name,
             action="store_const",

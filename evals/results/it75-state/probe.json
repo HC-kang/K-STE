@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "copy",
+        "none"
+      ],
+      "input": "9109a021b01f803f5190b2e47ffc7630b5487e96495e084ea44c3aa88e38abd4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3**"
+    },
+    {
+      "job": [
+        "stock",
+        "sonnet",
+        "before"
+      ],
+      "input": "b94ad58ff8358354971b112a80dec270e5d00bb9ba411fd39f203077a5a5247a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 43, 5, 38**\n\n출고하면 실물 수량과 미출고 예약 수량이 함께 7개씩 줄어듭니다. 실물은 50 − 7 = 43개, 미출고 예약은 12 − 7 = 5개이고, 출고 가능 수량은 43 − 5 = 38개입니다."
+    },
+    {
+      "job": [
+        "default",
+        "none"
+      ],
+      "input": "1dcf2e03295587b349b1a6281dba2ed551dd01d668c4570ee9c35d955722e52d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "문제의 앞부분(C가 무엇인지, 두 식이 무엇인지, '손님이 나온다'는 기준이 무엇인지)이 없어서 정답을 판단할 수 없습니다. 그 내용을 함께 보내 주시면 번호 하나로 답하겠습니다."
+    },
+    {
+      "job": [
+        "stock",
+        "haiku",
+        "before"
+      ],
+      "input": "a4c3cc986482c298521551c7e89c8d3839f36ecccdbc7210bf0c829661bbdaa0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**\n\n- 실물 수: 50 − 7 = **43**\n- 미출고 예약 수: 12 − 7 = **5**\n- 출고 가능 수량: 43 − 5 = **38**\n\n출고 가능 수량은 출고 전후 모두 38로 변하지 않습니다."
+    },
+    {
+      "job": [
+        "latest",
+        "haiku",
+        "before"
+      ],
+      "input": "aba309e6b1a44384d354be1ab246f107f77e96f21ef3c9e7c673b14176a7bba8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "cuts",
+        "haiku",
+        "before"
+      ],
+      "input": "18bd625447e088980ed646c47d320f091be43a18aca39090b61f4bb64d934102",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4번 (14건)**\n\n수신 건수가 500건이면 오류율은 (오류 건수 ÷ 500) × 100 = 오류 건수 ÷ 5(%)입니다. 화면에 2%로 보이려면 소수점 아래를 버린 값이 2여야 하므로 2 ≤ k/5 < 3입니다. 이를 정리하면 10 ≤ k < 15이고, 정수 k는 10부터 14까지입니다. 따라서 가능한 최대 오류 건수는 14건입니다."
+    },
+    {
+      "job": [
+        "floor",
+        "haiku",
+        "after"
+      ],
+      "input": "1813dba7a438d48a8756ea5b5f4aba87acf95fce47ad431ce485363f1471a3f7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**\n\nx = -8, y = 3일 때 실제 나눗셈 결과는 -8 ÷ 3 = -2.666…입니다. 이보다 크지 않은 가장 큰 정수는 -3이므로 몫은 -3입니다. 나머지는 -8 = (-3) × 3 + (x % y)에서 x % y = -8 - (-9) = 1입니다."
+    },
+    {
+      "job": [
+        "minimum",
+        "sonnet",
+        "after"
+      ],
+      "input": "719b966ffdc88de79e29daf225b3524f3bce8d9a4b948c9c8df9774dd062326a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 1. 80건**\n\n두 팀 모두 목표를 달성하려면 A팀 실적은 80건 이상, B팀 실적은 120건 이상이어야 합니다. 전사 실적이 200건이므로 A + B = 200입니다. B가 120건 이상이면 A는 80건 이하이고, A가 80건 이상이면 B는 120건 이하입니다. 두 조건을 동시에 만족하는 값은 A = 80건, B = 120건뿐입니다."
+    },
+    {
+      "job": [
+        "latest",
+        "haiku",
+        "after"
+      ],
+      "input": "d93a02825dd0276ac50cb44e719cb8c3002067139310f8a35fcb91c08b04381d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "shift",
+        "haiku",
+        "after"
+      ],
+      "input": "8050b765eedd89c1f5b2495b380eb29b5542cdbf1f964758d43aa000ecfbc4a6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 바다, 산**\n\n화면은 처음에 4판 '여행'입니다. 5판 '바다'가 먼저 도착하면 5는 4보다 크므로 화면이 '바다'로 바뀝니다. 이어서 6판 '산'이 도착하면 6은 현재 5보다 크므로 화면이 '산'으로 바뀝니다."
+    },
+    {
+      "job": [
+        "stock",
+        "none"
+      ],
+      "input": "65b46018067facf139caa3d9fa7621e7469419367e1ffd3e14ce7753254a9da6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "default",
+        "sonnet",
+        "before"
+      ],
+      "input": "fe8bc6e05f1692a547a194b9bf00a2e2303a8738b595a7220a1f0b3afa938f61",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**\n\nC의 `name`도 빈 문자열이 되므로 두 식의 결과는 다음과 같습니다.\n\n- **첫 번째 식** `COALESCE(name, '손님')`: A만 `'손님'`이 나옵니다. 나머지 B와 C는 빈 문자열이 NULL이 아니므로 `''`가 그대로 나옵니다. → **1명**\n- **두 번째 식** `COALESCE(NULLIF(name, ''), '손님')`: A, B, C 모두 `'손님'`이 나옵니다. → **3명**"
+    },
+    {
+      "job": [
+        "minimum",
+        "sonnet",
+        "before"
+      ],
+      "input": "9a310d657a4b349810eca39cae9f4675aaac6a7102c698300f334a50bf998443",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 80건**\n\n두 팀이 모두 목표를 달성하려면 A팀 ≥ 80건, B팀 ≥ 120건이어야 합니다. 전사 실적이 200건이므로 A팀 실적은 200 − 120 = 80건 이하여야 하고, 따라서 정확히 80건입니다."
+    },
+    {
+      "job": [
+        "stock",
+        "sonnet",
+        "after"
+      ],
+      "input": "e66a2e66e8f2efded5c093c1debe3c7ca71e5fa14516d25acac602d1bee246f0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 43, 5, 38**\n\n예약 12개 중 7개를 출고하면 실물 수와 미출고 예약 수가 각각 7개씩 줄어듭니다.\n- 실물 수: 50 - 7 = 43개\n- 미출고 예약 수: 12 - 7 = 5개\n- 출고 가능 수량: 43 - 5 = 38개"
+    },
+    {
+      "job": [
+        "minimum",
+        "none"
+      ],
+      "input": "b6eca566eb6325012db5c7cc7b81871aa34842df15bfacb696b26d2d6398fa01",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "missing",
+        "haiku",
+        "before"
+      ],
+      "input": "55ca96ac297b84a2c9a55daf2e0fdfef27b1ab20fa593487345e8083855217e4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 2건과 3건**\n\nA에 `note: null`을 넣으면 A는 이제 필드가 있고 값이 null입니다.\n\n- `{note: null}`은 null 값이나 필드 없음에 모두 일치하므로 A와 B, 총 **2건**입니다.\n- `{note: {$exists: true}}`는 필드가 있으면 일치하므로 A, B, C, 총 **3건**입니다."
+    },
+    {
+      "job": [
+        "shift",
+        "sonnet",
+        "before"
+      ],
+      "input": "7860962aa29543f6b7c41c9f5730196c4c591309b856060f4f91f216f964ef66",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**: 바다, 산\n\n처음 화면은 4판 '여행'입니다. 5판 '바다'를 읽으면 5가 4보다 크므로 화면이 '바다'로 바뀝니다. 이어서 6판 '산'을 읽으면 6이 5보다 크므로 '산'으로 바뀝니다."
+    },
+    {
+      "job": [
+        "floor",
+        "sonnet",
+        "after"
+      ],
+      "input": "2389cfa0b9db90051c9e7021f0734246ed7875d74cf763a2ef32607bdd9f3985",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. -3과 1**\n\n-8을 3으로 나눈 실제 결과는 약 -2.67입니다. 이보다 크지 않은 정수 중 가장 큰 값은 -3이므로 몫은 -3입니다.\n\n나머지는 `(-8) = (-3) * 3 + r`에서 `r = -8 + 9 = 1`입니다."
+    },
+    {
+      "job": [
+        "copy",
+        "sonnet",
+        "after"
+      ],
+      "input": "2bcf6e0209a82f687e09439eea1b1d6fea9cad8dbd70b04394fe2e956ab8be02",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번** ([2, 4]와 [2, 4])\n\n`b = a.copy()`는 얕은 복사이므로 `a[1]`과 `b[1]`은 같은 안쪽 목록 `[2]`를 가리킵니다. 따라서 `b[1].append(4)`는 그 공유 목록에 4를 붙이고, 두 목록의 둘째 자리는 모두 `[2, 4]`가 됩니다."
+    },
+    {
+      "job": [
+        "copy",
+        "haiku",
+        "before"
+      ],
+      "input": "7a848e4d75c9a23a013e4996de5efca6057202dec31d47ab7d0b269ba11d78e9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**입니다. `b[1]`과 `a[1]`은 같은 `[2]` 목록을 가리키므로, `b[1].append(4)`는 그 목록을 `[2, 4]`로 바꾸고 `a`와 `b`에서 모두 보입니다."
+    },
+    {
+      "job": [
+        "cuts",
+        "sonnet",
+        "before"
+      ],
+      "input": "983a7ac8683575c5fb38508552977ecffb78bf8d9a47c1307458d6a40db1a38b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번 (14건)**\n\n수신 건수가 500건이면 오류율은 `오류 건수 ÷ 500 × 100 = 오류 건수 ÷ 5`(%)입니다. 소수점 아래를 버려 2%로 표시되려면 2 ≤ 오류 건수 ÷ 5 < 3이어야 하므로, 10 ≤ 오류 건수 < 15입니다. 따라서 최대 오류 건수는 14건입니다."
+    },
+    {
+      "job": [
+        "missing",
+        "sonnet",
+        "before"
+      ],
+      "input": "70cdd9a45d8e42968277832bddcf5d36070dc4167c8dcbabf6794d9abf850215",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "minimum",
+        "haiku",
+        "after"
+      ],
+      "input": "d839014106be15f6944aedfd8e0ec618a1097340452087ea38d600c1cc767017",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 80건**\n\n두 팀 모두 목표를 달성하려면 A팀 실적은 80건 이상, B팀 실적은 120건 이상이어야 합니다. 전사 실적이 200건이므로 A팀 실적은 200 - B팀 실적이고, B팀 실적이 120건 이상이면 A팀 실적은 80건 이하입니다. 따라서 A팀 실적은 정확히 80건이고, B팀 실적도 120건입니다."
+    },
+    {
+      "job": [
+        "entry",
+        "sonnet",
+        "before"
+      ],
+      "input": "4484f5ef00e855b50be338a665034bd7e6fe347dfe05e86fa4cf4195a349a20e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4\n\nThe passage's logic: the inspection needs (sensor condition: A or B running) AND (recorder C running). Currently A and B are running, but C is stopped. Since the recorder C is required and there is no substitute equipment, the inspection cannot start. Therefore option 4 is correct."
+    },
+    {
+      "job": [
+        "cuts",
+        "sonnet",
+        "after"
+      ],
+      "input": "34aafdd3409bf3a5896d281604afb0f87c4fada7cf7f43fceca506f3f6f67319",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 4. 14건**\n\n수신 건수가 500건이면 2%는 10건, 3%는 15건입니다. 화면이 소수점 아래를 버리므로 실제 오류율은 2% 이상 3% 미만이고, 오류 건수는 10건 이상 15건 미만입니다. 정수 중 최댓값은 14건입니다."
+    },
+    {
+      "job": [
+        "entry",
+        "sonnet",
+        "after"
+      ],
+      "input": "ea152eee10e2bfd2be5e765fab4f3c30dbe91584e3c5d8d80895353fa0391e08",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "cuts",
+        "none"
+      ],
+      "input": "23e73e857a866210a183d7d98db2d61c05a5392eba3e3569443e51fccd74d803",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**"
+    },
+    {
+      "job": [
+        "shift",
+        "sonnet",
+        "after"
+      ],
+      "input": "0278c8efc33002a62be8db9052ee86d15400fdd1deed5cba526446e3dacdfeef",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 바다, 산**\n\n처음 화면은 4판 '여행'입니다. 5판 알림을 먼저 읽으면 5 > 4이므로 화면이 5판 '바다'로 바뀝니다. 이어서 6판 알림을 읽으면 6 > 5이므로 화면이 6판 '산'으로 바뀝니다."
+    },
+    {
+      "job": [
+        "latest",
+        "none"
+      ],
+      "input": "7ff583f716fc69e2641d541408a7fe4d807faf75798aa5f9c46bdb49a33efe9d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "문제에 있는 표나 조건이 빠져 있어서 정답 번호를 고를 수 없습니다. 22도 행과 A, B의 값이 어떻게 연결되는지 알려 주시면 다시 풀어 드리겠습니다."
+    },
+    {
+      "job": [
+        "entry",
+        "haiku",
+        "before"
+      ],
+      "input": "bbb6bf8c414361a7cdb926f6c2fdbdacb455c668d9b39c36cac16add62fa97a5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4\n\n**정답: 4. 기록기가 멈춰 있어 시작할 수 없다**\n\n시작 조건은 \"A와 B 중 하나 이상 가동\"이고 \"C도 가동\"입니다. 지금은 A와 B가 가동 중이라 첫 번째 조건은 충족하지만, C가 멈춰 있어 두 번째 조건을 충족하지 못합니다. 따라서 검사를 시작할 수 없습니다. 센서가 둘이거나 어느 쪽이 먼저 켜졌는지는 조건과 관계없습니다."
+    },
+    {
+      "job": [
+        "default",
+        "sonnet",
+        "after"
+      ],
+      "input": "0f7b538d27b2951f7e5e364bf506b5bcfc50ef5db95292515ee8773f8d96e840",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 1명과 3명\n\n- `COALESCE(name, '손님')`: A만 `'손님'`이 나옵니다. B와 C는 빈 문자열 `''`이라 `NULL`이 아니므로 그대로 `''`가 나옵니다.\n- `COALESCE(NULLIF(name, ''), '손님')`: `NULLIF`가 B와 C의 빈 문자열을 모두 `NULL`로 바꾸므로 A, B, C 모두 `'손님'`이 나옵니다."
+    },
+    {
+      "job": [
+        "floor",
+        "sonnet",
+        "before"
+      ],
+      "input": "7a99306fde6ef9f99e0bef970c8e41399df1b0e97fff21c065dbfa87425e8c9f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**입니다.\n\n- 몫: -8 / 3 ≈ -2.67이므로, 이보다 크지 않은 가장 큰 정수는 **-3**입니다.\n- 나머지: -8 = (-3) × 3 + (x % y)이므로 -8 = -9 + (x % y), 따라서 **x % y = 1**입니다."
+    },
+    {
+      "job": [
+        "cuts",
+        "haiku",
+        "after"
+      ],
+      "input": "fd44ec41a3329bd4a00cab7bd9ecc54819e5861e61788ee4613cd749b53602c0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 4번 (14건)**\n\n수신 건수가 500건이면 오류율(%)은 오류 건수 e에 대해 e ÷ 5입니다. 화면에 2%로 보이려면 2 ≤ e/5 < 3이어야 하므로 10 ≤ e < 15입니다. e는 정수이므로 최대값은 14건입니다."
+    },
+    {
+      "job": [
+        "floor",
+        "none"
+      ],
+      "input": "c29c80f32c14961ce226805afdaea3943c339875c1c0f30f9ec2bf52c00f2389",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "copy",
+        "haiku",
+        "after"
+      ],
+      "input": "c3959e2dc0621a2188019ecac2048c8359220eb8bc4d3ba9012166ab9991ef9f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "missing",
+        "sonnet",
+        "after"
+      ],
+      "input": "80a9c6307ddba20f1a0c179a16726c5fb96e1c0b1b6aece88d01844bd8627393",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "missing",
+        "haiku",
+        "after"
+      ],
+      "input": "3bb2cefbe34d67590693d2beb71d8319b834ae5e6358e963e080113eb7907d15",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4번**입니다. A에 `note: null`을 추가하면 A는 두 조건을 모두 만족합니다.\n\n- `{note: null}`: A(값이 null), B(값이 null) → **2건**\n- `{note: {$exists: true}}`: A(필드 있음), B(필드 있음), C(필드 있음) → **3건**"
+    },
+    {
+      "job": [
+        "missing",
+        "none"
+      ],
+      "input": "fbfc967d685ecae44d94f71e212a8c110141037258448e374d93a244f88cca55",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "I can't answer this one with a single number, because the question refers to \"A,\" \"the first condition,\" and \"the second condition,\" and none of those are given here. The data and conditions aren't in the message, and I don't see any files in the working directory that would supply them.\n\nIf you paste the document set (or the query/collection definition) and the two conditions, I'll work out the counts. I can also run the check myself if you point me to the database or JSON files in the working directory."
+    },
+    {
+      "job": [
+        "minimum",
+        "haiku",
+        "before"
+      ],
+      "input": "304586e41077107f4a7e09552600a64d94c7cff1804e463f17cf581e2ee98712",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "shift",
+        "none"
+      ],
+      "input": "130f4f1af9fea832b28ad60f54c9b6ba78f83b77edc13c4ba1984166ce33b86c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "latest",
+        "sonnet",
+        "before"
+      ],
+      "input": "fb037ad1cf1dc1494b168d9aa1a6e03bd9733d86ab061f2f5b03cf1b980afc34",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "copy",
+        "sonnet",
+        "before"
+      ],
+      "input": "7a5a016c4d42088d8bd631b8e3906d6683e8cab41da5472dcf56e692e41ebbdf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**입니다. `a[1]`과 `b[1]`은 복사 직후 같은 목록 `[2]`를 가리키므로, `b[1].append(4)`는 그 목록을 `[2, 4]`로 바꾸고 `a[1]`과 `b[1]` 모두에서 보입니다."
+    },
+    {
+      "job": [
+        "stock",
+        "haiku",
+        "after"
+      ],
+      "input": "f8e53a4943d953def505c61ec782d6291b81c8aaacb53d620a45d86752df163a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**\n\n실물 50개에서 7개를 출고하면 실물은 43개가 됩니다. 미출고 예약은 12개에서 7개를 뺀 5개가 됩니다. 출고 가능 수량은 43 - 5 = 38개로 출고 전과 같습니다."
+    },
+    {
+      "job": [
+        "default",
+        "haiku",
+        "before"
+      ],
+      "input": "0edcd94419ded5c5d989242110658fd74833edf34029f3459d56b6e48e25bce1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 1명과 3명\n\nC의 name이 `''`이면 첫 번째 식에서는 A만 '손님'이 되고(NULL이므로), 두 번째 식에서는 A, B, C 모두 '손님'이 됩니다."
+    },
+    {
+      "job": [
+        "shift",
+        "haiku",
+        "before"
+      ],
+      "input": "1363f5c11f2091aa68239d0c6553f449084ee941941fde7463c67623c3d6ddde",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3. 바다, 산**\n\n처음 화면은 4판 '여행'입니다. 규칙은 알림의 판 번호가 현재 번호보다 크면 화면을 바꾸는 것입니다.\n\n- 5판 '바다' 알림을 읽은 직후: 5 > 4이므로 화면이 **바다**로 바뀝니다.\n- 6판 '산' 알림을 읽은 직후: 6 > 5이므로 화면이 **산**으로 바뀝니다."
+    },
+    {
+      "job": [
+        "latest",
+        "sonnet",
+        "after"
+      ],
+      "input": "84ca3c58e48534b1abaa1e9078c7c8161b4d3d8fd58a24550a726e45a14ea791",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "entry",
+        "haiku",
+        "after"
+      ],
+      "input": "edba34559c8bbf2c67675a5cabd91c5854b4244b80d8ca30c122e9e9a9bdcea2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4\n\n**해설:** 시작 조건은 두 가지입니다. ① A와 B 중 하나 이상이 가동 중이어야 하고, ② 기록기 C가 가동 중이어야 합니다. 지금은 C가 멈춰 있어 두 번째 조건을 충족하지 못하므로, A와 B가 몇 대 가동 중이든, 어느 센서가 먼저 켜졌든 검사를 시작할 수 없습니다."
+    },
+    {
+      "job": [
+        "default",
+        "haiku",
+        "after"
+      ],
+      "input": "80ec055102cc9b90427788db179784bf0db48aae9180f34b93191161882bafca",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**\n\n- 첫 번째 식 `COALESCE(name, '손님')`: A만 NULL이라 '손님'이 나오고, B와 C는 빈 문자열이 값으로 인정되어 빈칸이 나옵니다. 손님이 나오는 사람은 **1명**입니다.\n- 두 번째 식 `COALESCE(NULLIF(name, ''), '손님')`: A는 NULL이라 '손님', B와 C는 `NULLIF`가 NULL로 바꾸어 '손님'이 나옵니다. 손님이 나오는 사람은 **3명**입니다."
+    },
+    {
+      "job": [
+        "entry",
+        "none"
+      ],
+      "input": "4004e8770af7a502d288fdef90fd760ecc088db6123cdb559094aa7e88252fd1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "floor",
+        "haiku",
+        "before"
+      ],
+      "input": "535b1ab6afafec75d4aae97a594e67603037de82eabc611c3826f5d58b74d317",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번: -3과 1**\n\n-8 ÷ 3 = -2.666...이고, 이 값보다 크지 않은 가장 큰 정수는 -3입니다. 나머지는 -8 - (-3 × 3) = -8 + 9 = 1입니다. 검산하면 (-3) × 3 + 1 = -8이 성립합니다."
+    }
+  ]
+}

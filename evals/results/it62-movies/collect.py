@@ -48,6 +48,7 @@ def ask(model, prompt, system=SYSTEM):
                 "json",
             ],
             cwd=folder,
+            stdin=subprocess.DEVNULL,
             text=True,
             timeout=180,
         )
