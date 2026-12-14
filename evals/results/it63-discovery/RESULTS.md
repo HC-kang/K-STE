@@ -22,16 +22,16 @@
 
 ## 카탈로그 검색과 설치본
 
-설명을 바꾸기 전 [skills.sh 소개](https://www.skills.sh/hc-kang/k-ste/k-ste)에는 12월 6일에 지운 문장이 남아 있었다. 같은 날 설치 명령으로 내려받은 스킬과 참고 자료 다섯 개는 당시 GitHub 파일과 일치했다. 설치 시험에서는 사용 통계 전송을 껐다.
+2026년 12월 14일에 [새 설명을 게시](https://github.com/HC-kang/K-STE/commit/78f668c9246fcca38adee04836ef751a244e454b)하기 전과 게시한 직후를 비교했다. 두 번 모두 [skills.sh 소개](https://www.skills.sh/hc-kang/k-ste/k-ste)에는 12월 6일에 지운 문장이 남아 있었다. 반면 게시한 뒤 빈 프로젝트에 설치한 스킬 본문과 참고 자료 다섯 개는 새 커밋과 일치했다. 설치 시험에서는 사용 통계 전송을 껐다.
 
-| 공개 검색어 | 변경 전 응답 목록 |
-|---|---:|
-| [k-ste](https://skills.sh/api/search?q=k-ste) | 6건 중 1번째 |
-| [한국어 글쓰기](https://skills.sh/api/search?q=한국어+글쓰기) | 30건 중 13번째 |
-| [한국어 기술 문서](https://skills.sh/api/search?q=한국어+기술+문서) | 35건에 없음 |
-| [korean technical writing](https://skills.sh/api/search?q=korean+technical+writing) | 13건에 없음 |
+| 공개 검색어 | 게시 전 | 게시 직후 |
+|---|---:|---:|
+| [k-ste](https://skills.sh/api/search?q=k-ste) | 6건 중 1번째 | 6건 중 1번째 |
+| [한국어 글쓰기](https://skills.sh/api/search?q=한국어+글쓰기) | 30건 중 13번째 | 30건 중 13번째 |
+| [한국어 기술 문서](https://skills.sh/api/search?q=한국어+기술+문서) | 35건에 없음 | 35건에 없음 |
+| [korean technical writing](https://skills.sh/api/search?q=korean+technical+writing) | 13건에 없음 | 13건에 없음 |
 
-공개 검색 응답의 `skills` 목록에서 `source`가 `hc-kang/k-ste`인 항목을 찾았다. 응답 목록은 조회 시점에 따라 달라질 수 있다. 스킬이 호출된 횟수로 검색 노출이나 사용자 수의 변화를 알 수 없다.
+공개 검색 응답의 `skills` 목록에서 `source`가 `hc-kang/k-ste`인 항목을 찾았다. 게시 직후 Skills CLI 1.11.0의 `npx skills find`에서도 `k-ste`로는 찾을 수 있었고, `한국어 기술 문서`와 `korean technical writing`으로는 찾지 못했다. 새 설명이 카탈로그에 표시된 뒤의 검색 효과는 확인하지 못했다.
 
 ## 재현과 복원
 
