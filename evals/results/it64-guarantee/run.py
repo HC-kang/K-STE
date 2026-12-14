@@ -221,7 +221,7 @@ def decision(rows, findings):
     return ok
 
 
-def report(folder, ratings=None):
+def graded(folder, ratings=None):
     path = folder / "data.json"
     rows = blind(load(path))
     if ratings:
@@ -231,7 +231,6 @@ def report(folder, ratings=None):
         findings = review["findings"]
         if review["sha256"] != digest(path.read_text()) or findings.keys() != rows.keys():
             raise ValueError("검수한 글과 응답이 다르다.")
-    counts = Counter()
     for key, row in rows.items():
         issues = findings[key]
         allowed = {"R"} if row["case"].startswith("S") else {"A", "G", "X"}
@@ -240,6 +239,45 @@ def report(folder, ratings=None):
             or not all(isinstance(value, str) and value.strip() for value in issues.values())
         ):
             raise ValueError(f"미검수 또는 근거 누락. {key}")
+    return rows, findings
+
+
+def compare(folder, ratings, second):
+    """두 검수자가 같은 자료를 읽었는지 확인하고 합의 전에 갈린 판정을 찾는다."""
+    if ratings and ratings.samefile(second):
+        raise ValueError("서로 다른 두 검수표를 지정한다.")
+    rows, a = graded(folder, ratings)
+    other, b = graded(folder, second)
+    if rows != other:
+        raise ValueError("검수하는 동안 응답이 바뀌었다.")
+    disagreements = 0
+    passed = 0
+    for key, row in rows.items():
+        left, right = a[key], b[key]
+        if left == right == "통과":
+            passed += 1
+            continue
+        if "통과" in (left, right):
+            disagreements += 1
+            label = "통과 여부"
+        elif left.keys() != right.keys():
+            label = "오류 종류"
+        elif left != right:
+            label = "판정 근거 문구"
+        else:
+            continue
+        print(key, row["case"], label, left, right)
+    n = len(rows)
+    print("통과 여부 일치", f"{n - disagreements}/{n}", f"{(n - disagreements) / n:.1%}")
+    print("둘 다 통과", passed, "둘 다 수정", n - passed - disagreements, "통과 여부 불일치", disagreements)
+    print("문구가 달라도 같은 뜻일 수 있다. 두 검수자가 따로 판정했는지는 확인하지 않는다.")
+
+
+def report(folder, ratings=None):
+    rows, findings = graded(folder, ratings)
+    counts = Counter()
+    for key, row in rows.items():
+        issues = findings[key]
         if issues == "통과":
             counts[row["case"], row["alias"], row["arm"]] += 1
         else:
@@ -262,13 +300,16 @@ if __name__ == "__main__":
     group.add_argument("--review", action="store_true", help="67차의 초안 검수를 대조한다.")
     group.add_argument("--skill", action="store_true", help="66차의 짧은판과 스킬을 쓴다.")
     group.add_argument("--split", action="store_true", help="65차 기록 분리 지침을 쓴다.")
-    parser.add_argument("command", choices=["collect", "sheet", "report"])
+    parser.add_argument("command", choices=["collect", "sheet", "report", "compare"])
     parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--ratings", type=Path, help="직접 채운 검수표를 집계한다.")
+    parser.add_argument("--second", type=Path, help="두 번째 검수표와 판정을 대조한다.")
     args = parser.parse_args()
-    if args.ratings and args.command != "report":
-        parser.error("--ratings는 report에서만 쓴다.")
+    if args.ratings and args.command not in ("report", "compare"):
+        parser.error("--ratings는 report와 compare에서만 쓴다.")
+    if (args.command == "compare") != bool(args.second):
+        parser.error("compare를 쓸 때만 --second로 두 번째 검수표를 지정한다.")
     folder = args.dir or HERE
     if args.command == "collect":
         if not args.dir or folder.resolve() == HERE:
@@ -278,5 +319,7 @@ if __name__ == "__main__":
         if not args.out:
             parser.error("비어 있는 검수표를 쓸 경로를 --out으로 지정한다.")
         save(args.out, sheet(blind(load(folder / "data.json"))))
+    elif args.command == "compare":
+        compare(folder, args.ratings, args.second)
     else:
         report(folder, args.ratings)

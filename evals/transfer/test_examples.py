@@ -259,8 +259,9 @@ class Examples(unittest.TestCase):
         self.assertEqual(info["index"]["expireAfterSeconds"], 60)
         docs = {r["doc"]["_id"]: r["doc"] for r in records}
         self.assertEqual(set(docs), {"A", "B"})
-        first, second = (datetime.fromisoformat(docs[name]["createdAt"].replace("Z", "+00:00"))
-                         for name in ("A", "B"))
+        first, second = (
+            datetime.strptime(docs[name]["createdAt"], "%Y-%m-%dT%H:%M:%S.%fZ") for name in ("A", "B")
+        )
         self.assertEqual(second - first, timedelta(milliseconds=30005))
         page = (folder / "README.md").read_text()
         self.assertIn("30.005초", page)

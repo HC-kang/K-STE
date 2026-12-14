@@ -6,6 +6,7 @@
 |---|---|
 | 같은 영화 예제에서 지침만 바꾸면 무엇이 달라지는가 | [실제 답변 여덟 편](../examples/insert-many/compare.md), [62차 검수](results/it62-movies/RESULTS.md) |
 | 이번 결과를 다음에도 보장한다고 단정하는가 | [영화 저장 순서 대조](../examples/insert-many/README.md#같은-입력이면-같은-영화가-남을까), [64-68차 검수](results/NOTES.md#64-68차-실행-기록과-보장-범위) |
+| MongoDB 예시를 읽고 Azure의 규칙을 혼동하는가 | [69차 참고 자료 검수](results/it69-references/RESULTS.md) |
 | 설명을 바꾼 스킬을 어떤 요청에서 불렀는가 | [63차 자동 호출 시험](results/it63-discovery/RESULTS.md) |
 | 앞부분이나 소제목만 읽거나 중간을 건너뛰면 어떤 근거가 빠지는가 | [부분 읽기 재검토](reader/exp/X17-partial/README.md), [실제 오답과 원문 비교](reader/exp/X17-partial/review.html) |
 | 기술 설명용 짧은판을 기존 스킬과 함께 써도 되는가 | [조합을 비교한 61차](results/it61-install/RESULTS.md) |

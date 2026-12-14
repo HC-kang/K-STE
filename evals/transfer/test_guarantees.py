@@ -50,6 +50,21 @@ class Guarantees(unittest.TestCase):
         self.assertEqual([r["arm"] for r in rows], ["simple", "detail"])
         self.assertEqual(quoted((folder / "RESULTS.md").read_text()), [r["text"] for r in rows])
 
+    def test_reference_pair(self):
+        folder = RESULTS / "it69-references"
+        rows = LOAD(folder / "data.json")["answers"]
+        pair = [r for r in rows if r["alias"] == "haiku" and r["case"] == "cosmos"]
+        self.assertEqual([r["arm"] for r in pair], ["before", "after"])
+        self.assertEqual(quoted((folder / "RESULTS.md").read_text()), [r["text"] for r in pair])
+        profile = runpy.run_path(str(folder / "profile.py"))
+        for ref in (profile["BASE"], profile["CANDIDATE"]):
+            git = subprocess.run(["git", "cat-file", "-e", ref], cwd=RESULTS, capture_output=True, check=False)
+            if git.returncode:
+                self.skipTest("69차 입력을 복원할 기준 커밋이 없다.")
+        output = subprocess.check_output([sys.executable, str(RUN), "--references", "report"], text=True)
+        self.assertIn("azure conclusions 8 8\nazure all 8 6\nother conclusions 11 12\n"
+                      "other all 7 8\nrewrite 4 4\nHOLD", output)
+
     def test_selected_pairs(self):
         for folder, arms in [
             (STUDY, ["five", "six"]),
@@ -94,6 +109,33 @@ class Guarantees(unittest.TestCase):
             path.write_text(json.dumps(sheet))
             with self.assertRaises(ValueError):
                 TRIAL["report"](STUDY, path)
+
+    def test_compare_disagreements(self):
+        rows = TRIAL["blind"](LOAD(STUDY / "data.json"))
+        sheet = TRIAL["sheet"](rows)
+        for record in sheet.values():
+            record["findings"] = "통과"
+        sheet["B02"]["findings"] = {"G": "근거 1"}
+        sheet["B03"]["findings"] = {"G": "근거 1"}
+        with tempfile.TemporaryDirectory() as folder:
+            left, right = [Path(folder) / name for name in ("a.json", "b.json")]
+            left.write_text(json.dumps(sheet))
+            sheet["B01"]["findings"] = {"X": "관련성"}
+            sheet["B02"]["findings"] = {"A": "결론"}
+            sheet["B03"]["findings"] = {"G": "근거 2"}
+            right.write_text(json.dumps(sheet))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                TRIAL["compare"](STUDY, left, right)
+            for term in ("B01", "B02", "오류 종류", "B03", "판정 근거 문구",
+                         "39/40 97.5%", "둘 다 통과 37 둘 다 수정 2 통과 여부 불일치 1"):
+                self.assertIn(term, out.getvalue())
+            with self.assertRaises(ValueError):
+                TRIAL["compare"](STUDY, left, left)
+            sheet["B01"]["text"] = "변경한 답변"
+            right.write_text(json.dumps(sheet))
+            with self.assertRaises(ValueError):
+                TRIAL["compare"](STUDY, left, right)
 
     def test_skill_profile(self):
         base = runpy.run_path(str(RESULTS / "it66-k6/profile.py"))["BASE"]

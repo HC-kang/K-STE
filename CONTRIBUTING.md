@@ -57,7 +57,7 @@
 
 ## 이번 기록과 다음 실행을 검수할 때
 
-[64-68차의 수집기](evals/results/it64-guarantee/run.py)에서 `sheet`는 판과 모델을 가린 검수표를 만든다. 아래 예는 65차다. 다른 실험을 보려면 `--split` 자리에 표의 옵션을 넣는다.
+[64-69차의 수집기](evals/results/it64-guarantee/run.py)에서 `sheet`는 판과 모델을 가린 검수표를 만든다. 아래 예는 65차다. 다른 실험을 보려면 `--split` 자리에 표의 옵션을 넣는다.
 
 | 비교 | 옵션 |
 |---|---|
@@ -66,8 +66,9 @@
 | [66차. 스킬 본문의 K6](evals/results/it66-k6/PREREG.md) | `--skill` |
 | [67차. 검수 요청](evals/results/it67-review/PREREG.md) | `--review` |
 | [68차. 질문과 자료의 구성](evals/results/it68-input/PREREG.md) | `--grouped` |
+| [69차. 기술 설명과 표현 참고 자료](evals/results/it69-references/PREREG.md) | `--references` |
 
-66차는 [기준 커밋](https://github.com/HC-kang/K-STE/tree/9468811d)이 있어야 한다. 68차의 검수표에는 같은 문제의 두 판에 원래 질문과 자료를 제시한다. 입력 형식과 답변의 표 형식은 채점하지 않는다.
+66차는 [기준 커밋](https://github.com/HC-kang/K-STE/tree/9468811d)이 있어야 한다. 68차의 검수표에는 같은 문제의 두 판에 원래 질문과 자료를 제시한다. 입력 형식과 답변의 표 형식은 채점하지 않는다. 69차는 [기존 참고 자료](https://github.com/HC-kang/K-STE/tree/63614e2f)와 [후보](https://github.com/HC-kang/K-STE/tree/d1aabb7d)가 모두 있어야 한다.
 
 1. 다음 명령으로 새 검수표를 만든다.
 
@@ -81,6 +82,14 @@
    ```sh
    python3 evals/results/it64-guarantee/run.py --split report --ratings /tmp/kste-65.json
    ```
+
+4. 두 검수자가 빈 표를 따로 채웠다면 다음 명령으로 판정이 갈린 글을 찾는다. 첫 검수표 대신 공개 판정을 쓰려면 `--ratings`와 그 경로를 뺀다.
+
+   ```sh
+   python3 evals/results/it64-guarantee/run.py --split compare --ratings /tmp/kste-65.json --second /tmp/kste-65-b.json
+   ```
+
+   통과 여부가 같은데 오류 종류나 근거 문구가 다르면 그 차이도 표시한다. 두 검수자가 같은 문제를 다르게 표현했을 수 있다. [검수 기준](docs/standard.md#검수-결과를-남기는-방법)에 따라 원자료와 두 판정을 함께 읽고 결정한다.
 
 ## 로컬 검사
 
