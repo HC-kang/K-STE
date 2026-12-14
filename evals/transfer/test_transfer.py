@@ -217,6 +217,7 @@ class Publication(unittest.TestCase):
                 "docs/glossary.md",
                 "docs/install.md",
                 "examples/ttl/README.md",
+                "examples/read-committed/README.md",
                 "examples/insert-many/README.md",
                 "examples/insert-many/response.md",
                 "examples/insert-many/compare.md",
@@ -226,7 +227,7 @@ class Publication(unittest.TestCase):
             )
         ]
         files.extend((REPO / "skills/k-ste/references").glob("*.md"))
-        for number in range(55, 71):
+        for number in range(55, 73):
             files.extend((ROOT.parent / "results").glob(f"it{number}-*/*.md"))
         files.extend(ROOT.glob("*.md"))
         for path in files:

@@ -1,4 +1,4 @@
-"""70차와 71차 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-72차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -37,14 +37,20 @@ CASES = load(HERE / "cases.json")
 SALT = "k-ste-70"
 
 
-def use_conditions():
-    """두 실험의 실행과 검수 방법은 같고 후보판과 문제, 검수 순서가 다르다."""
+def use_conditions(routing=False):
+    """시험별 후보판, 자료, 가린 번호를 선택한다."""
     global HERE, CASES, SALT, REMINDER
-    HERE = HERE.parent / "it71-conditions"
+    if routing:
+        HERE = HERE.parent / "it72-routing"
+        REVS["after"] = "8b3efa6b"
+        SALT = "k-ste-72"
+        REMINDER = ("median", "rate", "partition", "edit")
+    else:
+        HERE = HERE.parent / "it71-conditions"
+        REVS["after"] = "bc0b4be9"
+        SALT = "k-ste-71"
+        REMINDER = ("ledger", "loss", "partition", "edit")
     CASES = load(HERE / "cases.json")
-    REVS["after"] = "bc0b4be9"
-    SALT = "k-ste-71"
-    REMINDER = ("ledger", "loss", "partition", "edit")
 
 
 def digest(value):
@@ -458,16 +464,21 @@ def report(folder, rows, check=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "action", choices=("collect", "sheet", "probe", "verify", "report")
+        "action", choices=("collect", "sheet", "compare", "probe", "verify", "report")
     )
-    parser.add_argument(
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument(
+        "--routing", action="store_true", help="72차의 후보와 문제 사용"
+    )
+    options.add_argument(
         "--conditions", action="store_true", help="71차의 후보와 문제 사용"
     )
     parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--ratings", type=Path, nargs=2, metavar=("FIRST", "SECOND"))
     args = parser.parse_args()
-    if args.conditions:
-        use_conditions()
+    if args.conditions or args.routing:
+        use_conditions(args.routing)
     if args.dir is None:
         if args.action in ("collect", "probe"):
             parser.error("외부 실행은 --dir로 실험 폴더를 지정한다.")
@@ -480,6 +491,13 @@ def main():
         if not args.out:
             parser.error("sheet에는 --out이 필요하다.")
         save(args.out, sheet(rows))
+    elif args.action == "compare":
+        files = args.ratings or [args.dir / "first.json", args.dir / "second.json"]
+        a, b = map(load, files)
+        disputed = sorted(conflicts(rows, a, b))
+        print(f"{len(rows)}편 중 판정이 다른 글 {len(disputed)}편")
+        for n in disputed:
+            print(n, *a[n], "/", *b[n])
     elif args.action == "probe":
         probe(args.dir, rows)
     else:

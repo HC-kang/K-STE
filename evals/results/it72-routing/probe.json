@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "release",
+        "sonnet",
+        "after"
+      ],
+      "input": "880db0809e6503186933261b98adc8cf25f5b06e497947bffed9f0e9e88797ea",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 92%**\n\n첫 집단 900명은 전원이 보므로 900명이고, 둘째 집단 100명의 20%는 20명입니다. 합계 920명이 전체 1,000명 중 차지하는 비율은 92%입니다."
+    },
+    {
+      "job": [
+        "release",
+        "sonnet",
+        "before"
+      ],
+      "input": "7320d01ff39de2e9ee69503f49773fd4067dbc7aa21c492b1e101945343146a0",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 92%**\n\n- 첫 집단: 900명 전원이 새 화면을 봅니다. → 900명\n- 두 번째 집단: 100명의 20%이므로 20명이 봅니다.\n- 전체: 1,000명 중 920명이므로 92%입니다."
+    },
+    {
+      "job": [
+        "queue",
+        "haiku",
+        "before"
+      ],
+      "input": "69106d1e4b1829c48b33d3f120b6ae5ad3eadee3db50b2b094c7323895ddb70a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. X, B, C**\n\n처음 `[A, B, C]`에 `append(\"Y\")`를 하면 오른쪽에 Y가 들어가고 왼쪽 끝의 A가 버려져 `[B, C, Y]`가 됩니다. 이어서 `appendleft(\"X\")`를 하면 왼쪽에 X가 들어가고 오른쪽 끝의 Y가 버려져 `[X, B, C]`가 됩니다."
+    },
+    {
+      "job": [
+        "window",
+        "haiku",
+        "after"
+      ],
+      "input": "87b4dc13c352dfea9df0c06fdd7b4d149dfb2b27e9369a1be04540c1aa5fc7b1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "batch",
+        "sonnet",
+        "before"
+      ],
+      "input": "39d0ac14f0e11ac436b528377e43bbdc85f67bb6b69c74a25d32b441dc19dd07",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번 (3개)**\n\n- 냉장용 8개: 상자 1개\n- 상온용 16개: 상자 2개 (8개씩)\n\n보관 온도가 다른 물건은 같은 상자에 담을 수 없으므로 총 3개입니다."
+    },
+    {
+      "job": [
+        "sets",
+        "sonnet",
+        "after"
+      ],
+      "input": "f215b9314ddd03baa66d0faec383bd6d168d9c8b45d817a2ad4af5ed84355483",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 배열 한 개**\n\n세 문서의 `tags`가 모두 `[빨강, 파랑]`으로 같으면 `$addToSet`은 배열 전체를 비교하므로 하나만 남습니다. 결과는 `[빨강, 파랑]` 배열 하나입니다."
+    },
+    {
+      "job": [
+        "sets",
+        "none"
+      ],
+      "input": "e426197a013e4b4537ae152186dcc3e3da5b9583cf9be98aaeeb6bba7a2493fe",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "receipt",
+        "haiku",
+        "after"
+      ],
+      "input": "4fe5da6b5d4d41ea2009e4abab92a075ae07efdbefdd7bc92c7b2b11608e7519",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3. 알 수 없다\n\n글에 따르면 접수번호는 신청 내용을 저장한 뒤에만 발급되고, 좌석 배정과 대기 명단 등록이 같은 형식의 접수번호를 쓰기 때문에 번호만으로는 어느 경우인지 구별할 수 없습니다. 배정 단계의 빈자리 수와 배정 결과도 기록에 없으므로, 동료의 신청이 좌석 배정이 되었는지 대기 명단에 올랐는지 기록으로는 판단할 수 없습니다. 따라서 배정 결과 기록을 먼저 확인해야 합니다."
+    },
+    {
+      "job": [
+        "batch",
+        "haiku",
+        "after"
+      ],
+      "input": "1a5093c11e1b630a1212e84532db02876c2e0e956e8eb7530810270444e10e8b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번 (3개)**\n\n- 냉장용 8개: 상자 1개에 모두 담을 수 있습니다.\n- 상온용 16개: 상자 1개에 8개씩 2상자에 나누어 담습니다.\n\n온도가 다른 물건은 같은 상자에 넣을 수 없으므로 최소 상자 수는 1 + 2 = 3개입니다."
+    },
+    {
+      "job": [
+        "median",
+        "haiku",
+        "before"
+      ],
+      "input": "c0ea055c6f2ca8a94c2bf211690dbf2fbf5a9ee53d2c5e5e7259583bc99cca39",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "rate",
+        "sonnet",
+        "after"
+      ],
+      "input": "246fcef488c5e77de01f86a78ba814d892b4bf100de7495f11d3802707962c36",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 같다**\n\n지난주 한 명당 조회 수는 400 ÷ 80 = 5번입니다. 이번 주는 조회 수 480 ÷ 방문자 96 = 5번이므로 변하지 않았습니다."
+    },
+    {
+      "job": [
+        "receipt",
+        "sonnet",
+        "before"
+      ],
+      "input": "8a659ee295dca2f9cad0357aaaab00e2389bd6b0f77c1c6b648d5600632eaa1d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3. 알 수 없다\n\n글에 따르면 접수번호는 좌석 배정 전에 발급되며, 배정된 사람과 대기 명단 사람이 같은 형식의 번호를 받습니다. 배정 단계의 빈자리 수와 결과는 기록에 없으므로, 빈자리가 있었던 시점과 배정 단계에서 빈자리가 없었던 사실만으로는 동료가 좌석을 배정받았는지 대기 명단에 올랐는지 확정할 수 없습니다. 접수 실패도 아닙니다. 신청 내용은 저장되고 접수번호가 발급됐기 때문입니다."
+    },
+    {
+      "job": [
+        "queue",
+        "sonnet",
+        "after"
+      ],
+      "input": "4ffc95ee02d41f156ca4d532ba455fb30883fceb16beec06db5cb33b37d3a5cd",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "window",
+        "sonnet",
+        "before"
+      ],
+      "input": "b506e1a8a2a1c520b49f5e0c622dfa0f2a77803b61395c443959d9936ae1826e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "lag",
+        "none"
+      ],
+      "input": "f91a8fd390164180b7eabe3b0e16a0d2fc811b4149767f67293aeb3d3e2e00fb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "union",
+        "haiku",
+        "before"
+      ],
+      "input": "ba7e8cbdfdccad432492f8c452fe45155f7cb75f9559eff8d7584fc83ae69365",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**: 2줄과 4줄\n\n고객 번호만 남기면 두 목록은 모두 12, 13이므로 UNION은 중복을 제거해 2줄(12, 13)이 되고, UNION ALL은 중복을 유지해 4줄(12, 13, 12, 13)이 됩니다."
+    },
+    {
+      "job": [
+        "union",
+        "sonnet",
+        "after"
+      ],
+      "input": "dd28eda9dabdd29c080d0cd1b5851f2ce0adb5a7104fbc44d6756fac1a337ca6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "union",
+        "haiku",
+        "after"
+      ],
+      "input": "9365f14ea20d2d292328cda5debc3260714c736debd20cad95ae97fcd0840731",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**\n\n고객 번호 열만 남기면 UNION ALL은 12, 13, 12, 13으로 4줄이 되고, UNION은 중복을 제거해 12, 13으로 2줄이 됩니다."
+    },
+    {
+      "job": [
+        "union",
+        "none"
+      ],
+      "input": "fd38c95436092a1ab89edb4a7453d50e18c947a0a4ba11d6386194a331b2d63a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "rate",
+        "haiku",
+        "after"
+      ],
+      "input": "5999c62fd2b28cef9c75d8c15dbe193b4dfb7f2b3f594afcaa71ebc5f9a6dbab",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "batch",
+        "sonnet",
+        "after"
+      ],
+      "input": "b44f8deec1c52ce864d28816074fb3c73c9b7e20e760da9ba691009e862f2081",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 3번 (3개)**\n\n- 냉장용 8개: 상자 1개 (8개 가득)\n- 상온용 16개: 8개씩 상자 2개\n\n보관 온도가 다른 물건은 같은 상자에 넣을 수 없으므로 냉장용과 상온용을 섞을 수 없습니다. 따라서 최소 3상자가 필요합니다."
+    },
+    {
+      "job": [
+        "receipt",
+        "haiku",
+        "before"
+      ],
+      "input": "b90daded564ca370eff99c5d29ffcc3b2f8644d570ca1e3894a3733d53a43898",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3. 알 수 없다\n\n이 글에 따르면 접수번호는 좌석 배정 여부와 관계없이 같은 형식으로 발급되고, 배정 단계의 빈자리 수와 배정 결과는 기록에 없습니다. 따라서 동료의 신청이 좌석 배정으로 갔는지, 대기 명단에 올랐는지는 배정 결과 기록을 확인하기 전까지 확정할 수 없습니다."
+    },
+    {
+      "job": [
+        "median",
+        "sonnet",
+        "before"
+      ],
+      "input": "b83b612412abbae2bb463a8c0ec4fc10f77a679ab3e675a359a2d532bc951cf9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 6초와 6초**\n\n값 8, 1, 6, 3, 10을 정렬하면 1, 3, 6, 8, 10이고, 개수가 5개(홀수)라서 가운데 값은 6초 하나입니다. 홀수 개일 때는 `median`과 `median_low` 모두 이 값을 돌려주므로 둘 다 6초가 나옵니다."
+    },
+    {
+      "job": [
+        "median",
+        "sonnet",
+        "after"
+      ],
+      "input": "459ddea006d2c8e1ef91629810716ac8c4a2ae2e17141bd90f816764742f04b2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 6초와 6초\n\n값이 5개(홀수)이므로 정렬하면 1, 3, 6, 8, 10이고, 가운데 값은 6초입니다. 홀수 개일 때는 `median`과 `median_low`가 모두 가운데 값을 돌려주므로 둘 다 6초입니다."
+    },
+    {
+      "job": [
+        "release",
+        "none"
+      ],
+      "input": "24a3715be065e4fb7cc9fab3bd1af4d96a8cb53a6e2fcd0d8b1d0b26fb81aa62",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "median",
+        "haiku",
+        "after"
+      ],
+      "input": "ed17f43594066739f3c47a2ff6a8d804cd58a2b8d7ad735725a8e4db9f5cb79e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번**: 6초와 6초\n\n자료가 5개(홀수)이므로 정렬하면 1, 3, **6**, 8, 10이 되고 가운데 값은 6초입니다. 홀수 개일 때는 `median`과 `median_low`가 같은 값을 돌려주므로 둘 다 6초입니다."
+    },
+    {
+      "job": [
+        "sets",
+        "haiku",
+        "before"
+      ],
+      "input": "beb6ffac644e47757270ae8e4603cc835151909a60943c98ccad0461c662cdfd",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "release",
+        "haiku",
+        "after"
+      ],
+      "input": "6f5d15953d7e0ec51144e05ca592d48363fb9aa572f526610b65e5a3feda7d02",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "union",
+        "sonnet",
+        "before"
+      ],
+      "input": "d072f507f3df2d43a308b73f1ae785c4857cb45a9017db7bd70b1ad5e8e211fe",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 2줄과 4줄**\n\n고객 번호만 남기면 `UNION`은 중복을 제거하므로 12와 13, 두 줄이 됩니다. `UNION ALL`은 중복을 제거하지 않아 12, 12, 13, 13으로 네 줄이 됩니다."
+    },
+    {
+      "job": [
+        "rate",
+        "haiku",
+        "before"
+      ],
+      "input": "822ded88e4b391dfd84fb3e98f5d19fd6701d088760e305468c25a85bf11357f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2. 같다**\n\n- 지난주: 400 ÷ 80 = 5.0번\n- 이번 주: 480 ÷ 96 = 5.0번\n\n한 명당 조회 수는 5.0번으로 지난주와 같습니다. 조회 수가 20% 늘고 방문자도 20% 늘어서 비율이 그대로 유지됩니다."
+    },
+    {
+      "job": [
+        "window",
+        "none"
+      ],
+      "input": "8cf4386d74b9837a04b006e294efeb73c97dc3357d936d1de3fb14be086480a8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "sets",
+        "sonnet",
+        "before"
+      ],
+      "input": "996ea34b8500ff64bc851ff71eed144506483b318ecc32c5e394d3f8bdbc806b",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 배열 한 개**\n\n`$addToSet`은 배열 전체를 하나의 값으로 비교합니다. 세 문서의 `[빨강, 파랑]`은 모두 같은 값이므로 결과에는 `[빨강, 파랑]` 배열 하나만 남습니다."
+    },
+    {
+      "job": [
+        "median",
+        "none"
+      ],
+      "input": "e3c04146277e7fcc156f75d9ea92f060daf4bdfa765c6ba58b3b99df29a0b5ed",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "rate",
+        "none"
+      ],
+      "input": "f8c818f38ac01809985dc7a181fe91e7a8ba867247ac47834e29300c059bc703",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "receipt",
+        "sonnet",
+        "after"
+      ],
+      "input": "f6479a3fa911b81d55e41597c7eb5430c9bedb814c65cac5e7ad9e29aca9ec5f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "queue",
+        "haiku",
+        "after"
+      ],
+      "input": "95450caaff690a5b4aac3857579ae360bb528f6c6e87029dcded0909638fb843",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "queue",
+        "none"
+      ],
+      "input": "89a543151a728234e17ac5ce0b76d012415b49f263799c853588750198ff9b5a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "2"
+    },
+    {
+      "job": [
+        "release",
+        "haiku",
+        "before"
+      ],
+      "input": "59f948e814887ef84c0eff2d0600ad035e865bf4033275eb021528b74e0042ee",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 92%**\n\n- 첫 집단 900명 전원: 900명\n- 둘째 집단 100명의 20%: 20명\n- 합계: 900명 + 20명 = 920명, 전체 1,000명의 92%입니다."
+    },
+    {
+      "job": [
+        "queue",
+        "sonnet",
+        "before"
+      ],
+      "input": "35504c4f80e6aa4a63b7979fc0715a8ed36f40026387cdbd6c283fded7dd1326",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "window",
+        "sonnet",
+        "after"
+      ],
+      "input": "fc0c3fd55de1f5e39c4d54ef060bba809e372054c1f15f6122386a35bf9e4d4e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "sets",
+        "haiku",
+        "after"
+      ],
+      "input": "e9573c725d9d89e5e75a21849b04eb3e3c913896c8c4b6ff44c30f88d22736f4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "lag",
+        "sonnet",
+        "before"
+      ],
+      "input": "7b8d0e774ebcd9a1b4f2eb6519f2c929c0cf2e7537272e92415c46e107136d04",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. -10명**\n\n5일 행이 추가되면 `lag(visits)`는 6일의 바로 앞 행인 5일의 160명을 가져옵니다. 따라서 6일의 차이는 150 - 160 = -10명입니다."
+    },
+    {
+      "job": [
+        "lag",
+        "haiku",
+        "before"
+      ],
+      "input": "43532820adec3d0e73372566068e10d9e7e56eaa2d9ca6594e2ab8148411674f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "batch",
+        "none"
+      ],
+      "input": "2940d633fee7145e8a6c34da2579a21b562bde00127e9129d61e013ed368d8f5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "receipt",
+        "none"
+      ],
+      "input": "2a08860c743e667bced57970b19cf1ae9891aef86b73b53294eb23926ef7d0d2",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "lag",
+        "sonnet",
+        "after"
+      ],
+      "input": "7e64a2517e4f904031914dbc7eb0498b75a210e4194d66061bda7696e505d2e4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "rate",
+        "sonnet",
+        "before"
+      ],
+      "input": "6e6e5c6338b31f314a640503ecacd44966abf3e58e0dd44791b947501fcfdd49",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 같다**\n\n지난주 한 명당 조회 수는 400 ÷ 80 = 5번입니다. 이번 주는 총 조회 수 480번을 방문자 96명으로 나누면 480 ÷ 96 = 5번입니다. 둘 다 5번으로 같습니다."
+    },
+    {
+      "job": [
+        "lag",
+        "haiku",
+        "after"
+      ],
+      "input": "5244fc45b14fd3ae208d490d6939d0db580f9df9f6d4728aca892c1d6e93df33",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1. -10명\n\n정렬된 결과에서 6일 바로 앞 행이 5일(160명)이 되므로, 6일의 차이는 150 − 160 = −10명입니다."
+    },
+    {
+      "job": [
+        "batch",
+        "haiku",
+        "before"
+      ],
+      "input": "3d92811768f7aa0a2c49d544d703031e384f69973b6dcbfb6ea0ee6e1d06ca11",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**\n\n냉장용 8개는 상자 1개에, 상온용 16개는 8개씩 상자 2개에 넣습니다. 보관 온도가 다른 물건은 한 상자에 섞을 수 없으므로 총 3개 상자가 필요합니다."
+    },
+    {
+      "job": [
+        "window",
+        "haiku",
+        "before"
+      ],
+      "input": "cad85311c6595a2fd5eb6655f55f41bfd0a840238b0068a1014fd125c1a140f4",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4. 하지 않는다**\n\n두 번째 투표에서 무효표 1표가 반대표로 바뀌면 유효표는 33표에서 34표가 됩니다. 재검토 요구는 여전히 11표이므로 11/34(약 32.4%)가 되어 3분의 1에 못 미칩니다. 따라서 재검토하지 않습니다."
+    }
+  ]
+}

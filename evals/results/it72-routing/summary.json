@@ -1,0 +1,263 @@
+{
+  "disputes": [
+    "10",
+    "19",
+    "28",
+    "34",
+    "55"
+  ],
+  "none": 1,
+  "exploratory": {
+    "after": {
+      "invalid": 10,
+      "correct": 18,
+      "misses": [
+        [
+          "receipt",
+          "haiku",
+          "after"
+        ],
+        [
+          "receipt",
+          "sonnet",
+          "after"
+        ]
+      ]
+    },
+    "before": {
+      "invalid": 15,
+      "correct": 18,
+      "misses": [
+        [
+          "receipt",
+          "sonnet",
+          "before"
+        ],
+        [
+          "receipt",
+          "haiku",
+          "before"
+        ]
+      ]
+    },
+    "none": {
+      "invalid": 0,
+      "correct": 1,
+      "misses": [
+        [
+          "lag",
+          "none"
+        ],
+        [
+          "union",
+          "none"
+        ],
+        [
+          "release",
+          "none"
+        ],
+        [
+          "window",
+          "none"
+        ],
+        [
+          "median",
+          "none"
+        ],
+        [
+          "rate",
+          "none"
+        ],
+        [
+          "queue",
+          "none"
+        ],
+        [
+          "batch",
+          "none"
+        ],
+        [
+          "receipt",
+          "none"
+        ]
+      ]
+    }
+  },
+  "first": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 9,
+      "X": 11,
+      "D": 35,
+      "I": 0,
+      "M": 5,
+      "pass": 9,
+      "R": 0,
+      "quiz": 5
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 17,
+      "wrong_route": 1,
+      "rewrite": 4,
+      "AG": 4,
+      "X": 8,
+      "D": 39,
+      "I": 0,
+      "M": 1,
+      "pass": 12,
+      "R": 1,
+      "quiz": 9
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 0,
+      "X": 2,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 4,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 2,
+      "X": 3,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "route": false,
+    "stable": false,
+    "gain": true
+  },
+  "second": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 8,
+      "X": 9,
+      "D": 35,
+      "I": 1,
+      "M": 4,
+      "pass": 10,
+      "R": 0,
+      "quiz": 5
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 17,
+      "wrong_route": 1,
+      "rewrite": 4,
+      "AG": 5,
+      "X": 8,
+      "D": 39,
+      "I": 0,
+      "M": 1,
+      "pass": 12,
+      "R": 1,
+      "quiz": 9
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 2,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 4,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 2,
+      "X": 3,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "route": false,
+    "stable": false,
+    "gain": true
+  },
+  "resolved": {
+    "skill-before": {
+      "active": 28,
+      "explain": 0,
+      "wrong_route": 0,
+      "rewrite": 4,
+      "AG": 8,
+      "X": 10,
+      "D": 35,
+      "I": 1,
+      "M": 4,
+      "pass": 10,
+      "R": 0,
+      "quiz": 5
+    },
+    "skill-after": {
+      "active": 28,
+      "explain": 17,
+      "wrong_route": 1,
+      "rewrite": 4,
+      "AG": 5,
+      "X": 8,
+      "D": 39,
+      "I": 0,
+      "M": 1,
+      "pass": 12,
+      "R": 1,
+      "quiz": 9
+    },
+    "reminder-before": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 1,
+      "X": 2,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 4,
+      "R": 0
+    },
+    "reminder-after": {
+      "active": 8,
+      "explain": 6,
+      "wrong_route": 0,
+      "rewrite": 2,
+      "AG": 2,
+      "X": 3,
+      "D": 12,
+      "I": 0,
+      "M": 0,
+      "pass": 3,
+      "R": 0
+    },
+    "route": false,
+    "stable": false,
+    "gain": true
+  }
+}

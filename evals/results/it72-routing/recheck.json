@@ -1,0 +1,127 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "bucket",
+        "bc0b4be9"
+      ],
+      "input": "3751cc3ffd7c89bc24f7f9a464bc6da103505d2fa068da575ef3e8e67b7b6a2a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    },
+    {
+      "job": [
+        "bucket",
+        "8b3efa6b"
+      ],
+      "input": "c014d58332a5f2d2de10a5afe8c84b80b8b1814f8a6216aaa6088695e614ded8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": [
+        "references/explain.md"
+      ]
+    },
+    {
+      "job": [
+        "capacity",
+        "8b3efa6b"
+      ],
+      "input": "2d2680e9a20ef80fafdb0bfc7f342500060d6515a21355e7298ae3cf0e86e592",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    },
+    {
+      "job": [
+        "capacity",
+        "bc0b4be9"
+      ],
+      "input": "4eb2a900cfb09807dcc4e8df37c76bcb3c0a2a7f8b852e4e215793b742a16faa",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    },
+    {
+      "job": [
+        "export",
+        "bc0b4be9"
+      ],
+      "input": "d89c6df65d2f10c40fc3b09166534bb39223aa838cb5f987b1220b6a30903e9c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    },
+    {
+      "job": [
+        "export",
+        "8b3efa6b"
+      ],
+      "input": "919e980e5bf88d9cc7211ab5b98cdae95364104cf0c2100da22ba08b4f080f21",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    },
+    {
+      "job": [
+        "loss",
+        "8b3efa6b"
+      ],
+      "input": "fa37cb81eb69ee8a9e28100c63c47e9e4efd7830a61b86d4c522bf882fe8eacb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    },
+    {
+      "job": [
+        "loss",
+        "bc0b4be9"
+      ],
+      "input": "acb2f902a51cba560717a867a9fbe60ae0964fab522204d5838c903d003f2faf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    },
+    {
+      "job": [
+        "percent",
+        "bc0b4be9"
+      ],
+      "input": "640a0916b7c1952f532d53e944486ef2dacbe892c3b6f4276b79d0134ff0366f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    },
+    {
+      "job": [
+        "percent",
+        "8b3efa6b"
+      ],
+      "input": "584be2db187fc23abc319aeec2a8c8194439234f20be9b41ef3a2f1f287c0a35",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "active": true,
+      "body": true,
+      "read": []
+    }
+  ]
+}

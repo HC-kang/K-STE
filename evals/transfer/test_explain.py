@@ -127,11 +127,54 @@ class Reading(unittest.TestCase):
         self.assertFalse(RUN["thresholds"](totals)["route"])
 
     def test_published_first_pair_keeps_the_model_text(self):
-        rows = RUN["load"](STUDY / "data.json")["rows"]
-        result = (STUDY / "RESULTS.md").read_text()
-        for arm in ("before", "after"):
-            (row,) = (r for r in rows if r["job"] == ["skill", "ru", "haiku", arm])
-            quoted = "\n".join(
-                ("> " + line).rstrip() for line in row["text"].splitlines()
+        for study, case in [
+            (STUDY, "ru"),
+            (STUDY.parent / "it71-conditions", "ledger"),
+            (STUDY.parent / "it72-routing", "median"),
+        ]:
+            rows = RUN["load"](study / "data.json")["rows"]
+            result = (study / "RESULTS.md").read_text()
+            for arm in ("before", "after"):
+                (row,) = (r for r in rows if r["job"] == ["skill", case, "haiku", arm])
+                quoted = "\n".join(
+                    ("> " + line).rstrip() for line in row["text"].splitlines()
+                )
+                self.assertIn(quoted, result)
+
+    def test_repeat_cases_are_not_new_questions(self):
+        alternate = runpy.run_path(str(STUDY / "run.py"))
+        alternate["use_conditions"]()
+        rows = [{"job": list(j), "text": "본문"} for j in alternate["jobs"]()]
+        self.assertEqual(len(rows), 72)
+        self.assertTrue(
+            all(r["job"][0] == "reminder" for r in rows if r["job"][1] == "partition")
+        )
+        prompts = list(alternate["questions"](rows))
+        self.assertEqual(len(prompts), 50)
+        self.assertNotIn("partition", {key[0] for key, _ in prompts})
+        for key in ("pr", "partition", "edit"):
+            old = RUN["request"](RUN["CASES"][key])
+            job = ("reminder", key, "haiku", "before")
+            self.assertEqual(alternate["inputs"](job)[1], old)
+
+        ledger = alternate["inputs"](("skill", "ledger", "haiku", "after"))[1]
+        readme = (STUDY.parents[2] / "README.md").read_text()
+        self.assertEqual(readme.count(ledger), 1)
+
+    def test_two_reads_and_a_transfer(self):
+        folder = STUDY.parents[2] / "examples/read-committed"
+        records = (folder / "observed.txt").read_text().splitlines()
+        initial = (500, 300)
+        final = (initial[0] - 100, initial[1] + 100)
+        expected = [
+            ("Read Committed", "Alice first", initial[0], final[1]),
+            ("Read Committed", "Bob first", initial[1], final[0]),
+            ("Repeatable Read", "Alice first", initial[0], initial[1]),
+        ]
+        self.assertEqual(len(records), 8)
+        self.assertEqual(records[1], "before|500|300|800")
+        for i, (mode, order, first, last) in enumerate(expected):
+            self.assertEqual(
+                records[2 * i + 2], f"{mode}|{order}|{first}|{last}|{first + last}"
             )
-            self.assertIn(quoted, result)
+            self.assertEqual(records[2 * i + 3], "after|400|400|800")
