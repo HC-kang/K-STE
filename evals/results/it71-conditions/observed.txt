@@ -1,0 +1,21 @@
+PostgreSQL|17.12
+rank|1|100|1|1
+rank|1|100|1|1
+rank|1|90|3|2
+rank|1|90|3|2
+rank|1|70|5|3
+rank|2|100|1|1
+rank|2|90|2|2
+rank|2|90|2|2
+rank|2|90|2|2
+rank|2|70|5|3
+rank|2|60|6|4
+MongoDB|8.0.34
+limit-skip|4|5|6|7|8|9
+skip-limit|4|5|6|7|8|9
+shorter|6|7|8
+Python|3.12.13
+duration|130|11232000|3813|11235813.0
+duration|2|172800|5|172805.0
+zip|[(0, 'fee'), (1, 'fi'), (2, 'fo')]
+zip2|[(0, 'one'), (1, 'two')]

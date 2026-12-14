@@ -1,4 +1,4 @@
-"""70차 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70차와 71차 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -34,6 +34,17 @@ def save(path, data):
 
 
 CASES = load(HERE / "cases.json")
+SALT = "k-ste-70"
+
+
+def use_conditions():
+    """두 실험의 실행과 검수 방법은 같고 후보판과 문제, 검수 순서가 다르다."""
+    global HERE, CASES, SALT, REMINDER
+    HERE = HERE.parent / "it71-conditions"
+    CASES = load(HERE / "cases.json")
+    REVS["after"] = "bc0b4be9"
+    SALT = "k-ste-71"
+    REMINDER = ("ledger", "loss", "partition", "edit")
 
 
 def digest(value):
@@ -63,7 +74,8 @@ def instructions():
 
 
 def jobs():
-    for setup, names in (("skill", CASES), ("reminder", REMINDER)):
+    core = [name for name, c in CASES.items() if not c.get("reminder_only")]
+    for setup, names in (("skill", core), ("reminder", REMINDER)):
         for i, name in enumerate(names):
             for j, alias in enumerate(MODELS):
                 for arm in REVS if (i + j) % 2 == 0 else reversed(REVS):
@@ -225,7 +237,7 @@ def rows_for(folder):
 
 
 def blind(rows):
-    order = sorted(rows, key=lambda r: digest(["k-ste-70", r["job"]]))
+    order = sorted(rows, key=lambda r: digest([SALT, r["job"]]))
     return {f"{n:02d}": r for n, r in enumerate(order, 1)}
 
 
@@ -238,7 +250,7 @@ def sheet(rows):
         k: {
             field: v
             for field, v in c.items()
-            if field not in {"source", "probe", "choices", "answer"}
+            if field not in {"source", "probe", "choices", "answer", "reminder_only"}
         }
         for k, c in CASES.items()
     }
@@ -253,7 +265,11 @@ def questions(rows):
         if row["job"][0] == "skill" and "probe" in CASES[row["job"][1]]
     ]
     variants = [(r["job"][1:], r["text"]) for r in samples]
-    variants += [([name, "none"], "") for name, c in CASES.items() if "probe" in c]
+    variants += [
+        ([name, "none"], "")
+        for name, c in CASES.items()
+        if "probe" in c and not c.get("reminder_only")
+    ]
     for job, passage in sorted(variants, key=lambda pair: digest(pair[0])):
         case = CASES[job[0]]
         options = "\n".join(f"{i}. {s}" for i, s in enumerate(case["choices"], 1))
@@ -444,9 +460,18 @@ def main():
     parser.add_argument(
         "action", choices=("collect", "sheet", "probe", "verify", "report")
     )
-    parser.add_argument("--dir", type=Path, default=HERE)
+    parser.add_argument(
+        "--conditions", action="store_true", help="71차의 후보와 문제 사용"
+    )
+    parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    if args.conditions:
+        use_conditions()
+    if args.dir is None:
+        if args.action in ("collect", "probe"):
+            parser.error("외부 실행은 --dir로 실험 폴더를 지정한다.")
+        args.dir = HERE
     if args.action == "collect":
         collect(args.dir)
         return

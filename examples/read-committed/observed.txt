@@ -1,0 +1,8 @@
+PostgreSQL|17.12
+before|500|300|800
+Read Committed|Alice first|500|400|900
+after|400|400|800
+Read Committed|Bob first|300|400|700
+after|400|400|800
+Repeatable Read|Alice first|500|300|800
+after|400|400|800
