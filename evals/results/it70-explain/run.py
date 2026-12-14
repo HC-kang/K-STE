@@ -1,4 +1,4 @@
-"""70-81차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-82차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -41,7 +41,7 @@ SALT = "k-ste-70"
 def select_study(number, *, extra=False):
     """시험별 후보판, 자료, 가린 번호를 선택한다."""
     global HERE, CASES, SALT, REMINDER
-    if number in (77, 79, 80, 81) and not extra:
+    if number in (77, 79, 80, 81, 82) and not extra:
         raise ValueError(f"{number}차는 별도 PR만 검수했다.")
     folder, rev, topics = {
         70: ("it70-explain", "20b1f7d5", ("ru", "binding")),
@@ -56,6 +56,7 @@ def select_study(number, *, extra=False):
         79: ("it79-evidence", "c590eada", ("count", "counter")),
         80: ("it80-only", "1b9b0179", ("count", "counter")),
         81: ("it81-copy", "93f619ec", ("count", "counter")),
+        82: ("it82-topic", "2b8092a3", ("count", "counter")),
     }[number]
     HERE = RESULTS / folder
     REVS["after"] = rev
@@ -526,6 +527,7 @@ def main():
         (79, "evidence", "다섯"),
         (80, "only", "다섯"),
         (81, "copy", "여섯"),
+        (82, "topic", "여섯"),
     ]:
         options.add_argument(
             f"--{name}-extra",

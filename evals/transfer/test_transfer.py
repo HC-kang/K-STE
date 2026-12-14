@@ -188,6 +188,8 @@ class Publication(unittest.TestCase):
             self.assertEqual((prompt.count(start), prompt.count(end)), (1, 1))
             block = prompt.split(start)[1].split(end)[0].strip()
             self.assertTrue(block)
+            label = {"short": "짧은판", "full": "전체판"}[mode]
+            self.assertIn(f"| {label} | {len(block):,}자 |", prompt)
             if mode == "short":
                 self.assertLessEqual(len(block), 1500)
         body = (REPO / "skills/k-ste/SKILL.md").read_text().split("---", 2)[2]
@@ -228,7 +230,7 @@ class Publication(unittest.TestCase):
             )
         ]
         files.extend((REPO / "skills/k-ste/references").glob("*.md"))
-        for number in range(55, 79):
+        for number in range(55, 83):
             files.extend((ROOT.parent / "results").glob(f"it{number}-*/*.md"))
         files.extend(ROOT.glob("*.md"))
         for path in files:
