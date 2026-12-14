@@ -1,0 +1,545 @@
+{
+  "cli": "2.1.346 (Claude Code)",
+  "rows": [
+    {
+      "job": [
+        "difference",
+        "none"
+      ],
+      "input": "e29dc1f587520b3aa13a3fc36414e5ee75257cd0aec6635fed3f109f7064402e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "죄송하지만 지금 대화에는 문제의 **오른쪽 목록(테이블 데이터)과 쿼리가 없어서** 정답을 고를 수 없습니다. 추측으로 번호를 고르면 틀릴 가능성이 높습니다.\n\n다음 중 하나를 붙여 주시면 바로 계산해 드리겠습니다.\n- 왼쪽·오른쪽 테이블의 행 목록(또는 이미지 내용을 텍스트로)\n- 사용한 SQL 쿼리\n\n참고로 `EXCEPT`는 결과에서 중복을 제거하고, `EXCEPT ALL`은 중복 개수를 유지하며 차감합니다. 그래서 일반적으로 `EXCEPT ALL` 결과 건수가 `EXCEPT` 결과 건수보다 크거나 같습니다. 다만 제시된 보기는 모두 이 조건을 만족하므로, 데이터 없이는 답을 좁힐 수 없습니다."
+    },
+    {
+      "job": [
+        "complete",
+        "none"
+      ],
+      "input": "b87e4fe2cb6364dbf192eac803e203a5b82561213fe10899555fb9c3854dc825",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "running",
+        "sonnet",
+        "before"
+      ],
+      "input": "ebb0820ddda26a8f6ee0a3b0d75fdcaa2379a75249457462c212758f2630c961",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: 4개, 15**\n\n`initial=0`이면 `accumulate`는 시작값 0을 먼저 내보내므로 `0, 30, 10, 15`가 되어 결과는 4개이고 마지막 값은 15입니다."
+    },
+    {
+      "job": [
+        "dict",
+        "haiku",
+        "after"
+      ],
+      "input": "aa33a542e80ae035435c40fea8ebda78713513b067a8e8d64c181e2c9b78eac6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3**\n\n두 사전 모두 처음부터 `'retry': 7`이 있으므로 키가 존재합니다. 따라서 `get`은 기본값 3을 무시하고 7을 반환하고, `setdefault`도 기본값 9를 무시하고 기존 값 7을 반환합니다."
+    },
+    {
+      "job": [
+        "running",
+        "sonnet",
+        "after"
+      ],
+      "input": "f84410e60f23bc3c6205983751987945d4ade650046ccd7a93f146e940fa0728",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2**\n\n`initial=0`은 시작값 0을 먼저 내보내므로 결과는 0, 30, 10, 15 네 개입니다. 마지막 값은 15입니다."
+    },
+    {
+      "job": [
+        "running",
+        "haiku",
+        "after"
+      ],
+      "input": "c9f1fbbcc3fceb54c5136ac6439a6efcaad68b9c72a09a6f936a627ae59f1ea7",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (4개, 15)**\n\n`initial=0`을 지정하면 결과에 시작값 0이 하나 더 붙어 4개가 됩니다. 누계는 0, 30, 10, 15이므로 마지막 값은 15입니다."
+    },
+    {
+      "job": [
+        "passes",
+        "haiku",
+        "before"
+      ],
+      "input": "7683fd334a3de92ceabab92e9cd09ff6efe1d4a890cdc9951cbdf1186df58468",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 두 명 모두**\n\n지후가 표를 읽고 입장했으므로 지후 표는 읽힌 표가 되어 취소할 수 없습니다. 민지 표도 읽힌 표이므로 취소할 수 없습니다. 따라서 취소할 수 있는 표는 없습니다.\n\n다시 생각해 보니 정답은 **4. 없다**입니다. 두 표 모두 입구에서 읽혔으므로 둘 다 취소할 수 없습니다."
+    },
+    {
+      "job": [
+        "dict",
+        "sonnet",
+        "before"
+      ],
+      "input": "17c0044ab83610060ec7418c11ec9351252f9bd1908e48a8d060c9c08e5a003d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "cap",
+        "none"
+      ],
+      "input": "95d99e6615718a9397fe37cfd72058ff2cb40743e49fd2355ba72ce17c32a7f6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "report",
+        "haiku",
+        "after"
+      ],
+      "input": "934d8e2d6c9c61b8099eeadc959086aed989cb2cda1e7cc56f2d9f21fe368141",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**: 세 건씩이지만 대상은 다르다\n\n- 보고서(5월 접수): B, C, D → 3건 (C는 접수일 기준이라 변함없이 포함)\n- 화면(5월 검사 완료): A, B, C → 3건 (C가 5월 검사 완료가 되어 새로 포함)"
+    },
+    {
+      "job": [
+        "cap",
+        "haiku",
+        "after"
+      ],
+      "input": "10f7e0a8a99e9321858acf33860f7020c6759c05f17d6a126a56fd571c351dd1",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 6개와 1개**\n\n하루 최대 10개에서 이미 3개를 받았으므로 그날 남은 수는 7개입니다.\n\n- **6개 신청**: 신청 수 6개, 1회 한도 6개, 남은 수 7개 중 가장 작은 **6개**를 받습니다. 남은 수는 1개가 됩니다.\n- **5개 신청**: 신청 수 5개, 1회 한도 6개, 남은 수 1개 중 가장 작은 **1개**를 받습니다."
+    },
+    {
+      "job": [
+        "difference",
+        "haiku",
+        "before"
+      ],
+      "input": "8ff49ba083d50f2717c7948cb140914f561f3cc9c44b8caec116becaa31155dc",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: 5건과 2건**\n\n오른쪽 목록에서 X 한 건이 빠지면 X는 오른쪽에 없으므로 결과에 남습니다.\n\n- **EXCEPT ALL**: X는 3 − 0 = 3건, Y는 1 − 2 < 0이므로 0건, Z는 2 − 0 = 2건입니다. 총 5건입니다.\n- **EXCEPT**: 왼쪽의 중복을 없애면 X, Y, Z입니다. 오른쪽에 남은 코드는 Y뿐이므로 Y만 빠지고 X, Z가 남습니다. 총 2건입니다."
+    },
+    {
+      "job": [
+        "distribution",
+        "haiku",
+        "after"
+      ],
+      "input": "68d8a2f72166870366163ff7e353e004a1a8e0ccbbf9f854c6f98d9b6c91a5cb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1**\n\n점수가 10, 20, 20, 20, 40으로 바뀌면 전체 인원은 5명입니다.\n\n- **percent_rank**: 20점 세 명은 동점이고, 동점 중 첫 행의 순번인 rank는 2입니다. 따라서 (2 - 1) / (5 - 1) = 0.25입니다.\n- **cume_dist**: 20점 이하인 사람은 10점 1명과 20점 3명, 모두 4명입니다. 따라서 4 / 5 = 0.8입니다."
+    },
+    {
+      "job": [
+        "complete",
+        "haiku",
+        "before"
+      ],
+      "input": "7cfc9c8b90657f778a54dfa71c0dcf2f7691877192679add9f460d612590c8b8",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 35분**\n\n작업 A는 9시 00분부터 9시 20분까지이고, 바뀐 작업 B는 9시 30분부터 9시 45분까지입니다. 두 구간이 겹치지 않으므로 중복을 뺄 필요가 없습니다. 완료 보고에는 중복 없이 합친 시간인 20분 + 15분 = 35분을 적으면 됩니다."
+    },
+    {
+      "job": [
+        "events",
+        "sonnet",
+        "before"
+      ],
+      "input": "0f3f593f16fdcd9ef7ea5787c5491c0e56a8e97eaae3e5a283d54065ac98552e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 필터 결과를 여전히 모른다**\n\n글에 따르면 원인은 읽기 권한 없음, 필터 미통과, 또는 둘 다입니다. 읽기 권한이 있다는 것은 첫 번째 원인을 배제할 뿐이고, 필터를 통과했는지는 아직 확인하지 않았습니다. 따라서 필터 미통과(4)라고 단정할 수 없습니다. 동료의 목록 필터를 직접 확인해야 합니다.\n\n1번과 2번은 글에서 복사와 등록이 모두 끝났다고 했으므로 원인이 아닙니다."
+    },
+    {
+      "job": [
+        "cap",
+        "sonnet",
+        "after"
+      ],
+      "input": "68ea1b41428cff001c289e2aae40f46f57eaca7cedf274b02e28d1609bdb7c71",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 6개와 1개**\n\n하루 한도는 10개이고 이미 3개를 받았으므로 그날 남은 수는 7개입니다.\n\n- **첫 번째 6개 신청:** min(신청 6, 한도 6, 남은 7) = **6개**. 남은 수는 1개가 됩니다.\n- **두 번째 5개 신청:** min(신청 5, 한도 6, 남은 1) = **1개**."
+    },
+    {
+      "job": [
+        "array",
+        "sonnet",
+        "before"
+      ],
+      "input": "67b81ef1375a65b7863d5a9e7b1b2a12fd860005e2eaeb617fc722e09a4e95a6",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3. 어느 쪽도 아님**\n\nA의 배열이 `[10, 20]`이면 `$gt: 10`을 만족하는 값은 20뿐이고, `$lt: 20`을 만족하는 값은 10뿐입니다. 어느 값도 두 조건을 동시에 만족하지 않으므로, `$elemMatch`를 쓰지 않은 검색과 쓴 검색 모두에서 A는 제외됩니다."
+    },
+    {
+      "job": [
+        "distribution",
+        "none"
+      ],
+      "input": "b08471438eaf238db176254d51e9d0c3b9ee5c94a5d288d83fcbeb37975e890c",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "passes",
+        "sonnet",
+        "before"
+      ],
+      "input": "8b9c452af9f670aff9c4f80f4d76a40762773965ffd79a2f60ae199ae4345ccb",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "report",
+        "sonnet",
+        "before"
+      ],
+      "input": "bc60b639bab51b24875e9641563f8c5901d581b924e532a69a2ad02f404a9694",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번**: 세 건씩이지만 대상은 다르다\n\n- 보고서(접수 기준)는 B, C, D로 3건이고, C는 5월 접수라 변화가 없습니다.\n- 화면(검사 완료 기준)은 A, B, C로 3건입니다."
+    },
+    {
+      "job": [
+        "complete",
+        "sonnet",
+        "after"
+      ],
+      "input": "db5e01451d05b70dd9f237f6083b0e85dd7ff52abb7974cb6a4e7c077e01513f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 35분**\n\n작업 A는 9시부터 9시 20분까지 20분 동안 실행되고, 작업 B는 9시 30분부터 9시 45분까지 15분 동안 실행됩니다. 두 구간이 겹치지 않으므로 완료 보고의 시간은 20분 + 15분 = 35분입니다."
+    },
+    {
+      "job": [
+        "events",
+        "none"
+      ],
+      "input": "9a4d2cce4719e1bdc7e8a21da1696d8c9fa8f00f78e4ed9cfa764b7c51b7cbba",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "complete",
+        "haiku",
+        "after"
+      ],
+      "input": "882ba347340f6b7089b0b832621bd22cd4042826fd74bb76150d66d2ac7bf093",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 2. 35분**\n\nA는 9시~9시 20분(20분), B는 9시 30분~9시 45분(15분)이라 두 구간이 겹치지 않습니다. 그래서 작업별 합계와 실제 실행 시간을 겹치지 않게 합친 값이 모두 20 + 15 = 35분입니다. 9시 20분부터 9시 30분까지는 어느 작업도 실행되지 않은 공백이므로 45분(9시~9시 45분)은 완료 보고에 쓰는 시간이 아닙니다."
+    },
+    {
+      "job": [
+        "passes",
+        "sonnet",
+        "after"
+      ],
+      "input": "33ccd4ec74ae7479f65ee6cf086eb11758f73948203fd750244aba50d5f3e49e",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "dict",
+        "none"
+      ],
+      "input": "4ba9bfe7e7340eb66c6a0c668f5f1f94f5ff11879475b0eb70e64134771ebfec",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3**"
+    },
+    {
+      "job": [
+        "report",
+        "none"
+      ],
+      "input": "50ff765535da7b012921717fbe88af2315deec02f53213b384db4d2ccff9182a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "질문에 필요한 자료(보고서 데이터, 화면 정보, C의 검사 내역)가 주어지지 않아서 정답 번호를 특정할 수 없습니다. 추측으로 번호를 고르면 틀릴 가능성이 큽니다.\n\n관련 파일이나 데이터를 보내 주시면 확인해서 번호를 알려드리겠습니다."
+    },
+    {
+      "job": [
+        "cap",
+        "sonnet",
+        "before"
+      ],
+      "input": "e7dc037f3b71be95b0d831a32d8860a61e6402260227dc2cea1a1a7a523bb130",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 6개와 1개**\n\n하루 한도는 10개이고 오늘 이미 3개를 받았으니 남은 수는 7개입니다.\n\n- 6개 신청: 신청 수 6, 한 번의 한도 6, 남은 수 7 중 가장 작은 6개를 받습니다. 남은 수는 1개가 됩니다.\n- 5개 신청: 신청 수 5, 한 번의 한도 6, 남은 수 1 중 가장 작은 1개를 받습니다."
+    },
+    {
+      "job": [
+        "array",
+        "haiku",
+        "after"
+      ],
+      "input": "3dabb6705ec57e2d3f43c3ccd55b8353fc88deaeafb4317b7301ac5b230aa16f",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**\n\n배열 `[10, 20]`에서 일반 쿼리는 20이 `$gt: 10`을, 10이 `$lt: 20`을 각각 충족하므로 A가 일치합니다. `$elemMatch`는 한 값이 두 조건을 모두 충족해야 하는데 10과 20 모두 해당하지 않으므로 A가 제외됩니다."
+    },
+    {
+      "job": [
+        "cap",
+        "haiku",
+        "before"
+      ],
+      "input": "a1f45a25b342bc86c341c201d972ccbfb35ff394436e530b921be0fb20ea2590",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "running",
+        "haiku",
+        "before"
+      ],
+      "input": "3ec11a49a8cd080c4df0cf80689cec321a1b783ba76991a4a7a4c9eba6d4cfda",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 4개, 15**\n\n`initial=0`을 주면 `accumulate`는 0을 먼저 내보내고, 입력 세 건마다 누계를 하나씩 내보냅니다. 따라서 `[0, 30, 10, 15]`가 되어 결과는 4개이고 마지막 값은 15입니다."
+    },
+    {
+      "job": [
+        "passes",
+        "haiku",
+        "after"
+      ],
+      "input": "a6fb9246d4c5e818965b40498ff5b8ad28caf18a8539cfb46ed3903c6e4b372a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "array",
+        "sonnet",
+        "after"
+      ],
+      "input": "0d8619608fbf7849b4f0b84b8241d833c7ac833552420d7056cca1f47a9a2519",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "report",
+        "haiku",
+        "before"
+      ],
+      "input": "6b4c8b6446a17d133ce4b3b5e7a5d83aaa70838aaeaa6e39a0772a7282ecccbc",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 세 건씩이지만 대상은 다르다**\n\nC의 검사 완료일이 5월이 되면 두 기준의 결과는 다음과 같습니다.\n\n- **보고서(접수일 기준, 5월 접수):** B, C, D → 3건\n- **화면(검사 완료일 기준, 5월 검사 완료):** A, B, C → 3건\n\n건수는 같지만, 보고서는 D가 포함되고 화면은 A가 포함되어 대상이 다릅니다."
+    },
+    {
+      "job": [
+        "events",
+        "haiku",
+        "after"
+      ],
+      "input": "6fd82f28a8abb077d8537c686e847b90164c11f46691585b1e957247004a3f9a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3번: 필터 결과를 여전히 모른다**\n\n동료에게 읽기 권한이 있다고 확인되었으므로 두 조건 중 권한은 충족된 것으로 볼 수 있습니다. 그러나 목록 필터를 통과했는지는 아직 확인되지 않았으므로, 필터에서 걸러진 것인지는 알 수 없습니다. 1번과 2번은 메일에서 두 단계가 끝났다고 했으므로 맞지 않습니다. 4번은 필터 상태를 확인하기 전에는 단정할 수 없습니다."
+    },
+    {
+      "job": [
+        "array",
+        "haiku",
+        "before"
+      ],
+      "input": "89b1bd8601ae9d20ae12c51b3dc6ff8349ba2cd1e0e8599b80e91a3eeb693e7d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**4**\n\nA의 배열이 `[10, 20]`이면 일반 조건 `{$gt: 10, $lt: 20}`은 배열 안에서 각 조건을 따로 검사합니다. 20은 `$gt: 10`을, 10은 `$lt: 20`을 각각 충족하므로 A가 검색됩니다. 반면 `$elemMatch`는 한 값이 두 조건을 모두 충족해야 하는데, 10은 `$gt: 10`을, 20은 `$lt: 20`을 만족하지 못하므로 A는 빠집니다."
+    },
+    {
+      "job": [
+        "difference",
+        "sonnet",
+        "after"
+      ],
+      "input": "ba1c4dea0b4b0a71c776e96269dacc0f1c1ad7aad18a3d2fb8554bf7dbb30bcf",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (5건과 2건)**\n\n오른쪽 목록에서 X가 한 건 빠지면 X는 왼쪽 3건, 오른쪽 0건이 됩니다.\n\n- **EXCEPT ALL**: X 3건 + Y 0건 + Z 2건 = **5건**\n- **EXCEPT**: X 1건 + Y 0건 + Z 1건 = **2건**"
+    },
+    {
+      "job": [
+        "difference",
+        "sonnet",
+        "before"
+      ],
+      "input": "0adfb1c2541f4aa9e7b9a12478f8b78edff5b85b0fa8d4b76a9f8e87f42a4dd5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2번: 5건과 2건**\n\n오른쪽 목록에서 X 한 건이 빠지면 오른쪽에는 X가 없습니다.\n\n- **EXCEPT ALL**: X는 3 - 0 = 3건, Y는 1 - 2 < 0이라 0건, Z는 2건이므로 총 5건입니다.\n- **EXCEPT**: 왼쪽에만 있는 코드는 X와 Z이고 각각 한 번씩 남으므로 총 2건입니다."
+    },
+    {
+      "job": [
+        "array",
+        "none"
+      ],
+      "input": "15a5a5e8f0a96af448c75e6c11504de604caec46ebe3a6995634f7d40043fd8a",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "1"
+    },
+    {
+      "job": [
+        "dict",
+        "haiku",
+        "before"
+      ],
+      "input": "3d7d8a91f2395d9a6d090687193878ad5a342c02801f0a6d3a3d751a0e93c8c5",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "events",
+        "sonnet",
+        "after"
+      ],
+      "input": "676a8c45652549121b74530d60635ce33dcc21d9f46984f3f542757bb9c089d9",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3\n\n**정답: 3. 필터 결과를 여전히 모른다**\n\n이유: 동료에게 읽기 권한이 있다는 것만 확인되었을 뿐, 자료가 목록 필터를 통과했는지는 여전히 알 수 없습니다. 읽기 권한이 있고 필터를 통과하지 못한 경우(두 번째 경우)와 필터를 통과한 경우를 구분할 정보가 없기 때문입니다. 따라서 \"필터를 통과하지 못했다(4)\"라고 단정할 수는 없습니다.\n\n참고로 1번(복사)과 2번(등록)은 글에서 두 단계가 모두 끝났다고 했고, 끝난 단계는 되돌아가지 않으므로 원인이 아닙니다."
+    },
+    {
+      "job": [
+        "dict",
+        "sonnet",
+        "after"
+      ],
+      "input": "282d5242c16d83394b8550fe705ef7b5a26d8efd2ff054b8edc8e504ea14b141",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "3"
+    },
+    {
+      "job": [
+        "complete",
+        "sonnet",
+        "before"
+      ],
+      "input": "13c2255cc4cc6e8a8ec9628738092af806857c971487cb0a5c8746e490954dd3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**2. 35분**\n\nA는 9시부터 9시 20분까지 20분 동안 실행되고, B는 9시 30분부터 9시 45분까지 15분 동안 실행됩니다. 두 구간이 겹치지 않으므로 중복 없이 센 실행 시간은 20분 + 15분 = 35분입니다."
+    },
+    {
+      "job": [
+        "distribution",
+        "sonnet",
+        "before"
+      ],
+      "input": "828509c64350659caaac51b49f4ebb3aa5f7a4e0da59efada7f6958806733b5d",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 1번 (0.25와 0.8)**\n\n점수가 10, 20, 20, 20, 40이 되므로 20점 세 명은 모두 동점이고, 순위는 2입니다.\n\n- **percent_rank**: (2 − 1) / (5 − 1) = 1/4 = **0.25**\n- **cume_dist**: 20점 이하인 학생은 10점과 20점 세 명으로 4명입니다. 따라서 4 / 5 = **0.8**"
+    },
+    {
+      "job": [
+        "distribution",
+        "sonnet",
+        "after"
+      ],
+      "input": "3501ca8ef9fad22e3c917d0becbd170964b8dde424f703589dd8a3eb65d87855",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1번**: 0.25와 0.8\n\n점수가 `10, 20, 20, 20, 40`으로 바뀝니다.\n\n- **percent_rank:** 20점의 rank는 첫 번째 20점 행의 순번인 2입니다. (2 - 1) / (5 - 1) = 1 / 4 = **0.25**\n- **cume_dist:** 20점 이하는 10점 1명과 20점 3명을 합한 4명입니다. 4 / 5 = **0.8**"
+    },
+    {
+      "job": [
+        "running",
+        "none"
+      ],
+      "input": "6d71de7c72c0947c73ab8dc7080c6da7a9b902518aefbc2b43368eab3eeb4778",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**3**"
+    },
+    {
+      "job": [
+        "distribution",
+        "haiku",
+        "before"
+      ],
+      "input": "78b6a0814423ef3ef70a1392a9b15eb9eb26de10c72f381d61b3fe4f328bcbcd",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**1. 0.25와 0.8**\n\n점수가 10, 20, 20, 20, 40으로 바뀌므로 20점인 사람은 3명입니다.\n\n- percent_rank: 동점자 묶음의 첫 순번은 2이므로 (2 − 1) / (5 − 1) = 0.25입니다.\n- cume_dist: 20점 이하인 사람은 10점 1명과 20점 3명, 총 4명이므로 4 / 5 = 0.8입니다."
+    },
+    {
+      "job": [
+        "difference",
+        "haiku",
+        "after"
+      ],
+      "input": "084a468ade0d337a2c9b3cf861f024056dde99290296887c6202eeab12523079",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**답: 2번 (5건과 2건)**\n\n오른쪽 목록에서 X가 한 건뿐이었으므로, 그 한 건이 빠지면 오른쪽에는 X가 없습니다.\n\n- **X**: 왼쪽 3건, 오른쪽 0건\n- **Y**: 왼쪽 1건, 오른쪽 2건\n- **Z**: 왼쪽 2건, 오른쪽 0건\n\n**EXCEPT ALL**: X 3건 + Y 0건 + Z 2건 = **5건** (X, X, X, Z, Z)\n\n**EXCEPT**: X는 한 종류로 1건, Z는 중복을 없애 1건 = **2건** (X, Z)"
+    },
+    {
+      "job": [
+        "events",
+        "haiku",
+        "before"
+      ],
+      "input": "032e2d7b28bb40f0ef17a2c64ae24e8f76838a7d317a39ba3f9f1db8e4962ba3",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "passes",
+        "none"
+      ],
+      "input": "1873d2416dec17961fb84bb1a8183a85d737afa9b831ffad86ab82855c88d834",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "4"
+    },
+    {
+      "job": [
+        "report",
+        "sonnet",
+        "after"
+      ],
+      "input": "5c07db60df5b8d582909afb968eb015c2a08cd9606b2d30ef6af873279839afe",
+      "retries": 0,
+      "model": "claude-haiku-5-5",
+      "text": "**정답: 3번** (세 건씩이지만 대상은 다르다)\n\n- **5월 보고서**는 접수 기준이라 B, C, D가 포함되어 3건입니다. C의 검사 완료월은 보고서 집계에 영향이 없습니다.\n- **화면**은 검사 완료 기준이라 A, B, C가 포함되어 3건입니다.\n\n두 집계 모두 3건이지만 보고서는 B, C, D이고 화면은 A, B, C이므로 대상이 다릅니다."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+PostgreSQL|17.12
+scores|10|1|0|0.2
+scores|20|2|0.25|0.6
+scores|20|2|0.25|0.6
+scores|30|4|0.75|0.8
+scores|40|5|1|1
+changed|10|1|0|0.2
+changed|20|2|0.25|0.8
+changed|20|2|0.25|0.8
+changed|20|2|0.25|0.8
+changed|40|5|1|1
+all|X|2
+all|Z|2
+distinct|Z|1
+changed|all|5
+changed|distinct|2
+MongoDB|8.0.34
+original|separate|A,B
+original|single|B
+changed|separate|A,B
+changed|single|B
+Python|3.12.13
+dict|{}|3|3|{}|3|{'retry': 3}
+dict|{}|9|9|{}|3|{'retry': 3}
+dict|{'retry': 7}|3|7|{'retry': 7}|7|{'retry': 7}
+dict|{'retry': 7}|9|7|{'retry': 7}|7|{'retry': 7}
+base|[30, 10, 15]
+initial|100|[100, 130, 110, 115]
+initial|0|[0, 30, 10, 15]
