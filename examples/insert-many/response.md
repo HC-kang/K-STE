@@ -20,6 +20,8 @@
 
 `ordered: false`로 실행했을 때는 Inception과 Interstellar가 남았다. MongoDB는 이 설정에서 [입력 순서를 보장하지 않는다](https://www.mongodb.com/docs/manual/reference/method/db.collection.insertmany/#execution-of-operations). 따라서 빈 컬렉션에 같은 입력으로 다시 실행하면 13번으로 The Dark Knight가 저장될 수도 있다.
 
+답변에서 “오류가 나도”는 오류가 나면 어떻게 동작하는지를 설명한다. 이번에 [Interstellar를 오류 뒤에 저장했는지](README.md#interstellar를-오류-뒤에-저장했을까)는 조회 결과만으로 알 수 없다.
+
 ## 답변을 받은 방법
 
 2026년 12월 14일에 AI 에이전트에게 [영화 예제 요청](../../README.md#내-글에-써-보기)을 보냈다. 외부 자료나 도구를 쓰지 않고 한국어로 답해 달라고 했다. 작은 화면에서 두 설정을 함께 볼 수 있도록 답변 표의 열 제목에서만 `ordered:`를 뺐다.
