@@ -20,43 +20,52 @@ class Examples(unittest.TestCase):
     def test_readme_inline_examples(self):
         readme = (REPO / "README.md").read_text()
         self.assertNotRegex(readme, r"\]\((?!https?://)[^)]*\.html(?:#|\))")
-        # 원문이 두 곳에 있거나 고친 글이 여러 문단이어도 각 절을 끝까지 검사한다.
-        sections = readme.split("\n## ")
+        self.assertIn("](#실제로-비교해보기)", readme)
+        _, heading, remainder = readme.partition("\n## 실제로 비교해보기\n")
+        self.assertTrue(heading)
+        comparison = remainder.split("\n## ", 1)[0]
+        cases = comparison.split("\n### ")[1:]
+        self.assertEqual(len(cases), readme.count("**AS-IS**"))
+        self.assertEqual(len(cases), readme.count("**TO-BE**"))
         pairs = {}
-        for section in sections:
-            if "**AS-IS**" not in section:
-                continue
-            before, after = section.split("**TO-BE** K-STE\n\n")
-            citations = before.split("**AS-IS** ")[1]
-            links = re.findall(r"\]\((https://[^)]+#[^)]+)\)", citations)
-            quotes = re.findall(r"^> (.+)$", citations, re.MULTILINE)
-            self.assertTrue(quotes)
-            self.assertEqual(len(links), len(quotes))
-            # 실행 결과, 출처와 각주는 개선문에 포함하지 않는다.
-            revision = re.split(r"\n\n(?=\[|\*\*|AS-IS)", after)[0]
-            self.assertNotRegex(revision, r"(?m)^>")
-            self.assertIn("\n\n", revision)
-            for url, original in zip(links, quotes):
-                slug = url.split("#")[0].rstrip("/").split("/")[-1]
-                self.assertNotIn(slug, pairs)
-                pairs[slug] = original, revision
-        self.assertEqual(readme.count("**AS-IS**"), readme.count("**TO-BE**"))
+        for number, case in enumerate(cases, 1):
+            title, body = case.split("\n", 1)
+            with self.subTest(case=title):
+                self.assertTrue(title.startswith(f"{number}. "))
+                self.assertNotRegex(body, r"(?m)^\|")
+                # 두 인용문 사이에 다른 설명이나 출처가 끼면 비교가 끊긴다.
+                _, text = body.split("**AS-IS**\n\n")
+                original, text = text.split("\n\n**TO-BE**\n\n")
+                revision, references = text.split("\n\n", 1)
+                for block in (original, revision):
+                    self.assertRegex(block, r"^> [^\n]+\n>\n> [^\n]+$")
+                urls = re.findall(r"\]\((https://[^)]+)\)", references)
+                self.assertGreaterEqual(len(urls), 2)
+                # 앞의 두 링크는 원문 문단 순서다. 나머지는 예제와 보충 자료다.
+                for url, paragraph in zip(urls, original.split("\n>\n")):
+                    slug = url.split("#")[0].rstrip("/").split("/")[-1]
+                    self.assertNotIn(slug, pairs)
+                    pairs[slug] = paragraph, revision
         for slug, terms in (
             ("db.collection.insertmany", ("13",)),
             ("insert", ("true", "false")),
+            ("enable-duplicate-detection", ("큐", "토픽")),
             ("duplicate-detection", ("MessageId", "GUID")),
-            ("retryable-writes", ("MongoDB 6.1", "NoWritesPerformed")),
             ("conceptual-resilient-sdk-applications", ("SDK", "알 수 없습니다")),
+            ("Idempotent", ("멱등성",)),
+            ("resilient-application", ("한 번",)),
+            ("retryable-writes", ("MongoDB 6.1", "NoWritesPerformed")),
         ):
-            original, revision = pairs[slug]
-            self.assertNotEqual(original, revision)
+            paragraph, revision = pairs[slug]
+            self.assertNotIn(paragraph, revision)
             for term in terms:
-                self.assertIn(term, original)
+                self.assertIn(term, paragraph)
                 self.assertIn(term, revision)
 
     def test_insert_many_example_evidence(self):
         folder = REPO / "examples/insert-many"
-        readme = (REPO / "README.md").read_text()
+        self.assertIn("](examples/insert-many/README.md)", (REPO / "README.md").read_text())
+        readme = (folder / "README.md").read_text()
         lines = (folder / "observed.jsonl").read_text().splitlines()
         info, default, unordered = map(json.loads, lines)
         movies = info["movies"]
