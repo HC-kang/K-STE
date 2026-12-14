@@ -1,4 +1,4 @@
-"""70-82차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
+"""70-83차 설치 비교. collect와 probe만 Claude Code를 실행한다."""
 
 import argparse
 import hashlib
@@ -14,9 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent
 ROOT = HERE.parents[2]
-REVS = {"before": "1793bbe5", "after": "20b1f7d5"}
+REVS = {"before": "1793bbe5"}
 MODELS = ("haiku", "sonnet")
-REMINDER = ("ru", "binding", "partition", "edit")
 PREFIX = "k-ste 스킬을 사용해 아래 요청에 답해 줘.\n"
 ROUTE = (
     "자료로 새 기술 설명을 쓸 때는 k-ste 스킬의 `references/explain.md`를 읽는다. "
@@ -34,34 +33,38 @@ def save(path, data):
         out.write("\n")
 
 
-CASES = load(HERE / "cases.json")
-SALT = "k-ste-70"
+# 번호별 폴더 이름 끝부분, 후보 커밋, 상시 지침을 함께 쓴 두 문제.
+# None은 PR만 검수한 시험이다. 새 설명을 요청하거나 집계하지 않는다.
+STUDIES = {
+    70: ("explain", "20b1f7d5", ("ru", "binding")),
+    71: ("conditions", "bc0b4be9", ("ledger", "loss")),
+    72: ("routing", "8b3efa6b", ("median", "rate")),
+    73: ("first", "bc240ffd", ("join", "version")),
+    74: ("scope", "8bf5f80e", ("boundary", "units")),
+    75: ("state", "cd0a8911", ("dict", "passes")),
+    76: ("pr", "965b7cdd", ("cuts", "entry")),
+    77: ("heading", "a52d9264", None),
+    78: ("target", "cfbb256d", ("count", "counter")),
+    79: ("evidence", "c590eada", None),
+    80: ("only", "1b9b0179", None),
+    81: ("copy", "93f619ec", None),
+    82: ("topic", "2b8092a3", None),
+    83: ("pair", "9f004e31", None),
+}
+EXTRA = {76, 77, 78, 79, 80, 81, 82, 83}
 
 
 def select_study(number, *, extra=False):
     """시험별 후보판, 자료, 가린 번호를 선택한다."""
     global HERE, CASES, SALT, REMINDER
-    if number in (77, 79, 80, 81, 82) and not extra:
+    name, rev, topics = STUDIES[number]
+    if not extra and topics is None:
         raise ValueError(f"{number}차는 별도 PR만 검수했다.")
-    folder, rev, topics = {
-        70: ("it70-explain", "20b1f7d5", ("ru", "binding")),
-        71: ("it71-conditions", "bc0b4be9", ("ledger", "loss")),
-        72: ("it72-routing", "8b3efa6b", ("median", "rate")),
-        73: ("it73-first", "bc240ffd", ("join", "version")),
-        74: ("it74-scope", "8bf5f80e", ("boundary", "units")),
-        75: ("it75-state", "cd0a8911", ("dict", "passes")),
-        76: ("it76-pr", "965b7cdd", ("cuts", "entry")),
-        77: ("it77-heading", "a52d9264", ("count", "counter")),
-        78: ("it78-target", "cfbb256d", ("count", "counter")),
-        79: ("it79-evidence", "c590eada", ("count", "counter")),
-        80: ("it80-only", "1b9b0179", ("count", "counter")),
-        81: ("it81-copy", "93f619ec", ("count", "counter")),
-        82: ("it82-topic", "2b8092a3", ("count", "counter")),
-    }[number]
-    HERE = RESULTS / folder
+    if extra and number not in EXTRA:
+        raise ValueError(f"{number}차는 별도 PR이 없다.")
+    HERE = RESULTS / f"it{number}-{name}"
     REVS["after"] = rev
     SALT = f"k-ste-{number}"
-    REMINDER = (*topics, "partition", "edit")
     if extra:
         CASES = load(HERE / "pr.json")
         HERE = HERE / "extra"
@@ -69,6 +72,10 @@ def select_study(number, *, extra=False):
         SALT += "-extra"
     else:
         CASES = load(HERE / "cases.json")
+        REMINDER = (*topics, "partition", "edit")
+
+
+select_study(70)
 
 
 def digest(value):
@@ -504,42 +511,39 @@ def main():
         "action", choices=("collect", "sheet", "compare", "probe", "verify", "report")
     )
     options = parser.add_mutually_exclusive_group()
-    for number, name in [
-        (71, "conditions"),
-        (72, "routing"),
-        (73, "first"),
-        (74, "scope"),
-        (75, "state"),
-        (76, "pr"),
-        (78, "target"),
-    ]:
-        options.add_argument(
-            "--" + name,
-            action="store_const",
-            const=number,
-            dest="study",
-            help=f"{number}차의 후보와 문제 사용",
-        )
-    for number, name, count in [
-        (76, "pr", "두"),
-        (77, "heading", "네"),
-        (78, "target", "다섯"),
-        (79, "evidence", "다섯"),
-        (80, "only", "다섯"),
-        (81, "copy", "여섯"),
-        (82, "topic", "여섯"),
-    ]:
-        options.add_argument(
-            f"--{name}-extra",
-            action="store_const",
-            const=number,
-            dest="extra",
-            help=f"{number}차 PR {count} 건만 사용",
-        )
+    options.add_argument("--all", action="store_true", help="기록한 모든 시험 대조")
+    for number, (name, _, topics) in STUDIES.items():
+        if topics and number != 70:
+            options.add_argument(
+                f"--{name}",
+                action="store_const",
+                const=number,
+                dest="study",
+                help=f"{number}차의 후보와 문제 사용",
+            )
+        if number in EXTRA:
+            options.add_argument(
+                f"--{name}-extra",
+                action="store_const",
+                const=number,
+                dest="extra",
+                help=f"{number}차의 별도 PR만 사용",
+            )
     parser.add_argument("--dir", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--ratings", type=Path, nargs=2, metavar=("FIRST", "SECOND"))
     args = parser.parse_args()
+    if args.all:
+        if args.action != "verify" or args.dir or args.out or args.ratings:
+            parser.error("--all은 공개 기록을 대조하는 verify에만 사용한다.")
+        for number, (_, _, topics) in STUDIES.items():
+            for extra in (True, False):
+                if (extra and number not in EXTRA) or (not extra and not topics):
+                    continue
+                select_study(number, extra=extra)
+                print(HERE.relative_to(RESULTS), end=" ")
+                report(HERE, rows_for(HERE), check=True)
+        return
     if args.extra:
         if args.action == "probe":
             parser.error("추가 PR 시험에는 독자 문제가 없다.")

@@ -5,7 +5,7 @@ import io
 import runpy
 import subprocess
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -144,7 +144,7 @@ class Reading(unittest.TestCase):
                 self.assertIn("72 replies, 50 probes", out.getvalue())
 
     def test_extra_prs_are_scored_without_reader_trials(self):
-        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24}
+        sample_sizes = {76: 8, 77: 16, 78: 20, 79: 20, 80: 20, 81: 24, 82: 24, 83: 24}
         for number, size in sample_sizes.items():
             with self.subTest(number=number):
                 study = runpy.run_path(str(STUDY / "run.py"))
@@ -161,8 +161,21 @@ class Reading(unittest.TestCase):
                     study["report"](folder, rows, check=True)
                 self.assertIn(f"{size} replies, 0 probes", out.getvalue())
 
+    def test_all_mode_never_collects_new_answers(self):
+        for action in ("collect", "probe"):
+            with (
+                self.subTest(action=action),
+                patch("sys.argv", ["run.py", "--all", action, "--dir", "unused"]),
+                patch("subprocess.check_output") as command,
+                redirect_stderr(io.StringIO()),
+                self.assertRaises(SystemExit) as error,
+            ):
+                RUN["main"]()
+            self.assertEqual(error.exception.code, 2)
+            command.assert_not_called()
+
     def test_pr_only_rounds_have_no_main_experiment(self):
-        for number in (77, 79, 80, 81, 82):
+        for number in (77, 79, 80, 81, 82, 83):
             study = runpy.run_path(str(STUDY / "run.py"))
             with self.assertRaisesRegex(ValueError, "별도 PR"):
                 study["select_study"](number)
