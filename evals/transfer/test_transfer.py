@@ -214,6 +214,7 @@ class Publication(unittest.TestCase):
             REPO / name
             for name in (
                 "README.md",
+                "CHANGELOG.md",
                 "CONTRIBUTING.md",
                 "docs/standard.md",
                 "docs/glossary.md",

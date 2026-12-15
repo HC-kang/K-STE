@@ -2,7 +2,7 @@
 
 K-STE는 한국어 기술 문서 작성 기준이다. 복잡한 기술을 설명할 때 독자가 판단에 쓸 조건과 근거를 한곳에 모으고, 판단에 필요 없는 개념은 덜어 낸다.
 
-[실제로 비교해보기](#실제로-비교해보기) / [내 글에 써 보기](#내-글에-써-보기) / [설치](#설치) / [작성 기준](docs/standard.md) / [검증 결과](#어디까지-검증했나)
+[실제로 비교해보기](#실제로-비교해보기) / [내 글에 써 보기](#내-글에-써-보기) / [설치](#설치) / [작성 기준](docs/standard.md) / [검증 결과](#어디까지-검증했나) / [변경 기록](CHANGELOG.md)
 
 ## 실제로 비교해보기
 
@@ -173,19 +173,23 @@ PostgreSQL에서 두 계좌 사이에 100을 한 번 이체했어. 이체 전후
 
 ## 설치
 
-코딩 에이전트에서 K-STE를 쓰려면 프로젝트 폴더에서 다음 명령을 실행한다. 설치를 시험한 [Skills CLI 1.11.0](https://github.com/vercel-labs/skills/blob/v1.11.0/package.json)에는 Node.js 22.20.0 이상이 필요하다. `node --version`으로 버전을 확인할 수 있다.
+프로젝트 폴더에서 다음 명령을 실행하면 [최신 정식판](https://github.com/HC-kang/K-STE/releases/latest)의 스킬을 설치한다. 실험용 태그만 올리거나 `main`의 문서를 고쳐도 설치할 파일은 바뀌지 않는다.
 
 ```sh
-npx skills add HC-kang/K-STE
+npx skills@1.11.0 add https://github.com/HC-kang/K-STE/releases/latest/download/k-ste.zip --skill k-ste
 ```
 
-처음에 `npx`가 `skills` 패키지를 설치할지 물으면 패키지 이름과 버전을 확인하고 `y`를 입력한다. 그다음 선택 화면이 나오면 다음 순서로 설치한다.
+`1.11.0`은 [설치 도구](https://github.com/vercel-labs/skills/blob/v1.11.0/package.json)의 버전이다. 이 도구에는 Node.js 22.20.0 이상이 필요하다. `npx`가 `skills` 패키지를 설치할지 물으면 패키지 이름과 버전을 확인하고 `y`를 입력한다.
 
-1. **설치 범위**에서 지금 연 프로젝트에만 쓰려면 `Project`를, 내 계정의 여러 프로젝트에서 쓰려면 `Global`을 고른다.
-2. **에이전트** 목록에서 Codex는 `Universal`에 포함된다. Claude Code도 쓰면 `Additional agents`에서 `Claude Code`가 선택됐는지 확인한다. 스페이스바로 선택을 바꾸고 Enter를 누른다.
-3. **설치 방식**에서 여러 에이전트가 같은 파일을 읽게 하려면 `Symlink`를 고른다. 설치 경로와 대상을 확인하고 `Yes`를 누른다. 설치가 끝난 뒤 `find-skills`를 추가할지 물으면 `No`를 골라도 K-STE는 그대로 남는다.
+환경에 따라 일부 선택 화면을 건너뛸 수 있다. 설치할 곳을 미리 정했다면 [명령에서 에이전트와 범위를 지정](docs/install.md#프로젝트에-설치하기)해도 된다.
 
-선택 화면이 생략되거나 설치한 위치를 모르면 [설치 위치와 파일 확인하기](docs/install.md#설치-위치와-파일-확인하기)를 본다. [설치 명령에서 대상과 범위를 지정](docs/install.md)해도 된다.
+- **에이전트** 목록에서 `Codex`나 `Claude Code`처럼 사용할 도구를 고른다. 스페이스바로 선택을 바꾸고 Enter를 누른다.
+- **설치 범위**에서 지금 연 프로젝트에만 쓰려면 `Project`를, 내 계정의 여러 프로젝트에서 쓰려면 `Global`을 고른다.
+- **설치 방식**에서 여러 에이전트가 같은 파일을 읽게 하려면 `Symlink`를 고른다. 설치 경로와 대상을 확인하고 `Yes`를 누른다. 설치가 끝난 뒤 `find-skills`를 추가할지 물으면 `No`를 골라도 K-STE는 그대로 남는다.
+
+이전에 저장소 주소로 설치했다면 [최신 정식판으로 전환](docs/install.md#k-ste만-갱신하기)할 때 같은 범위에 한 번 다시 설치한다. 팀에서 모두 같은 판을 써야 한다면 [버전을 지정](docs/install.md#특정-버전-설치하기)한다.
+
+[설치 위치와 파일 확인](docs/install.md#설치-위치와-파일-확인하기) / [버전별 변경 기록](CHANGELOG.md)
 
 설치 후 새 대화에서 스킬을 직접 부르려면 [Codex](https://developers.openai.com/codex/skills)에서는 요청 앞에 `$k-ste`를, [Claude Code](https://code.claude.com/docs/en/skills)에서는 `/k-ste`를 붙인다. [새 설명을 부탁할 때](docs/install.md#새-설명을-부탁할-때)는 어떤 파일을 읽었는지도 확인할 수 있다.
 

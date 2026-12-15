@@ -63,7 +63,7 @@ K-STE/
 
 | 환경 | 상시 적용 | 요청 시 재작성 |
 |---|---|---|
-| 코딩 에이전트 | `CLAUDE.md`·`AGENTS.md`에 짧은판을 넣는다 | `npx skills add HC-kang/K-STE`로 스킬을 설치한다 |
+| 코딩 에이전트 | `CLAUDE.md`와 `AGENTS.md`에 짧은판을 넣는다 | [최신 정식판](../../install.md#프로젝트에-설치하기)을 설치한다 |
 | 웹 채팅 | 맞춤 지침에 짧은판을 넣는다 | Claude.ai는 스킬을 업로드한다. ChatGPT·Gemini는 전체판을 붙여 넣는다 |
 | 사내 자동화 | 시스템 프롬프트에 전체판을 넣는다 | 동일 |
 
@@ -171,7 +171,7 @@ claude -p "<시나리오>" --model <모델> --setting-sources "" \
 
 ## 배포와 로컬 적용
 
-- 배포: `HC-kang/K-STE`(public)에 push한다. 임시 디렉터리에서 `npx skills add HC-kang/K-STE`로 설치되는지 확인한다.
+- [정식판 배포 절차](../../../CONTRIBUTING.md#정식판을-배포할-때)에 따라 `HC-kang/K-STE`에 공개한다. 임시 디렉터리에서 [최신 정식판 설치 명령](../../install.md#프로젝트에-설치하기)으로 설치되는지 확인한다.
 - 로컬 적용:
   1. 스킬을 사용자 전역으로 설치한다.
   2. `~/.claude/CLAUDE.md`의 "Writing Style (ASD-STE100 based)" 절을 짧은판으로 바꾼다.

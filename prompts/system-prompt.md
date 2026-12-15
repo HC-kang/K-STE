@@ -9,7 +9,7 @@
 | 짧은판 | 1,500자 | `CLAUDE.md`, `AGENTS.md`, Claude.ai 개인 선호(personal preferences), ChatGPT 맞춤 지침, Gemini 저장된 정보 |
 | 전체판 | 6,007자 | Claude.ai 프로젝트 지침, ChatGPT 프로젝트, GPT 지침, Gemini Gem, Slack 봇과 API 호출의 시스템 프롬프트 |
 
-[마크다운 원본](https://raw.githubusercontent.com/HC-kang/K-STE/main/prompts/system-prompt.md)에서 표지 주석(`<!-- ... -->`) 사이의 본문만 복사한다. 글자 수에는 본문 안의 공백과 줄바꿈을 포함했다. 앞뒤의 빈 줄은 뺐다.
+최신 정식판의 [짧은판](https://github.com/HC-kang/K-STE/releases/latest/download/short.txt)과 [전체판](https://github.com/HC-kang/K-STE/releases/latest/download/full.txt) 파일에는 복사할 본문만 들어 있다. 특정 태그의 원문을 쓸 때는 그 태그에서 이 문서의 `Raw`를 열고 표지 주석(`<!-- ... -->`) 사이의 본문만 복사한다. 글자 수에는 본문 안의 공백과 줄바꿈을 포함했다. 앞뒤의 빈 줄은 뺐다.
 
 ## 짧은판
 
