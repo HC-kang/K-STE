@@ -1,6 +1,7 @@
 """사용자 점수와 무관한 설명의 논리, 계산, 조건 비교를 별도 구현으로 대조한다."""
 
 import hashlib
+import html
 import itertools
 import json
 import operator
@@ -42,8 +43,8 @@ class Examples(unittest.TestCase):
         self.assertTrue(heading)
         comparison = remainder.split("\n## ", 1)[0]
         cases = comparison.split("\n### ")[1:]
-        labels = re.findall(r"(?m)^\*\*(원문|추정을 채운 원문|개선안)\*\*$", readme)
-        self.assertEqual(labels, ["원문", "추정을 채운 원문", "개선안"] * len(cases))
+        labels = re.findall(r"(?m)^\*\*(한국어판|추정을 채운 한국어판|개선안)\*\*$", readme)
+        self.assertEqual(labels, ["한국어판", "추정을 채운 한국어판", "개선안"] * len(cases))
         pairs = {}
         for number, case in enumerate(cases, 1):
             title, body = case.split("\n", 1)
@@ -51,18 +52,18 @@ class Examples(unittest.TestCase):
                 self.assertTrue(title.startswith(f"{number}. "))
                 self.assertNotRegex(body, r"(?m)^\|")
                 # 세 인용문 사이에 다른 설명이나 출처가 끼면 비교가 끊긴다.
-                _, text = body.split("\n**원문**\n\n")
-                original, text = text.split("\n\n**추정을 채운 원문**\n\n")
+                _, text = body.split("\n**한국어판**\n\n")
+                original, text = text.split("\n\n**추정을 채운 한국어판**\n\n")
                 inferred, text = text.split("\n\n**개선안**\n\n")
                 revision, references = text.split("\n\n", 1)
-                # 추정은 괄호로 끼우기만 한다. 지우면 원문과 글자까지 같아야 한다.
+                # 추정은 괄호로 끼우기만 한다. 지우면 한국어판과 글자까지 같아야 한다.
                 self.assertRegex(inferred, r"<mark>\([^<>]+\)</mark>")
                 self.assertEqual(re.sub(r"<mark>\([^<>]+\)</mark>", "", inferred), original)
                 for block in (original, inferred, revision):
                     self.assertRegex(block, r"^> [^\n]+\n>\n> [^\n]+$")
                 urls = re.findall(r"\]\((https://[^)]+)\)", references)
                 self.assertGreaterEqual(len(urls), 2)
-                # 앞의 두 링크는 원문 문단 순서다. 나머지는 예제와 보충 자료다.
+                # 앞의 두 링크는 한국어판 문단 순서다. 나머지는 예제와 보충 자료다.
                 for url, paragraph in zip(urls, original.split("\n>\n")):
                     slug = url.split("#")[0].rstrip("/").split("/")[-1]
                     self.assertNotIn(slug, pairs)
@@ -82,6 +83,92 @@ class Examples(unittest.TestCase):
             for term in terms:
                 self.assertIn(term, paragraph)
                 self.assertIn(term, revision)
+
+    def test_site_matches_readme(self):
+        """소개 페이지는 README와 57차 기록을 그대로 옮긴다. 한쪽만 고치면 멈춘다."""
+        readme = (REPO / "README.md").read_text()
+        page = (REPO / "docs/index.html").read_text()
+
+        def text(fragment):
+            return html.unescape(re.sub(r"<[^>]+>", "", fragment))
+
+        def paragraphs(fragment):
+            return [text(p) for p in re.findall(r"(?s)<p>(.*?)</p>", fragment)]
+
+        def quote(block, drop=""):
+            return [re.sub(drop + r"</?mark>|`", "", line[2:]) for line in block.split("\n>\n")]
+
+        section = readme.split("\n## 실제로 비교해보기\n", 1)[1].split("\n## ", 1)[0]
+        cases = section.split("\n### ")[1:]
+        shown = page.split('<div class="case"')[1:]
+        self.assertEqual(len(shown), len(cases))
+        for source, block in zip(cases, shown):
+            title, body = source.split("\n", 1)
+            body = re.sub(r"</?details>\n|<summary>.*?</summary>\n", "", body).strip()
+            setting, body = body.split("\n\n**한국어판**\n\n")
+            original, body = body.split("\n\n**추정을 채운 한국어판**\n\n")
+            inferred, body = body.split("\n\n**개선안**\n\n")
+            revision, note, links = body.split("\n\n")[:3]
+            with self.subTest(case=title):
+                heading = re.search(r"<h3>(.*?)</h3>", block)[1]
+                self.assertEqual(text(heading), title.split(". ", 1)[1])
+                for name, expected in (("setting", setting), ("note", note)):
+                    found = re.search(rf'(?s)<p class="{name}">(.*?)</p>', block)[1]
+                    self.assertEqual(text(found), expected.replace("`", ""))
+                korean = re.search(r'(?s)<blockquote class="text ko">(.*?)</blockquote>', block)[1]
+                self.assertEqual(paragraphs(korean), quote(inferred))
+                self.assertEqual(paragraphs(re.sub(r"(?s)<mark>.*?</mark>", "", korean)), quote(original))
+                revised = re.search(r'(?s)<div class="text revised">(.*?)</div>', block)[1]
+                self.assertEqual(paragraphs(revised), quote(revision))
+                expected = [
+                    (label.replace("`", ""), url if url.startswith("http")
+                     else "https://github.com/HC-kang/K-STE/blob/main/" + url)
+                    for label, url in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)
+                ]
+                found = re.findall(r'<li><a href="([^"]+)">(.*?)</a></li>', block)
+                self.assertEqual([(text(label), html.unescape(url)) for url, label in found], expected)
+
+        # 번역 표는 인용의 일부만 잘라 쓴다. 자른 자리까지 고정한다.
+        rows = [tuple(map(text, row)) for row in re.findall(
+            r"(?s)<tr><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td></tr>", page)]
+        self.assertEqual(rows, [
+            ("without a single write being performed", "단일 쓰기를 수행하지 않고", "문서를 한 건도 저장하지 못했을 때만"),
+            ("return without inserting any remaining documents", "나머지 문서를 삽입하지 않고 반환합니다", "첫 오류가 나면 작업이 끝나기 때문에"),
+            ("The MessageId can always be a GUID", "항상 MessageId GUID일 수 있지만", "MessageId에 고유 식별자(GUID)를 써도 되지만"),
+            ("continue inserting the remaining documents", "나머지 문서를 계속 삽입합니다", "입력 순서를 보장하지 않으므로 13번으로 The Dark Knight가 저장될 수도 있습니다"),
+            ("the SDKs do not retry because these operations are not idempotent", "이러한 작업이 idempotent가 아니므로 SDK는 다시 시도하지 않습니다", "재고를 10대 늘리는 요청에는 멱등성이 없으므로"),
+        ])
+        english = text(" ".join(re.findall(r'(?s)<blockquote class="text en".*?</blockquote>', page)))
+        bare = re.sub(r"<mark>[^<]*</mark>|`", "", section)
+        for source, korean, revised in rows:
+            self.assertIn(source, english)
+            self.assertIn(korean, bare)
+            self.assertIn(revised, bare)
+
+        # 카드 수와 글로 쓴 통과 수를 57차 기록의 표와 대조한다.
+        record = (HERE.parent / "results/it57-focus/RESULTS.md").read_text()
+        passed = [int(re.search(rf"(?m)^\| {arm} \|.*\| (\d+)/12 \|$", record)[1]) for arm in ("한 줄", "다섯 줄")]
+        self.assertIn(f"한 줄 지시로 썼을 때 12편 중 {passed[0]}편, 위의 다섯 줄 지침으로 썼을 때 12편 중 {passed[1]}편이었다", readme)
+        proof = page.split('id="proof"', 1)[1].split("</section>", 1)[0]
+        tally = re.findall(r'(?s)<ul aria-hidden="true">.*?</ul>', proof)
+        self.assertEqual([(u.count('<li class="pass">'), u.count("<li")) for u in tally], [(n, 12) for n in passed])
+        counts = re.findall(r"(\d+)편 중 (\d+)편이", text(proof))
+        self.assertEqual(counts, [("12", str(n)) for n in (passed[1], *passed)])
+        models = dict(re.findall(r"(?m)^\| (Haiku|Sonnet) \| (\d/6 \| \d/6) \|$", record))
+        (h1, h2), (s1, s2) = (re.findall(r"(\d)/6", models[m]) for m in ("Haiku", "Sonnet"))
+        self.assertIn(f"Haiku가 6편 중 {h1}편에서 {h2}편으로, Sonnet이 6편 중 {s1}편에서 {s2}편으로 늘었다", text(proof))
+
+        blocks = re.findall(r"(?s)```(?:text|sh)\n(.*?)\n```", readme)
+        guide = (HERE.parent / "results/it57-focus/guide.txt").read_text().strip()
+        copied = [text(b) for b in re.findall(r"(?s)<pre[^>]*>(.*?)</pre>", page)]
+        self.assertEqual(len(copied), 3)
+        self.assertEqual(copied[1], guide)
+        for block in (copied[0], copied[2]):
+            self.assertIn(block, blocks)
+        for name in re.findall(r"url\((fonts/[^)]+)\)", page):
+            self.assertTrue((REPO / "docs" / name).is_file(), name)
+        # 방문자의 브라우저가 다른 서버에 요청을 보내지 않게 한다.
+        self.assertNotRegex(page, r"<(?:script|img|iframe)[^>]+src=|url\(https?:|@import")
 
     def test_readme_movie_trial(self):
         readme = (REPO / "README.md").read_text()
