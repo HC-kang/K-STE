@@ -42,19 +42,23 @@ class Examples(unittest.TestCase):
         self.assertTrue(heading)
         comparison = remainder.split("\n## ", 1)[0]
         cases = comparison.split("\n### ")[1:]
-        self.assertEqual(len(cases), readme.count("**AS-IS**"))
-        self.assertEqual(len(cases), readme.count("**TO-BE**"))
+        labels = re.findall(r"(?m)^\*\*(원문|추정을 채운 원문|개선안)\*\*$", readme)
+        self.assertEqual(labels, ["원문", "추정을 채운 원문", "개선안"] * len(cases))
         pairs = {}
         for number, case in enumerate(cases, 1):
             title, body = case.split("\n", 1)
             with self.subTest(case=title):
                 self.assertTrue(title.startswith(f"{number}. "))
                 self.assertNotRegex(body, r"(?m)^\|")
-                # 두 인용문 사이에 다른 설명이나 출처가 끼면 비교가 끊긴다.
-                _, text = body.split("**AS-IS**\n\n")
-                original, text = text.split("\n\n**TO-BE**\n\n")
+                # 세 인용문 사이에 다른 설명이나 출처가 끼면 비교가 끊긴다.
+                _, text = body.split("\n**원문**\n\n")
+                original, text = text.split("\n\n**추정을 채운 원문**\n\n")
+                inferred, text = text.split("\n\n**개선안**\n\n")
                 revision, references = text.split("\n\n", 1)
-                for block in (original, revision):
+                # 추정은 괄호로 끼우기만 한다. 지우면 원문과 글자까지 같아야 한다.
+                self.assertRegex(inferred, r"<mark>\([^<>]+\)</mark>")
+                self.assertEqual(re.sub(r"<mark>\([^<>]+\)</mark>", "", inferred), original)
+                for block in (original, inferred, revision):
                     self.assertRegex(block, r"^> [^\n]+\n>\n> [^\n]+$")
                 urls = re.findall(r"\]\((https://[^)]+)\)", references)
                 self.assertGreaterEqual(len(urls), 2)
