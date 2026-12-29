@@ -8,7 +8,7 @@ K-STE는 한국어 기술 문서 작성 기준이다. 복잡한 기술을 설명
 
 사례마다 같은 주제를 다룬 글을 세 단으로 비교한다.
 
-- **원문**은 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 글이다.
+- **원문**은 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 글이다. 모두 영문 문서의 한국어 번역본이며, Microsoft Learn의 문단은 기계 번역이다.
 - **추정을 채운 원문**은 독자가 짐작해서 채워야 하는 내용을 원문 사이에 <mark>(괄호)</mark>로 끼운 글이다. 짐작이 갈리거나 확신하기 어려운 곳에는 물음표를 붙였다. 물음표가 없는 추정도 틀릴 수 있다.
 - **개선안**은 원문과 예제, 링크한 자료를 바탕으로 어떤 조건에서 결과가 달라지는지 K-STE로 풀어 쓴 글이다.
 
@@ -290,4 +290,4 @@ K-STE는 한국어 업무 글을 대상으로 한다. 홍보 문구와 창작 �
 
 [ASD-STE100 Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=45)의 기술 용어 원칙과 [한국어 정밀 언어 사례](docs/research/2026-10-17-korean-precision-language.md)를 참고했다. [사람 독자 연구](docs/research/2026-11-06-human-reader-evidence.md)와 [기관 보고서 형식](docs/research/2026-11-14-institutional-report-formats.md)도 검토했다. 그 밖에 [SimpleEnglish](https://github.com/AminBlg/SimpleEnglish), [ko-ste](https://github.com/fivestar1103/ko-ste), [ste-ko](https://github.com/beamonic/ste-ko)도 참고했다.
 
-K-STE의 라이선스는 [MIT](LICENSE)다. 인용한 문단은 2026년 12월 14일에 MongoDB 매뉴얼, Microsoft Learn, MDN Web Docs의 한국어판과 대조했다. 각 사례 아래의 첫 두 링크는 원문을 인용한 순서대로 배치했다.
+K-STE의 라이선스는 [MIT](LICENSE)다. 인용한 문단은 2026년 12월 29일에 MongoDB 매뉴얼과 Ops Manager 문서, Microsoft Learn, MDN Web Docs의 한국어판과 대조했다. 각 사례 아래의 첫 두 링크는 원문을 인용한 순서대로 배치했다.
