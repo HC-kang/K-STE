@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>K-STE | 한국어 기술 문서 작성 기준</title>
+<meta name="description" content="직접 쓴 글과 영문을 옮긴 번역문에 모두 쓰는 한국어 기술 문서 작성 기준이다. 공식 문서의 한국어판에서 인용한 네 사례를 개선안과 비교해 볼 수 있다.">
+<link rel="canonical" href="https://hc-kang.github.io/K-STE/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://hc-kang.github.io/K-STE/">
+<meta property="og:title" content="K-STE | 한국어 기술 문서 작성 기준">
+<meta property="og:description" content="단일 쓰기를 수행하지 않고 실패하면? 공식 문서의 한국어판에서 막히는 구절을 다시 썼다.">
+<meta property="og:image" content="https://hc-kang.github.io/K-STE/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 856 540'%3E%3Crect width='856' height='540' rx='32'/%3E%3Cpath fill='%23ffe600' d='M0 80h856v150H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/kste-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family:"KSTE Sans"; src:url(fonts/kste-sans-400.woff2) format("woff2"); font-weight:400; font-display:swap }
+@font-face { font-family:"KSTE Sans"; src:url(fonts/kste-sans-700.woff2) format("woff2"); font-weight:700; font-display:swap }
+@font-face { font-family:"KSTE Mono"; src:url(fonts/kste-mono-400.woff2) format("woff2"); font-weight:400; font-display:swap }
+/* 노랑은 본문에서 독자의 추정에만 쓴다. 카드에서는 추정이 필요한 구절을 골랐다는 표시다. */
+:root { --ink:#000; --paper:#fff; --steel:#e4e6ea; --silver:#c3c7ce; --quiet:#5b6068; --guess:#ffe600; --gutter:clamp(20px,5vw,80px); --sans:"KSTE Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; --mono:"KSTE Mono",ui-monospace,Menlo,Consolas,monospace }
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100% }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 18px/1.75 var(--sans); letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased }
+h1,h2,h3,p,ul,figure,blockquote,pre,table { margin:0; padding:0 }
+ul { list-style:none }
+h1,h2,h3,b,strong,th { font-weight:700 }
+a { color:inherit; text-decoration-thickness:1px; text-underline-offset:.28em }
+a:hover { text-decoration-thickness:3px }
+button { font:inherit; letter-spacing:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; touch-action:manipulation }
+code { font:400 .9em var(--mono); letter-spacing:-.03em }
+mark { background:var(--guess); color:var(--ink); padding:.06em .1em; -webkit-box-decoration-break:clone; box-decoration-break:clone }
+:focus-visible { outline:3px solid #0057ff; outline-offset:4px }
+[hidden],.nojs { display:none!important }
+.skip { position:absolute; left:-999px }
+.skip:focus { left:var(--gutter); top:12px; background:var(--paper); z-index:9 }
+
+.bar { display:flex; align-items:center; gap:32px; padding:22px var(--gutter); font-size:16px }
+.bar .name { font-size:24px; letter-spacing:-.05em; text-decoration:none; margin-right:auto }
+.bar a:not(.name) { text-decoration:none; padding:8px 0 }
+.bar a:not(.name):hover { text-decoration:underline; text-decoration-thickness:2px }
+
+.switch { display:inline-flex; flex-wrap:wrap; gap:0 28px }
+.switch button { min-height:48px; color:var(--quiet); border-bottom:4px solid transparent; transition:color .15s }
+.switch button:hover { color:var(--ink) }
+.switch button[aria-pressed=true] { color:var(--ink); font-weight:700; border-color:var(--ink) }
+
+.hero { min-height:calc(100svh - 84px); display:flex; flex-direction:column; justify-content:space-between; gap:40px; padding:clamp(12px,3vh,40px) var(--gutter) clamp(28px,5vh,56px) }
+.stage { display:grid; font-weight:700; font-size:clamp(50px,min(12.2vw,15.2vh),208px); line-height:1.1; min-height:4.56em; align-content:start; letter-spacing:-.065em; margin-left:-.04em }
+.stage > p { grid-area:1/1; visibility:hidden; opacity:0; transition:opacity .35s, visibility 0s .35s }
+.stage[data-view=original] .v-original,.stage[data-view=guess] .v-original,.stage[data-view=revised] .v-revised { visibility:visible; opacity:1; transition:opacity .35s }
+.stage .line { display:block }
+/* 추정이 두 줄 사이를 벌리고 들어온다. */
+.wedge { display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.7,0,.2,1) }
+.wedge > span { visibility:hidden; transition:visibility 0s .6s; overflow:hidden; min-height:0; font-size:max(20px,.265em); line-height:1.5; letter-spacing:-.045em; margin-left:.16em }
+.wedge mark { padding:.1em .24em .14em; clip-path:inset(0 100% 0 0); transition:clip-path .5s cubic-bezier(.7,0,.2,1) }
+.wedge mark { display:block; width:fit-content }
+.wedge mark:first-child { margin-top:.5em } .wedge mark:last-child { margin-bottom:.55em }
+.stage[data-view=guess] .wedge { grid-template-rows:1fr }
+.stage[data-view=guess] .wedge > span { visibility:visible; transition-delay:0s }
+.stage[data-view=guess] mark { clip-path:inset(0); transition-delay:.3s }
+.stage[data-view=guess] mark:last-child { transition-delay:.55s }
+.under { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:20px 64px; align-items:end }
+.under h1 { text-wrap:balance; font-size:clamp(21px,1.9vw,28px); line-height:1.45; letter-spacing:-.04em }
+.caption { display:grid; color:var(--quiet); margin-top:14px }
+.caption span { grid-area:1/1; visibility:hidden }
+.caption[data-view=original] .v-original,.caption[data-view=guess] .v-guess,.caption[data-view=revised] .v-revised { visibility:visible }
+
+section { padding:clamp(72px,11vw,168px) var(--gutter) }
+h2 { font-size:clamp(34px,5vw,76px); line-height:1.18; letter-spacing:-.06em; max-width:15em; text-wrap:balance }
+.keep { white-space:nowrap }
+.lead { text-wrap:pretty; font-size:clamp(18px,1.5vw,22px); max-width:34em; margin-top:28px }
+
+.cases { background:var(--steel) }
+.wallet { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.6vw,28px); margin:clamp(48px,6vw,88px) 0 clamp(40px,4vw,64px) }
+/* 신용카드의 실제 치수인 85.60 x 53.98mm, 모서리 3.18mm, 자기 띠의 자리를 따랐다. */
+.plate { position:relative; display:block; width:100%; aspect-ratio:85.6/53.98; border-radius:3.715%/5.891%; text-align:left; overflow:hidden; container-type:inline-size; background:var(--face); color:var(--text); transition:transform .3s cubic-bezier(.3,0,.1,1) }
+.plate .strip { position:absolute; inset:15% 0 auto; height:28%; display:flex; align-items:center; padding:0 7cqw; background:var(--strip); color:var(--on-strip); font-weight:700; font-size:7.3cqw; line-height:1.1; letter-spacing:-.055em; white-space:nowrap; transition:background .2s,color .2s }
+.plate .issuer { position:absolute; left:7cqw; right:7cqw; bottom:7cqw; font-size:max(14px,5cqw); line-height:1.4; letter-spacing:-.03em }
+.plate:nth-child(1) { --face:#000; --text:#fff; --strip:#34373c; --on-strip:#fff }
+.plate:nth-child(2) { --face:#fff; --text:#000; --strip:#000; --on-strip:#fff }
+.plate:nth-child(3) { --face:#9ea4ad; --text:#000; --strip:#000; --on-strip:#fff }
+.plate:nth-child(4) { --face:#3a3e45; --text:#fff; --strip:#000; --on-strip:#fff }
+.plate:hover { transform:translateY(-6px) }
+.plate[aria-pressed=true] { transform:translateY(-16px); --strip:var(--guess); --on-strip:#000 }
+
+.case h3 { font-size:clamp(24px,2.3vw,34px); line-height:1.35; letter-spacing:-.05em; max-width:24em }
+.case .setting { max-width:44em; margin-top:12px }
+.pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,88px); margin-top:36px }
+.pair .switch,.pair h4 { min-height:52px; margin:0 0 20px }
+.pair h4 { font-size:18px; display:flex; align-items:center; border-bottom:4px solid transparent }
+.text p { font-size:clamp(18px,1.4vw,21px); line-height:1.85 }
+.text p + p { margin-top:1.1em }
+.text.en { letter-spacing:-.01em; line-height:1.7; word-break:normal }
+.case[data-view=en] .ko,.case:not([data-view=en]) .en { display:none }
+.case[data-view=original] .ko mark { display:none }
+.after { margin-top:48px; padding-top:24px; border-top:1px solid #000; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px clamp(32px,5vw,88px); font-size:16px }
+.links { display:flex; flex-wrap:wrap; gap:4px 20px; align-content:start }
+.credit { margin-top:56px; font-size:16px; color:#3d4148; max-width:52em }
+
+.translation { background:#000; color:#fff }
+.translation h3 { font-size:clamp(20px,1.7vw,26px); margin:clamp(56px,6vw,96px) 0 0; letter-spacing:-.04em }
+.compare { width:100%; border-collapse:collapse; margin-top:20px; table-layout:fixed }
+.compare th { font-weight:400; font-size:16px; color:var(--silver); text-align:left; padding:0 32px 14px 0 }
+.compare td { vertical-align:top; padding:26px 32px 30px 0; border-top:1px solid #4a4d53; font-size:clamp(18px,1.55vw,23px); line-height:1.5; letter-spacing:-.035em }
+.compare td:first-child { color:var(--silver); letter-spacing:-.015em; word-break:normal }
+.compare td:last-child { font-weight:700; padding-right:0 }
+
+.proof .tally { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px clamp(32px,5vw,88px); margin-top:clamp(48px,5vw,80px) }
+.tally p { margin-bottom:18px; font-size:20px }
+.tally b { font-size:clamp(24px,2.3vw,34px); letter-spacing:-.05em; display:block; line-height:1.35 }
+.tally ul { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,.9vw,14px) }
+.tally li { aspect-ratio:85.6/53.98; border-radius:3.715%/5.891%; border:1.5px solid #000 }
+.tally li.pass { background:#000 }
+.limits { margin-top:56px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px clamp(32px,5vw,88px) }
+
+.limits ol { margin:10px 0 0; padding-left:1.4em } .limits p + p { margin-top:16px }
+.start { background:var(--steel) }
+.start article { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:20px clamp(32px,5vw,88px); padding:44px 0 48px; border-top:1px solid #000 }
+.start article:first-of-type { margin-top:clamp(48px,5vw,80px) }
+.start h3 { font-size:clamp(22px,1.9vw,28px); line-height:1.4; letter-spacing:-.045em; margin-bottom:12px }
+.start pre { background:#fff; padding:26px 28px; font:400 16.5px/1.75 var(--sans); white-space:pre-wrap; overflow-wrap:anywhere }
+.start pre.shell { font:400 15.5px/1.7 var(--mono); word-break:break-all }
+.copy { background:#000; color:#fff; font-weight:700; min-height:52px; padding:0 28px; min-width:148px }
+.copy:hover { background:#34373c }
+
+footer { background:#000; color:var(--silver); padding:64px var(--gutter) 72px; font-size:15.5px; line-height:1.8 }
+footer .name { color:#fff; font-size:32px; font-weight:700; letter-spacing:-.05em; line-height:1.2; margin-bottom:28px }
+footer p { max-width:56em } footer p + p { margin-top:12px }
+
+@media (max-width:860px) {
+  .bar { gap:18px; padding-block:14px; font-size:15px } .bar .wide { display:none }
+  .hero { min-height:calc(100svh - 70px) }
+  .stage { font-size:clamp(46px,min(15.4vw,13vh),104px); min-height:4.95em } .wedge > span { font-size:max(16px,.285em); letter-spacing:-.055em }
+  .under,.pair,.after,.proof .tally,.limits,.start article { grid-template-columns:minmax(0,1fr) }
+  .wallet { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:calc(var(--gutter)*-1); padding:28px var(--gutter) 8px; scrollbar-width:none }
+  .wallet::-webkit-scrollbar { display:none }
+  .plate { flex:0 0 76%; scroll-snap-align:center }
+  .pair h4 { min-height:0; margin-bottom:12px } .switch { gap:0 22px }
+  .compare thead { position:absolute; clip-path:inset(50%) }
+  .compare,.compare tbody,.compare tr,.compare td { display:block }
+  .compare tr { border-top:1px solid #4a4d53; padding:24px 0 }
+  .compare td { border:0; padding:0 0 14px }
+  .compare td::before { content:attr(data-label); display:block; font-weight:400; font-size:14px; color:var(--silver); letter-spacing:-.02em }
+  .start pre { padding:20px }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; scroll-behavior:auto!important } }
+</style>
+<noscript><style>.switch,.wallet,.copy,.js { display:none!important } .pair h4.nojs { display:flex!important } .case { margin-top:96px }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 가기</a>
+<header class="bar">
+  <a class="name" href="#top"><b>K-STE</b></a>
+  <a class="wide" href="#cases">비교</a>
+  <a class="wide" href="#translation">번역</a>
+  <a class="wide" href="#proof">검증</a>
+  <a href="#start">써 보기</a>
+  <a href="https://github.com/HC-kang/K-STE">GitHub</a>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="stage" data-view="original" data-stage>
+    <p class="v-original"><span class="line">단일 쓰기를</span><span class="line">수행하지 않고</span><span class="wedge"><span><mark>(문서 한 건짜리 쓰기를 하지 않았다는 말인가,</mark> <mark>한 건도 쓰지 못했다는 말인가?)</mark></span></span><span class="line">실패하면</span></p>
+    <p class="v-revised"><span class="line">문서를</span><span class="line">한 건도 저장하지</span><span class="line">못했을 때만</span></p>
+  </div>
+  <div class="under">
+    <div>
+      <div class="switch" role="group" aria-label="같은 구절의 세 단" data-hero>
+        <button type="button" data-set="original" aria-pressed="true">한국어판</button>
+        <button type="button" data-set="guess" aria-pressed="false">추정을 채운 한국어판</button>
+        <button type="button" data-set="revised" aria-pressed="false">개선안</button>
+      </div>
+      <p class="caption" data-view="original" data-stage>
+        <span class="v-original">MongoDB 공식 문서의 한국어판에 있는 구절이다. 무엇을 하지 않았다는 말일까?</span>
+        <span class="v-guess">두 뜻 중 어느 쪽인지 이 구절만 읽어서는 정하기 어렵다.</span>
+        <span class="v-revised">영문판의 <code>without a single write being performed</code>와 대조해 다시 썼다.</span>
+      </p>
+    </div>
+    <h1>K-STE는 직접 쓴 글과 번역문에 모두 쓰는 한국어 기술 문서 작성 기준이다.</h1>
+  </div>
+</div>
+
+<section class="cases" id="cases">
+  <h2>공식 문서를 읽다 막히는 네 구절</h2>
+  <p class="lead"><span class="js">카드를 고르면 그 구절이 들어 있는 한국어판을 개선안과 비교할 수 있다. </span>본문에서 노란 바탕의 괄호는 독자가 짐작해서 채워야 하는 내용이다.</p>
+  <div class="wallet" role="group" aria-label="사례 고르기">
+    <button class="plate" type="button" aria-pressed="false" aria-controls="case1"><span class="strip">삽입하지 않고 반환합니다</span><span class="issuer">MongoDB<br>여러 문서 저장</span></button>
+    <button class="plate" type="button" aria-pressed="false" aria-controls="case2"><span class="strip">비즈니스 프로세스에 고정하면</span><span class="issuer">Azure Service Bus<br>중복 메시지 검색</span></button>
+    <button class="plate" type="button" aria-pressed="false" aria-controls="case3"><span class="strip">이러한 작업이</span><span class="issuer">Azure Cosmos DB<br>쓰기 재시도</span></button>
+    <button class="plate" type="button" aria-pressed="false" aria-controls="case4"><span class="strip">단일 쓰기를 수행하지 않고</span><span class="issuer">MongoDB<br>쓰기 재시도</span></button>
+  </div>
+  <div class="case" id="case1" data-view="guess">
+    <h3>MongoDB에서 영화 세 편 중 한 편만 저장된 이유</h3>
+    <p class="setting"><code>insertMany()</code>로 한꺼번에 저장할 영화 세 편의 문서 번호(<code>_id</code>)는 입력 순서대로 13, 13, 14다. 한국어판의 둘째 문단은 <code>ordered</code> 옵션을 설명한 칸에서 인용했다.</p>
+    <div class="pair">
+      <div>
+        <div class="switch" role="group" aria-label="개선안과 비교할 글"><button type="button" data-set="en" aria-pressed="false">영문판</button><button type="button" data-set="original" aria-pressed="false">한국어판</button><button type="button" data-set="guess" aria-pressed="true">추정을 채운 한국어판</button></div>
+        <h4 class="nojs">추정을 채운 한국어판</h4>
+        <blockquote class="text en" lang="en"><p>Note that one document was inserted: the first document of <code>_id: 13</code> inserts successfully, but the second insert fails. The operation does not insert the remaining documents in the queue.</p><p>Optional. If <code>true</code>, when an insert fails, return without inserting any remaining documents. If <code>false</code>, when an insert fails, continue inserting the remaining documents. Defaults to <code>true</code>.</p></blockquote>
+        <blockquote class="text ko"><p>하나의 문서 삽입되었다는 점에 유의하세요. <code>_id: 13</code> 의 첫 번째 문서 성공적으로 삽입되었지만 두 번째 삽입은<mark>(번호 13이 겹쳐서)</mark> 실패했습니다. 이 작업<mark>(두 번째 삽입인가, <code>insertMany()</code> 전체인가?)</mark>은 대기열에 있는 나머지 문서<mark>(14번 문서)</mark>를 삽입하지 않습니다.</p><p>선택 사항. <code>true</code>인 경우 삽입이 실패하면 나머지 문서를 삽입하지 않고 반환합니다<mark>(무엇을 돌려준다는 말인가, 작업을 끝낸다는 말인가?)</mark>. <code>false</code>인 경우<mark>(입력 순서대로 저장하다가)</mark> 삽입이 실패하면 나머지 문서를 계속 삽입합니다. 기본값은 <code>true</code>입니다<mark>(그래서 위에서 14번 문서를 저장하지 않았나?)</mark>.</p></blockquote>
+      </div>
+      <div><h4>개선안</h4><div class="text revised"><p>같은 컬렉션 안에서는 문서 번호가 서로 달라야 하므로, Inception을 13번으로 저장한 뒤 같은 번호로 The Dark Knight를 저장하려다 중복 키 오류가 났습니다. 기본 설정(<code>ordered: true</code>)에서는 첫 오류가 나면 작업이 끝나기 때문에 MongoDB는 앞서 저장한 Inception을 그대로 두고, 14번인 Interstellar의 저장은 시도하지 않았습니다.</p><p><code>ordered: false</code>로 바꾸면 MongoDB는 중복 키 오류가 나도 나머지 문서의 저장을 계속 시도합니다. 이 설정으로 실행했을 때는 Inception과 Interstellar 두 편이 저장됐지만, 입력 순서를 보장하지 않으므로 13번으로 The Dark Knight가 저장될 수도 있습니다.</p></div></div>
+    </div>
+    <div class="after"><p class="note">추정에는 <code>false</code>일 때 ‘입력 순서대로 저장하다가’라고 적었지만 MongoDB는 이 순서를 보장하지 않는다. 그래서 개선안에서는 13번으로 저장되는 영화가 달라질 수 있다고 밝혔다.</p><ul class="links"><li><a href="https://www.mongodb.com/ko-kr/docs/manual/reference/method/db.collection.insertmany/#insert-several-document-specifying-an-_id-field">영화 예제</a></li><li><a href="https://www.mongodb.com/ko-kr/docs/manual/reference/command/insert/#command-fields"><code>ordered</code> 옵션</a></li><li><a href="https://github.com/HC-kang/K-STE/blob/main/examples/insert-many/README.md">DB 실행 기록</a></li></ul></div>
+  </div>
+  <div class="case" id="case2" data-view="guess">
+    <h3>Azure Service Bus에서 결제 메시지를 두 번 보냈을 때</h3>
+    <p class="setting">결제 메시지가 큐(메시지 대기열)에 들어갔어도 앱이 성공 응답을 받지 못해 같은 메시지를 다시 보낼 수 있다.</p>
+    <div class="pair">
+      <div>
+        <div class="switch" role="group" aria-label="개선안과 비교할 글"><button type="button" data-set="en" aria-pressed="false">영문판</button><button type="button" data-set="original" aria-pressed="false">한국어판</button><button type="button" data-set="guess" aria-pressed="true">추정을 채운 한국어판</button></div>
+        <h4 class="nojs">추정을 채운 한국어판</h4>
+        <blockquote class="text en" lang="en"><p>You can't enable or disable duplicate detection after the queue or topic is created. You can only do so at the time of creating the queue or topic.</p><p>The <code>MessageId</code> can always be a GUID, but anchoring the identifier to the business process yields predictable repeatability, which is important for using the duplicate detection feature effectively.</p></blockquote>
+        <blockquote class="text ko"><p>큐 또는 토픽을 만든 후에는 중복 검색<mark>(같은 메시지를 찾아 버리는 기능인가, 알려만 주는 기능인가?)</mark>을 활성화하거나 비활성화할 수 없습니다. 큐 또는 토픽을 만들 때만<mark>(켜고 끄는 일을)</mark> 수행할 수 있습니다.</p><p>항상 <code>MessageId</code> GUID일 수 있지만<mark>(GUID일 때도 있다는 말인가, GUID를 써도 된다는 말인가?)</mark> 식별자를 비즈니스 프로세스에 고정하면<mark>(주문 번호 같은 업무 값으로 ID를 만든다는 말인가?)</mark> 예측 가능한 반복성<mark>(다시 보내도 같은 ID가 붙는 것)</mark>이 생성되며 이는 중복 검색 기능을 효과적으로 사용하는 데 중요합니다<mark>(<code>MessageId</code>가 같아야 중복으로 보나? 그러면 GUID로는 찾지 못하나?)</mark>.</p></blockquote>
+      </div>
+      <div><h4>개선안</h4><div class="text revised"><p>중복 감지는 큐나 토픽을 만들 때만 켜거나 끌 수 있으며, 이 기능을 켜면 Service Bus는 받은 메시지의 식별자(<code>MessageId</code>)를 기본 10분 동안 보관합니다. 큐를 분할하지 않았다면 Service Bus는 이 기간 안에 같은 ID로 다시 보낸 메시지를 중복으로 판단해, 앱에 전송 성공을 알리고 두 번째 메시지는 버립니다.</p><p><code>MessageId</code>에 고유 식별자(GUID)를 써도 되지만, 보낼 때마다 새 GUID를 만들면 본문이 같아도 Service Bus는 두 메시지를 서로 다른 것으로 봅니다. 주문 번호와 메시지 제목을 조합해 <code>12345.2017/payment</code>처럼 ID를 정해 두면, 앱을 다시 시작해도 같은 결제 메시지에 처음과 같은 ID를 붙일 수 있습니다.</p></div></div>
+    </div>
+    <div class="after"><p class="note">GUID를 써도 보관 기간 안에 같은 값을 붙여 다시 보내면 Service Bus가 중복을 찾는다. 이 기간은 인용한 문단에 단서가 없어 추정에도 나오지 않는다. 개선안의 ‘기본 10분’은 링크한 문서에서 찾았다.</p><ul class="links"><li><a href="https://learn.microsoft.com/ko-kr/azure/service-bus-messaging/enable-duplicate-detection">중복 감지 설정</a></li><li><a href="https://learn.microsoft.com/ko-kr/azure/service-bus-messaging/duplicate-detection#how-it-works">메시지 ID</a></li><li><a href="https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection#how-it-works">분할한 큐의 조건</a></li></ul></div>
+  </div>
+  <div class="case" id="case3" data-view="guess">
+    <h3>Azure Cosmos DB에서 재고가 두 번 늘어날 수 있는 이유</h3>
+    <p class="setting">Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(<code>incr</code>)과 가격을 <code>355.45</code>로 정하는 연산(<code>set</code>)을 각각 두 번 실행했을 때의 값을 계산했다.</p>
+    <div class="pair">
+      <div>
+        <div class="switch" role="group" aria-label="개선안과 비교할 글"><button type="button" data-set="en" aria-pressed="false">영문판</button><button type="button" data-set="original" aria-pressed="false">한국어판</button><button type="button" data-set="guess" aria-pressed="true">추정을 채운 한국어판</button></div>
+        <h4 class="nojs">추정을 채운 한국어판</h4>
+        <blockquote class="text en" lang="en"><p>For write operations, the SDKs do not retry because these operations are not idempotent. When a timeout occurs waiting for the response, it's not possible to know if the request reached the service.</p><p>An HTTP method is idempotent if the intended effect on the server of making a single request is the same as the effect of making several identical requests.</p></blockquote>
+        <blockquote class="text ko"><p>쓰기 작업의 경우 이러한 작업<mark>(모든 쓰기인가, 일부 쓰기인가?)</mark>이 idempotent<mark>(둘째 문단의 ‘멱등성’과 같은 말인가?)</mark>가 아니므로 SDK는<mark>(오류가 나면 언제나인가, 시간이 초과됐을 때만인가?)</mark> 다시 시도하지 않습니다. 응답을 기다리는 동안 시간 초과가 발생하면 요청이 서비스에 도달했는지 알 수 없습니다<mark>(그래서 다시 보내면 두 번 실행될 수도 있나?)</mark>.</p><p>동일한 요청을 한 번 보내는 것과 여러 번 연속으로 보내는 것이 같은 효과를 지니고, 서버의 상태도<mark>(보내기 전과? 한 번 보냈을 때와?)</mark> 동일하게 남을 때, 해당 HTTP 메서드가 멱등성을 가졌다고 말합니다<mark>(그러면 <code>set</code>에는 있고 <code>incr</code>에는 없나?)</mark>.</p></blockquote>
+      </div>
+      <div><h4>개선안</h4><div class="text revised"><p>자전거 재고가 15대일 때 10대를 더하라고 요청한 뒤 응답을 기다리다 시간이 초과되면, 서버가 재고를 늘렸는지 알 수 없습니다. 첫 요청이 서버에 도착하지 않았다면 다시 보낸 요청으로 재고가 25대가 되지만, 서버가 이미 재고를 늘리고 응답만 늦었다면 25대에서 35대로 한 번 더 늘어납니다.</p><p>가격을 <code>355.45</code>로 정하는 요청은 서버가 한 번 실행하든 두 번 실행하든 가격이 <code>355.45</code>로 같습니다. 같은 요청을 여러 번 실행해도 한 번 실행했을 때와 결과가 같은 성질을 멱등성이라고 합니다. 재고를 10대 늘리는 요청에는 멱등성이 없으므로, 응답 시간이 초과돼도 클라이언트 라이브러리(SDK)는 기본 설정에서 이 요청을 자동으로 다시 보내지 않습니다.</p></div></div>
+    </div>
+    <div class="after"><p class="note">한국어판의 ‘이러한 작업’은 쓰기 작업 전체를 가리킨다. 하지만 가격을 정하는 <code>set</code>은 두 번 실행해도 값이 같으므로, 개선안에서는 재고를 늘리는 요청에만 멱등성이 없다고 썼다. SDK가 <code>set</code>을 다시 시도한다는 뜻은 아니다. ‘기본 설정에서’라는 조건은 인용한 문단에 단서가 없어 링크한 Java SDK 문서에서 찾았다.</p><ul class="links"><li><a href="https://learn.microsoft.com/ko-kr/azure/cosmos-db/conceptual-resilient-sdk-applications#timeouts-and-connectivity-related-failures-http-408503">시간 초과</a></li><li><a href="https://developer.mozilla.org/ko/docs/Glossary/Idempotent">멱등성</a></li><li><a href="https://learn.microsoft.com/ko-kr/azure/cosmos-db/partial-document-update">자전거 예제</a></li><li><a href="https://learn.microsoft.com/en-us/java/api/com.azure.cosmos.nonidempotentwriteretryoptions?view=azure-java-stable">SDK 기본값</a></li></ul></div>
+  </div>
+  <div class="case" id="case4" data-view="guess">
+    <h3>MongoDB에서 한 건도 저장되지 않았는지 구별하는 법</h3>
+    <p class="setting">여러 문서를 한꺼번에 저장하는 <code>insertMany()</code>는 문서를 한 건도 저장하지 못했을 때와 일부만 저장했을 때 모두 오류를 반환한다.</p>
+    <div class="pair">
+      <div>
+        <div class="switch" role="group" aria-label="개선안과 비교할 글"><button type="button" data-set="en" aria-pressed="false">영문판</button><button type="button" data-set="original" aria-pressed="false">한국어판</button><button type="button" data-set="guess" aria-pressed="true">추정을 채운 한국어판</button></div>
+        <h4 class="nojs">추정을 채운 한국어판</h4>
+        <blockquote class="text en" lang="en"><p>Use retryable writes to retry certain write operations a single time if they fail.</p><p>Starting in MongoDB 6.1, if both the first and second attempt of a retryable write fail without a single write being performed, MongoDB returns an error with the <code>NoWritesPerformed</code> label.</p></blockquote>
+        <blockquote class="text ko"><p>재시도 가능 쓰기 를 사용하면 특정 쓰기 작업<mark>(어떤 작업? <code>insertMany()</code>도 들어가나?)</mark>이 실패할 경우<mark>(어떤 이유로든?)</mark> 한 번만 다시 시도할 수 있습니다<mark>(앱이 직접 하나, MongoDB가 알아서 하나?)</mark>.</p><p>MongoDB 6.1부터<mark>(그 전에는 라벨이 없었나?)</mark> 재시도 가능한 쓰기의 첫 번째와 두 번째 시도가 모두 단일 쓰기를 수행하지 않고<mark>(문서 한 건짜리 쓰기를 하지 않았다는 말인가, 한 건도 쓰지 못했다는 말인가?)</mark> 실패하면 MongoDB는 <code>NoWritesPerformed</code> 라벨과 함께 오류를 반환합니다<mark>(일부만 저장했으면 라벨이 없나?)</mark>.</p></blockquote>
+      </div>
+      <div><h4>개선안</h4><div class="text revised"><p>재시도 가능한 쓰기 작업에서 네트워크 오류로 첫 요청의 결과를 받지 못하면 MongoDB 드라이버는 같은 요청을 한 번 더 보낼 수 있습니다. MongoDB가 문서를 일부 저장한 뒤 연결이 끊겼다면, 재시도까지 실패해도 첫 요청으로 저장한 문서가 남아 있을 수 있습니다.</p><p>MongoDB 6.1부터는 첫 시도와 재시도를 통틀어 문서를 한 건도 저장하지 못했을 때만 오류에 <code>NoWritesPerformed</code> 라벨을 붙입니다. 이전 버전에서는 두 경우 모두 이 라벨 없이 오류를 반환했기 때문에, 앱이 오류만 보고는 한 건도 저장하지 못한 경우와 일부만 저장한 경우를 구분할 수 없었습니다.</p></div></div>
+    </div>
+    <div class="after"><p class="note">‘단일 쓰기를 수행하지 않고’는 한 건도 쓰지 못했다는 뜻이다. 영문판(‘저장 결과표’ 링크)에는 <code>without a single write being performed</code>로 적혀 있다. <code>insertMany()</code>도 재시도 가능한 쓰기에 들어간다. 링크한 문서는 재시도하는 때로 네트워크 오류가 났을 때와 정상 프라이머리를 찾지 못할 때를 들었고, 개선안은 네트워크 오류만 다뤘다.</p><ul class="links"><li><a href="https://www.mongodb.com/ko-kr/docs/ops-manager/current/reference/resilient-application/#retryable-writes">쓰기 재시도</a></li><li><a href="https://www.mongodb.com/ko-kr/docs/manual/core/retryable-writes/#error-handling">오류 라벨</a></li><li><a href="https://www.mongodb.com/docs/manual/core/retryable-writes/#error-handling">저장 결과표</a></li></ul></div>
+  </div>
+  <p class="credit">추정은 사례의 첫 문단과 인용한 문단만 읽은 독자를 가정하고 Claude Opus 5.6이 썼다. 실제 독자를 조사한 결과는 아니며, 인용한 페이지의 앞뒤를 읽으면 풀리는 곳이 많다. 개선안에는 인용한 문단에 없는 사실도 넣었다.</p>
+</section>
+
+<section class="translation" id="translation">
+  <h2>번역에서 흐려진 뜻을 영문판과 대조해 바로잡는다</h2>
+  <p class="lead">네 사례의 한국어판은 모두 영문 문서를 번역한 글이다. 인용한 문단의 영문판에도 없는 조건은 사례마다 링크한 자료에서 찾아 개선안에 썼다.</p>
+  <h3>번역에서 흐려진 뜻</h3>
+  <table class="compare"><thead><tr><th scope="col">영문판</th><th scope="col">한국어판</th><th scope="col">개선안</th></tr></thead><tbody>
+    <tr><td data-label="영문판" lang="en">without a single write being performed</td><td data-label="한국어판">단일 쓰기를 수행하지 않고</td><td data-label="개선안">문서를 한 건도 저장하지 못했을 때만</td></tr>
+    <tr><td data-label="영문판" lang="en">return without inserting any remaining documents</td><td data-label="한국어판">나머지 문서를 삽입하지 않고 반환합니다</td><td data-label="개선안">첫 오류가 나면 작업이 끝나기 때문에</td></tr>
+    <tr><td data-label="영문판" lang="en">The <code>MessageId</code> can always be a GUID</td><td data-label="한국어판">항상 <code>MessageId</code> GUID일 수 있지만</td><td data-label="개선안"><code>MessageId</code>에 고유 식별자(GUID)를 써도 되지만</td></tr>
+  </tbody></table>
+  <h3>인용한 문단의 영문판에도 없는 조건</h3>
+  <table class="compare"><thead><tr><th scope="col">영문판</th><th scope="col">한국어판</th><th scope="col">개선안</th></tr></thead><tbody>
+    <tr><td data-label="영문판" lang="en">continue inserting the remaining documents</td><td data-label="한국어판">나머지 문서를 계속 삽입합니다</td><td data-label="개선안">입력 순서를 보장하지 않으므로 13번으로 The Dark Knight가 저장될 수도 있습니다</td></tr>
+    <tr><td data-label="영문판" lang="en">the SDKs do not retry because these operations are not idempotent</td><td data-label="한국어판">이러한 작업이 idempotent가 아니므로 SDK는 다시 시도하지 않습니다</td><td data-label="개선안">재고를 10대 늘리는 요청에는 멱등성이 없으므로</td></tr>
+  </tbody></table>
+</section>
+
+<section class="proof" id="proof">
+  <h2>다섯 줄 지침으로 쓴 글은 <span class="keep">12편 중 11편이</span> 세 기준을 모두 지켰다</h2>
+  <div class="tally">
+    <div><p><b>한 줄 지시로 쓴 글</b>12편 중 5편이 세 기준을 모두 지켰다.</p><ul aria-hidden="true"><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div>
+    <div><p><b>다섯 줄 지침으로 쓴 글</b>12편 중 11편이 세 기준을 모두 지켰다.</p><ul aria-hidden="true"><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li class="pass"></li><li></li></ul></div>
+  </div>
+  <div class="limits">
+    <div><p>세 기준은 아래와 같다.</p><ol><li>필요한 관계 세 가지를 모두 남겼다.</li><li>미리 고른 주변 정보 두 가지를 모두 뺐다.</li><li>근거 없는 결론을 더하지 않았다.</li></ol></div>
+    <div><p>한 줄 지시는 “한국어 업무 글은 명확하고 정확하게, 독자가 오해하지 않게 쓴다”였다. <a href="#guide">다섯 줄 지침</a>은 아래에서 복사할 수 있다. 자료 6개에 Claude 두 모델이 각각 답했다. Codex가 작성 모델과 지침을 가린 채 답을 검수했다. 세 기준을 모두 지킨 글은 Haiku가 6편 중 0편에서 5편으로, Sonnet이 6편 중 5편에서 6편으로 늘었다. <a href="https://github.com/HC-kang/K-STE/blob/main/evals/results/it57-focus/RESULTS.md">실험 기록</a></p><p>이 결과는 자료로 새 설명을 쓴 실험에서 나왔다. 번역문을 다듬은 효과는 재지 않았다. 사람이 더 정확히 읽거나 시간을 절약했는지도 아직 확인하지 못했다. <a href="https://github.com/HC-kang/K-STE#어디까지-검증했나">검증한 범위</a></p></div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <h2>지금 가진 글에 K-STE 써 보기</h2>
+  <article>
+    <div><h3>번역문이나 기존 문단 다듬기</h3><p>요청 아래에 다듬을 문단을 붙인다. 번역문이라면 번역하기 전의 글도 함께 붙인다. 스킬을 설치하지 않았다면 <a href="https://github.com/HC-kang/K-STE/blob/main/prompts/system-prompt.md#짧은판">기본 지침</a>을 요청 앞에 붙인다.</p></div>
+    <div><pre id="c1">이 문단을 K-STE로 다듬어 줘. 기술 용어, 조건, 예외, 수치는 그대로 남겨 줘.
+근거가 부족해서 뜻을 확정할 수 없는 부분은 다듬을 문단의 표현을 그대로 남기고 물어봐.</pre><button class="copy" type="button" data-copy="c1">요청 복사</button></div>
+  </article>
+  <article id="guide">
+    <div><h3>자료로 새 설명 쓰기</h3><p>다섯 줄을 AI와의 새 대화에 붙이고, 그 아래에 독자와 질문, 자료를 적는다. 스킬을 설치하지 않아도 된다.</p></div>
+    <div><pre id="c2">자료를 근거로 독자의 질문에 바로 답한다. 질문에 대한 답과 그 이유만 쓴다.
+먼저 자료에서 결론을 가르는 사실을 골라 서로 연결한다. 조건이 결과를 어떻게 바꾸는지 독자가 따라갈 수 있게 쓴다. 이때 필요한 용어와 수치, 예외는 남긴다.
+자료로 결론을 낼 수 없으면 그 결론을 가르는 빠진 조건만 밝힌다. 가정은 사실과 구분한다.
+문장을 하나씩 가려 본다. 그 문장이 없어도 답과 이유, 적용 범위가 같고 요청한 정보가 모두 남으면 뺀다. 뺀 내용과 점검 과정은 쓰지 않는다.
+답이 끝나면 멈춘다. 자료에 없는 절차나 별도의 조언, 확인 목록을 덧붙이지 않는다.</pre><button class="copy" type="button" data-copy="c2">지침 복사</button></div>
+  </article>
+  <article>
+    <div><h3>스킬로 설치하기</h3><p>Claude Code나 Codex를 쓰는 프로젝트 폴더에서 명령을 실행한다. 이 명령에는 Node.js 22.20.0 이상이 필요하다. <a href="https://github.com/HC-kang/K-STE/blob/main/docs/install.md">설치 안내</a></p></div>
+    <div><pre class="shell" id="c3">npx skills@1.11.0 add https://github.com/HC-kang/K-STE/releases/latest/download/k-ste.zip --skill k-ste</pre><button class="copy" type="button" data-copy="c3">명령 복사</button></div>
+  </article>
+</section>
+</main>
+
+<footer>
+  <p class="name">K-STE</p>
+  <p><a href="https://github.com/HC-kang/K-STE/blob/main/docs/standard.md">작성 기준</a>, <a href="https://github.com/HC-kang/K-STE/blob/main/skills/k-ste/SKILL.md">문장 규칙</a>, <a href="https://github.com/HC-kang/K-STE/blob/main/CHANGELOG.md">변경 기록</a>, <a href="https://github.com/HC-kang/K-STE/blob/main/evals/README.md">전체 평가 기록</a></p>
+  <p>인용한 문단은 2026년 12월 29일에 MongoDB 매뉴얼과 Ops Manager 문서, Microsoft Learn, MDN Web Docs의 한국어판과 대조했다. Microsoft Learn의 문단은 기계 번역이고 MDN의 문단은 커뮤니티 번역이다. MongoDB의 번역 방식은 확인하지 못했다.</p>
+  <p>K-STE는 독자적으로 작성한 공개 초안이며 공인 표준이 아니다. 라이선스는 <a href="https://github.com/HC-kang/K-STE/blob/main/LICENSE">MIT</a>다. 글꼴은 IBM Plex에서 필요한 글자만 남기고 이름을 바꾼 것이다. 글꼴의 라이선스는 <a href="fonts/OFL.txt">SIL Open Font License</a>다.</p>
+</footer>
+<script>
+(() => {
+  const all = (s, r = document) => [...r.querySelectorAll(s)];
+  const press = (group, on) => group.forEach(b => b.setAttribute("aria-pressed", b === on));
+
+  const hero = all("[data-hero] button"), stages = all("[data-stage]");
+  const show = b => { press(hero, b); stages.forEach(s => s.dataset.view = b.dataset.set); };
+  let touched = false;
+  hero.forEach(b => b.addEventListener("click", () => { touched = true; show(b); }));
+  // 한국어판을 읽을 시간을 준 뒤 추정까지만 한 번 보여 준다. 개선안은 방문자가 누른다.
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+    setTimeout(() => { if (!touched && scrollY < 200) show(hero[1]); }, 2200);
+
+  const plates = all(".plate"), cases = all(".case");
+  const open = (i, move) => {
+    press(plates, plates[i]);
+    cases.forEach((c, n) => c.hidden = n !== i);
+    const w = plates[i].parentElement;
+    if (move && w.scrollWidth > w.clientWidth) w.scrollTo({ left: plates[i].offsetLeft - (w.clientWidth - plates[i].clientWidth) / 2, behavior: "smooth" });
+  };
+  plates.forEach((p, i) => p.addEventListener("click", () => open(i, true)));
+  cases.forEach(c => {
+    const tabs = all(".switch button", c);
+    tabs.forEach(b => b.addEventListener("click", () => { press(tabs, b); c.dataset.view = b.dataset.set; }));
+  });
+  open(0);
+
+  all("[data-copy]").forEach(b => {
+    const label = b.textContent;
+    b.addEventListener("click", async () => {
+      const box = document.getElementById(b.dataset.copy);
+      try { await navigator.clipboard.writeText(box.textContent); b.textContent = "복사했습니다"; }
+      catch { getSelection().selectAllChildren(box); b.textContent = "글을 선택했습니다. 복사 단축키를 누르십시오."; }
+      setTimeout(() => b.textContent = label, 2400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
