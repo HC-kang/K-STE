@@ -6,23 +6,37 @@ K-STE는 한국어 기술 문서 작성 기준이다. 복잡한 기술을 설명
 
 ## 실제로 비교해보기
 
-AS-IS는 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 원문이다. TO-BE는 원문과 예제를 바탕으로 어떤 조건에서 결과가 달라지는지 K-STE로 풀어 쓴 글이다.
+사례마다 같은 주제를 다룬 글을 세 단으로 비교한다.
+
+- **원문**은 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 글이다.
+- **추정을 채운 원문**은 독자가 짐작해서 채워야 하는 내용을 원문 사이에 <mark>(괄호)</mark>로 끼운 글이다. 짐작이 갈리거나 확신하기 어려운 곳에는 물음표를 붙였다. 물음표가 없는 추정도 틀릴 수 있다.
+- **개선안**은 원문과 예제, 링크한 자료를 바탕으로 어떤 조건에서 결과가 달라지는지 K-STE로 풀어 쓴 글이다.
+
+추정은 사례의 첫 문단과 원문만 읽은 독자를 가정하고 Claude Opus 5.6이 썼다. 실제 독자를 조사한 결과는 아니며, 원문 페이지의 앞뒤를 읽으면 풀리는 곳이 많다. 개선안에는 원문에 없는 사실도 넣었으므로 추정한 내용을 확정하는 것만으로는 개선안이 되지 않는다.
 
 ### 1. MongoDB에서 영화 세 편 중 한 편만 저장된 이유
 
-`insertMany()`로 한꺼번에 저장할 영화 세 편의 문서 번호(`_id`)는 입력 순서대로 13, 13, 14다.
+`insertMany()`로 한꺼번에 저장할 영화 세 편의 문서 번호(`_id`)는 입력 순서대로 13, 13, 14다. 원문의 둘째 문단은 `ordered` 옵션을 설명한 칸에서 옮겼다.
 
-**AS-IS**
+**원문**
 
 > 하나의 문서 삽입되었다는 점에 유의하세요. `_id: 13` 의 첫 번째 문서 성공적으로 삽입되었지만 두 번째 삽입은 실패했습니다. 이 작업은 대기열에 있는 나머지 문서를 삽입하지 않습니다.
 >
 > 선택 사항. `true`인 경우 삽입이 실패하면 나머지 문서를 삽입하지 않고 반환합니다. `false`인 경우 삽입이 실패하면 나머지 문서를 계속 삽입합니다. 기본값은 `true`입니다.
 
-**TO-BE**
+**추정을 채운 원문**
+
+> 하나의 문서 삽입되었다는 점에 유의하세요. `_id: 13` 의 첫 번째 문서 성공적으로 삽입되었지만 두 번째 삽입은<mark>(번호 13이 겹쳐서)</mark> 실패했습니다. 이 작업<mark>(두 번째 삽입인가, `insertMany()` 전체인가?)</mark>은 대기열에 있는 나머지 문서<mark>(14번 문서)</mark>를 삽입하지 않습니다.
+>
+> 선택 사항. `true`인 경우 삽입이 실패하면 나머지 문서를 삽입하지 않고 반환합니다<mark>(무엇을 돌려준다는 말인가, 작업을 끝낸다는 말인가?)</mark>. `false`인 경우<mark>(입력 순서대로 저장하다가)</mark> 삽입이 실패하면 나머지 문서를 계속 삽입합니다. 기본값은 `true`입니다<mark>(그래서 위에서 14번 문서를 저장하지 않았나?)</mark>.
+
+**개선안**
 
 > 같은 컬렉션 안에서는 문서 번호가 서로 달라야 하므로, Inception을 13번으로 저장한 뒤 같은 번호로 The Dark Knight를 저장하려다 중복 키 오류가 났습니다. 기본 설정(`ordered: true`)에서는 첫 오류가 나면 작업이 끝나기 때문에 MongoDB는 앞서 저장한 Inception을 그대로 두고, 14번인 Interstellar의 저장은 시도하지 않았습니다.
 >
 > `ordered: false`로 바꾸면 MongoDB는 중복 키 오류가 나도 나머지 문서의 저장을 계속 시도합니다. 이 설정으로 실행했을 때는 Inception과 Interstellar 두 편이 저장됐지만, 입력 순서를 보장하지 않으므로 13번으로 The Dark Knight가 저장될 수도 있습니다.
+
+추정에는 `false`일 때 ‘입력 순서대로 저장하다가’라고 적었지만 MongoDB는 이 순서를 보장하지 않는다. 그래서 개선안에서는 13번으로 저장되는 영화가 달라질 수 있다고 밝혔다.
 
 [영화 예제](https://www.mongodb.com/ko-kr/docs/manual/reference/method/db.collection.insertmany/#insert-several-document-specifying-an-_id-field) / [`ordered` 옵션](https://www.mongodb.com/ko-kr/docs/manual/reference/command/insert/#command-fields) / [DB 실행 기록](examples/insert-many/README.md)
 
@@ -32,17 +46,25 @@ AS-IS는 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 �
 
 결제 메시지가 큐(메시지 대기열)에 들어갔어도 앱이 성공 응답을 받지 못해 같은 메시지를 다시 보낼 수 있다.
 
-**AS-IS**
+**원문**
 
 > 큐 또는 토픽을 만든 후에는 중복 검색을 활성화하거나 비활성화할 수 없습니다. 큐 또는 토픽을 만들 때만 수행할 수 있습니다.
 >
 > 항상 `MessageId` GUID일 수 있지만 식별자를 비즈니스 프로세스에 고정하면 예측 가능한 반복성이 생성되며 이는 중복 검색 기능을 효과적으로 사용하는 데 중요합니다.
 
-**TO-BE**
+**추정을 채운 원문**
+
+> 큐 또는 토픽을 만든 후에는 중복 검색<mark>(같은 메시지를 찾아 버리는 기능인가, 알려만 주는 기능인가?)</mark>을 활성화하거나 비활성화할 수 없습니다. 큐 또는 토픽을 만들 때만<mark>(켜고 끄는 일을)</mark> 수행할 수 있습니다.
+>
+> 항상 `MessageId` GUID일 수 있지만<mark>(GUID일 때도 있다는 말인가, GUID를 써도 된다는 말인가?)</mark> 식별자를 비즈니스 프로세스에 고정하면<mark>(주문 번호 같은 업무 값으로 ID를 만든다는 말인가?)</mark> 예측 가능한 반복성<mark>(다시 보내도 같은 ID가 붙는 것)</mark>이 생성되며 이는 중복 검색 기능을 효과적으로 사용하는 데 중요합니다<mark>(`MessageId`가 같아야 중복으로 보나? 그러면 GUID로는 찾지 못하나?)</mark>.
+
+**개선안**
 
 > 중복 감지는 큐나 토픽을 만들 때만 켜거나 끌 수 있으며, 이 기능을 켜면 Service Bus는 받은 메시지의 식별자(`MessageId`)를 기본 10분 동안 보관합니다. 큐를 분할하지 않았다면 Service Bus는 이 기간 안에 같은 ID로 다시 보낸 메시지를 중복으로 판단해, 앱에 전송 성공을 알리고 두 번째 메시지는 버립니다.
 >
 > `MessageId`에 고유 식별자(GUID)를 써도 되지만, 보낼 때마다 새 GUID를 만들면 본문이 같아도 Service Bus는 두 메시지를 서로 다른 것으로 봅니다. 주문 번호와 메시지 제목을 조합해 `12345.2017/payment`처럼 ID를 정해 두면, 앱을 다시 시작해도 같은 결제 메시지에 처음과 같은 ID를 붙일 수 있습니다.
+
+GUID를 써도 보관 기간 안에 같은 값을 붙여 다시 보내면 Service Bus가 중복을 찾는다. 이 기간은 원문에 단서가 없어 추정에도 나오지 않는다. 개선안의 ‘기본 10분’은 링크한 문서에서 찾았다.
 
 [중복 감지 설정](https://learn.microsoft.com/ko-kr/azure/service-bus-messaging/enable-duplicate-detection) / [메시지 ID](https://learn.microsoft.com/ko-kr/azure/service-bus-messaging/duplicate-detection#how-it-works) / [분할한 큐의 조건](https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection#how-it-works)
 
@@ -50,17 +72,25 @@ AS-IS는 한국어 기술 문서 두 곳에서 한 문단씩 그대로 옮긴 �
 
 Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`incr`)과 가격을 `355.45`로 정하는 연산(`set`)을 각각 두 번 실행했을 때의 값을 계산했다.
 
-**AS-IS**
+**원문**
 
 > 쓰기 작업의 경우 이러한 작업이 idempotent가 아니므로 SDK는 다시 시도하지 않습니다. 응답을 기다리는 동안 시간 초과가 발생하면 요청이 서비스에 도달했는지 알 수 없습니다.
 >
 > 동일한 요청을 한 번 보내는 것과 여러 번 연속으로 보내는 것이 같은 효과를 지니고, 서버의 상태도 동일하게 남을 때, 해당 HTTP 메서드가 멱등성을 가졌다고 말합니다.
 
-**TO-BE**
+**추정을 채운 원문**
+
+> 쓰기 작업의 경우 이러한 작업<mark>(모든 쓰기인가, 일부 쓰기인가?)</mark>이 idempotent<mark>(둘째 문단의 ‘멱등성’과 같은 말인가?)</mark>가 아니므로 SDK는<mark>(오류가 나면 언제나인가, 시간이 초과됐을 때만인가?)</mark> 다시 시도하지 않습니다. 응답을 기다리는 동안 시간 초과가 발생하면 요청이 서비스에 도달했는지 알 수 없습니다<mark>(그래서 다시 보내면 두 번 실행될 수도 있나?)</mark>.
+>
+> 동일한 요청을 한 번 보내는 것과 여러 번 연속으로 보내는 것이 같은 효과를 지니고, 서버의 상태도<mark>(보내기 전과? 한 번 보냈을 때와?)</mark> 동일하게 남을 때, 해당 HTTP 메서드가 멱등성을 가졌다고 말합니다<mark>(그러면 `set`에는 있고 `incr`에는 없나?)</mark>.
+
+**개선안**
 
 > 자전거 재고가 15대일 때 10대를 더하라고 요청한 뒤 응답을 기다리다 시간이 초과되면, 서버가 재고를 늘렸는지 알 수 없습니다. 첫 요청이 서버에 도착하지 않았다면 다시 보낸 요청으로 재고가 25대가 되지만, 서버가 이미 재고를 늘리고 응답만 늦었다면 25대에서 35대로 한 번 더 늘어납니다.
 >
 > 가격을 `355.45`로 정하는 요청은 서버가 한 번 실행하든 두 번 실행하든 가격이 `355.45`로 같습니다. 같은 요청을 여러 번 실행해도 한 번 실행했을 때와 결과가 같은 성질을 멱등성이라고 합니다. 재고를 10대 늘리는 요청에는 멱등성이 없으므로, 응답 시간이 초과돼도 클라이언트 라이브러리(SDK)는 기본 설정에서 이 요청을 자동으로 다시 보내지 않습니다.
+
+원문의 ‘이러한 작업’은 쓰기 작업 전체를 가리킨다. 하지만 가격을 정하는 `set`은 두 번 실행해도 값이 같으므로, 개선안에서는 재고를 늘리는 요청에만 멱등성이 없다고 썼다. SDK가 `set`을 다시 시도한다는 뜻은 아니다. ‘기본 설정에서’라는 조건은 원문에 단서가 없어 링크한 Java SDK 문서에서 찾았다.
 
 [시간 초과](https://learn.microsoft.com/ko-kr/azure/cosmos-db/conceptual-resilient-sdk-applications#timeouts-and-connectivity-related-failures-http-408503) / [멱등성](https://developer.mozilla.org/ko/docs/Glossary/Idempotent) / [자전거 예제](https://learn.microsoft.com/ko-kr/azure/cosmos-db/partial-document-update) / [SDK 기본값](https://learn.microsoft.com/en-us/java/api/com.azure.cosmos.nonidempotentwriteretryoptions?view=azure-java-stable)
 
@@ -68,17 +98,25 @@ Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`inc
 
 여러 문서를 한꺼번에 저장하는 `insertMany()`는 문서를 한 건도 저장하지 못했을 때와 일부만 저장했을 때 모두 오류를 반환한다.
 
-**AS-IS**
+**원문**
 
 > 재시도 가능 쓰기 를 사용하면 특정 쓰기 작업이 실패할 경우 한 번만 다시 시도할 수 있습니다.
 >
 > MongoDB 6.1부터 재시도 가능한 쓰기의 첫 번째와 두 번째 시도가 모두 단일 쓰기를 수행하지 않고 실패하면 MongoDB는 `NoWritesPerformed` 라벨과 함께 오류를 반환합니다.
 
-**TO-BE**
+**추정을 채운 원문**
+
+> 재시도 가능 쓰기 를 사용하면 특정 쓰기 작업<mark>(어떤 작업? `insertMany()`도 들어가나?)</mark>이 실패할 경우<mark>(어떤 이유로든?)</mark> 한 번만 다시 시도할 수 있습니다<mark>(앱이 직접 하나, MongoDB가 알아서 하나?)</mark>.
+>
+> MongoDB 6.1부터<mark>(그 전에는 라벨이 없었나?)</mark> 재시도 가능한 쓰기의 첫 번째와 두 번째 시도가 모두 단일 쓰기를 수행하지 않고<mark>(문서 한 건짜리 쓰기를 하지 않았다는 말인가, 한 건도 쓰지 못했다는 말인가?)</mark> 실패하면 MongoDB는 `NoWritesPerformed` 라벨과 함께 오류를 반환합니다<mark>(일부만 저장했으면 라벨이 없나?)</mark>.
+
+**개선안**
 
 > 재시도 가능한 쓰기 작업에서 네트워크 오류로 첫 요청의 결과를 받지 못하면 MongoDB 드라이버는 같은 요청을 한 번 더 보낼 수 있습니다. MongoDB가 문서를 일부 저장한 뒤 연결이 끊겼다면, 재시도까지 실패해도 첫 요청으로 저장한 문서가 남아 있을 수 있습니다.
 >
 > MongoDB 6.1부터는 첫 시도와 재시도를 통틀어 문서를 한 건도 저장하지 못했을 때만 오류에 `NoWritesPerformed` 라벨을 붙입니다. 이전 버전에서는 두 경우 모두 이 라벨 없이 오류를 반환했기 때문에, 앱이 오류만 보고는 한 건도 저장하지 못한 경우와 일부만 저장한 경우를 구분할 수 없었습니다.
+
+‘단일 쓰기를 수행하지 않고’는 한 건도 쓰지 못했다는 뜻이다. 영문판(아래 ‘저장 결과표’)에는 `without a single write being performed`로 적혀 있다. `insertMany()`도 재시도 가능한 쓰기에 들어간다. 링크한 문서는 재시도하는 때로 네트워크 오류가 났을 때와 정상 프라이머리를 찾지 못할 때를 들었고, 개선안은 네트워크 오류만 다뤘다.
 
 [쓰기 재시도](https://www.mongodb.com/ko-kr/docs/ops-manager/current/reference/resilient-application/#retryable-writes) / [오류 라벨](https://www.mongodb.com/ko-kr/docs/manual/core/retryable-writes/#error-handling) / [저장 결과표](https://www.mongodb.com/docs/manual/core/retryable-writes/#error-handling)
 
