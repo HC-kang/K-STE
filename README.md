@@ -70,6 +70,9 @@ GUID를 써도 보관 기간 안에 같은 값을 붙여 다시 보내면 Servic
 
 ### 3. Azure Cosmos DB에서 재고가 두 번 늘어날 수 있는 이유
 
+<details>
+<summary>세 단 비교 펼치기</summary>
+
 Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`incr`)과 가격을 `355.45`로 정하는 연산(`set`)을 각각 두 번 실행했을 때의 값을 계산했다.
 
 **원문**
@@ -94,7 +97,12 @@ Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`inc
 
 [시간 초과](https://learn.microsoft.com/ko-kr/azure/cosmos-db/conceptual-resilient-sdk-applications#timeouts-and-connectivity-related-failures-http-408503) / [멱등성](https://developer.mozilla.org/ko/docs/Glossary/Idempotent) / [자전거 예제](https://learn.microsoft.com/ko-kr/azure/cosmos-db/partial-document-update) / [SDK 기본값](https://learn.microsoft.com/en-us/java/api/com.azure.cosmos.nonidempotentwriteretryoptions?view=azure-java-stable)
 
+</details>
+
 ### 4. MongoDB에서 한 건도 저장되지 않았는지 구별하는 법
+
+<details>
+<summary>세 단 비교 펼치기</summary>
 
 여러 문서를 한꺼번에 저장하는 `insertMany()`는 문서를 한 건도 저장하지 못했을 때와 일부만 저장했을 때 모두 오류를 반환한다.
 
@@ -119,6 +127,8 @@ Microsoft의 자전거 상품 예제에서 재고를 10대 늘리는 연산(`inc
 ‘단일 쓰기를 수행하지 않고’는 한 건도 쓰지 못했다는 뜻이다. 영문판(아래 ‘저장 결과표’)에는 `without a single write being performed`로 적혀 있다. `insertMany()`도 재시도 가능한 쓰기에 들어간다. 링크한 문서는 재시도하는 때로 네트워크 오류가 났을 때와 정상 프라이머리를 찾지 못할 때를 들었고, 개선안은 네트워크 오류만 다뤘다.
 
 [쓰기 재시도](https://www.mongodb.com/ko-kr/docs/ops-manager/current/reference/resilient-application/#retryable-writes) / [오류 라벨](https://www.mongodb.com/ko-kr/docs/manual/core/retryable-writes/#error-handling) / [저장 결과표](https://www.mongodb.com/docs/manual/core/retryable-writes/#error-handling)
+
+</details>
 
 ## 내 글에 써 보기
 
